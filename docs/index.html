@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NSW Walks: top 40 walks and their current alert status</title>
+<meta name="description" content="Forty of the best walks in New South Wales, with the current National Parks alert status for each, checked every morning.">
+<style>
+  :root {
+    --bg: #f7f6f2; --card: #ffffff; --ink: #1d2a24; --muted: #5b6a62; --line: #dcdfd8; --accent: #1f5a43;
+    --closed-fg: #8f1d14; --closed-bg: #fdecea;
+    --part-fg: #8a3b00; --part-bg: #fff0e0;
+    --check-fg: #6b5200; --check-bg: #fff6cc;
+    --notice-fg: #134a9c; --notice-bg: #e7f0fe;
+    --open-fg: #0b5f35; --open-bg: #e3f4ea;
+    --unread-fg: #4a5560; --unread-bg: #eceff2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121815; --card: #1a221e; --ink: #e8eee9; --muted: #9fb0a6; --line: #2d3832; --accent: #7fcfa6;
+      --closed-fg: #ffb4ab; --closed-bg: #3b1613;
+      --part-fg: #ffc48a; --part-bg: #3a2210;
+      --check-fg: #f5dc7a; --check-bg: #342b0a;
+      --notice-fg: #a9c8ff; --notice-bg: #14284a;
+      --open-fg: #8fe0b3; --open-bg: #11301f;
+      --unread-fg: #b7c1cb; --unread-bg: #26303a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+  header { padding: 28px 0 8px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0 0 12px; max-width: 62ch; }
+  .updated { font-size: 0.9rem; color: var(--muted); }
+  .banner { background: var(--check-bg); color: var(--check-fg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 12px 0; font-size: 0.95rem; }
+  .safety { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--part-fg); border-radius: 10px; padding: 10px 14px; margin: 14px 0; font-size: 0.95rem; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 8px; align-items: center; }
+  .chip { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 0.9rem; cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .chip:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .row2 { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+  select, input[type=search] { font: inherit; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
+  input[type=search] { flex: 1 1 200px; min-width: 0; }
+  h2.region { font-size: 1.15rem; margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 0 0 10px; }
+  .top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+  .name { font-size: 1.08rem; font-weight: 650; margin: 0; }
+  .meta { color: var(--muted); font-size: 0.88rem; margin: 2px 0 0; }
+  .pill { display: inline-flex; gap: 6px; align-items: center; font-weight: 650; font-size: 0.88rem; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .s-Closed { color: var(--closed-fg); background: var(--closed-bg); }
+  .s-Part-closed { color: var(--part-fg); background: var(--part-bg); }
+  .s-Check { color: var(--check-fg); background: var(--check-bg); }
+  .s-Open-with-notices { color: var(--notice-fg); background: var(--notice-bg); }
+  .s-Open { color: var(--open-fg); background: var(--open-bg); }
+  .s-Could-not-read { color: var(--unread-fg); background: var(--unread-bg); }
+  .reason { margin: 8px 0 0; }
+  .cov { margin: 6px 0 0; font-size: 0.88rem; color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tag { font-size: 0.78rem; border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; color: var(--muted); }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; font-size: 0.9rem; color: var(--accent); }
+  .ev { border-top: 1px solid var(--line); padding: 8px 0; font-size: 0.92rem; }
+  .ev:first-of-type { border-top: 0; }
+  .ev .t { font-weight: 600; }
+  .ev .d { color: var(--muted); font-size: 0.82rem; }
+  .ev q { display: block; color: var(--muted); font-size: 0.85rem; margin-top: 2px; quotes: none; font-style: italic; }
+  .sec { font-weight: 650; margin: 10px 0 2px; font-size: 0.92rem; }
+  .src { font-size: 0.85rem; margin-top: 8px; }
+  .empty { padding: 30px 0; color: var(--muted); }
+  h2.region .d { font-weight: 400; color: var(--muted); font-size: 0.9rem; }
+  footer { margin: 36px 0 48px; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--line); padding-top: 18px; }
+  footer h3 { font-size: 1rem; margin: 0 0 6px; color: var(--ink); }
+  footer p { margin: 0 0 12px; max-width: 70ch; }
+  .sr { position: absolute; left: -9999px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>NSW Walks</h1>
+    <p class="sub">Forty of the best walks in New South Wales, and what the National Parks alert pages say about each one this morning.</p>
+    <div class="updated" id="updated" aria-live="polite">Loading the latest check&hellip;</div>
+    <div id="banner"></div>
+    <div class="safety"><strong>Check before you go.</strong> This page is a guide, not an official source. Alerts change quickly, and a walk shown as Open may not be. Always read the manager&rsquo;s own page and the weather forecast before you set out.</div>
+  </header>
+
+  <main>
+    <div class="controls" id="statusChips" role="group" aria-label="Filter by status"></div>
+    <div class="row2">
+      <input type="search" id="q" placeholder="Search walks or parks" aria-label="Search walks or parks">
+      <select id="region" aria-label="Region"><option value="">All regions</option></select>
+      <select id="tier" aria-label="Walk type">
+        <option value="">All walks</option>
+        <option value="1">Iconic walks only</option>
+        <option value="multi">Multi-day only</option>
+      </select>
+      <select id="sort" aria-label="Sort order">
+        <option value="region">Group by region</option>
+        <option value="status">Worst status first</option>
+      </select>
+    </div>
+    <noscript>This page needs JavaScript to show the walks.</noscript>
+    <div id="list"></div>
+  </main>
+
+  <footer>
+    <h3>How this works</h3>
+    <p>Each morning a script opens the National Parks alert page for every walk in a real browser. Claude reads the text and picks out the alerts that name the walk, one of its sections or its trailhead. A fixed set of rules then gives the status. Alerts for other tracks and park-wide notices are shown as context but do not change the status. A closure that is still listed after its end date shows as Check.</p>
+    <p><strong>Could not read</strong> means the page did not give usable text this morning. It does not mean the walk is closed or the page is broken. Multi-day routes take the worst status of their sections.</p>
+    <p>Alert text is from NSW National Parks and Wildlife Service pages. &copy; State Government of NSW and Department of Climate Change, Energy, the Environment and Water. This site is independent and is not affiliated with or endorsed by NPWS.</p>
+    <p>The choice of walks, and which are called iconic, is a draft. It is being checked with bushwalking groups.</p>
+  </footer>
+</div>
+
+<script>
+const STATUSES = ['Closed', 'Part closed', 'Check', 'Open with notices', 'Open', 'Could not read'];
+const RANK = { 'Open': 0, 'Open with notices': 1, 'Could not read': 2, 'Check': 3, 'Part closed': 4, 'Closed': 5 };
+const ICON = { 'Closed': '✕', 'Part closed': '!', 'Check': '?', 'Open with notices': 'i', 'Open': '✓', 'Could not read': '–' };
+const REGION_ORDER = ['Blue Mountains', 'Sydney', 'Central Coast and Hunter', 'South Coast', 'Snowy Mountains', 'North Coast', 'New England', 'North West'];
+const SCOPE = { walk: 'Names this walk', section: 'Names a section', trailhead: 'Names the trailhead', park: 'Park-wide, context only', nearby: 'Nearby, context only' };
+
+const state = { data: null, status: '', q: '', region: '', tier: '', sort: 'region' };
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const cls = (s) => 's-' + s.replace(/ /g, '-');
+const fmtDay = (iso) => iso ? new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso + 'T00:00:00Z')) : '';
+const fmtWhen = (iso) => new Intl.DateTimeFormat('en-AU', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'Australia/Sydney' }).format(new Date(iso));
+
+function pill(s) { return `<span class="pill ${cls(s)}"><span aria-hidden="true">${ICON[s]}</span>${esc(s)}</span>`; }
+
+function evidenceHtml(sec) {
+  const mine = (sec.evidence || []).filter((e) => e.counts);
+  const ctx = (sec.evidence || []).filter((e) => !e.counts);
+  const one = (e) => {
+    const dates = [e.start ? 'from ' + fmtDay(e.start) : '', e.end ? 'until ' + fmtDay(e.end) : 'no end date'].filter(Boolean).join(', ');
+    const flags = [e.expired ? 'past its end date' : '', e.upcoming ? 'not started yet' : ''].filter(Boolean).join(', ');
+    return `<div class="ev"><div class="t">${esc(e.title)}</div>
+      <div class="d">${esc(SCOPE[e.scope] || e.scope)} &middot; ${esc(dates)}${flags ? ' &middot; ' + esc(flags) : ''}</div>
+      <div>${esc(e.summary)}</div>${e.quote ? `<q>${esc(e.quote)}</q>` : ''}</div>`;
+  };
+  let h = mine.length ? mine.map(one).join('') : '<div class="ev">No alerts on the page name this walk.</div>';
+  if (ctx.length) h += `<details><summary>${ctx.length} other alert${ctx.length > 1 ? 's' : ''} on the page (context only)</summary>${ctx.map(one).join('')}</details>`;
+  return h;
+}
+
+function cardHtml(w) {
+  const km = w.distanceKm ? `${w.distanceKm} km` : '';
+  const tags = [w.type === 'multi' ? 'Multi-day' : 'Day walk', w.grade, km, w.tier === 1 ? 'Iconic (draft)' : ''].filter(Boolean);
+  const multi = w.sections.length > 1;
+  const body = w.sections.map((s) => `
+    ${multi ? `<div class="sec">${esc(s.name)} ${pill(s.status)}</div>` : ''}
+    ${s.stale ? `<div class="d">Showing the last good reading.</div>` : ''}
+    ${evidenceHtml(s)}
+    <div class="src">${s.sources.map((x) => `<a href="${esc(x.url)}" rel="noopener" target="_blank">Official alert page${s.sources.length > 1 ? '' : ''}</a>${x.ok ? '' : ' (not read)'}`).join(' &middot; ')}</div>`).join('');
+  return `<article class="card">
+    <div class="top"><div><h3 class="name">${esc(w.name)}</h3><p class="meta">${esc(w.park)}</p></div>${pill(w.status)}</div>
+    <p class="reason">${esc(w.reason)}</p>
+    ${w.coverageNote ? `<p class="cov">${esc(w.coverageNote)}</p>` : ''}
+    <div class="tags">${tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+    <details><summary>What the alert pages say</summary>${body}</details>
+  </article>`;
+}
+
+function render() {
+  const { walks } = state.data;
+  const q = state.q.trim().toLowerCase();
+  let list = walks.filter((w) =>
+    (!state.status || w.status === state.status) &&
+    (!state.region || w.region === state.region) &&
+    (!state.tier || (state.tier === '1' ? w.tier === 1 : w.type === 'multi')) &&
+    (!q || (w.name + ' ' + w.park + ' ' + w.region).toLowerCase().includes(q)));
+
+  document.querySelectorAll('#statusChips .chip').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.s || '') === state.status)));
+
+  if (!list.length) { $('list').innerHTML = '<p class="empty">No walks match these filters.</p>'; return; }
+
+  if (state.sort === 'status') {
+    list = [...list].sort((a, b) => RANK[b.status] - RANK[a.status] || a.name.localeCompare(b.name));
+    $('list').innerHTML = list.map(cardHtml).join('');
+    return;
+  }
+  const byRegion = new Map();
+  for (const w of list) { if (!byRegion.has(w.region)) byRegion.set(w.region, []); byRegion.get(w.region).push(w); }
+  const regions = [...byRegion.keys()].sort((a, b) => (REGION_ORDER.indexOf(a) + 1 || 99) - (REGION_ORDER.indexOf(b) + 1 || 99));
+  $('list').innerHTML = regions.map((r) =>
+    `<h2 class="region">${esc(r)} <span class="d">(${byRegion.get(r).length})</span></h2>` +
+    byRegion.get(r).sort((a, b) => a.tier - b.tier || a.name.localeCompare(b.name)).map(cardHtml).join('')).join('');
+}
+
+function buildControls() {
+  const counts = state.data.meta.statusCounts || {};
+  const total = state.data.walks.length;
+  const chips = [{ s: '', label: `All ${total}` }, ...STATUSES.filter((s) => counts[s]).map((s) => ({ s, label: `${s} ${counts[s]}` }))];
+  $('statusChips').innerHTML = chips.map((c) => `<button type="button" class="chip" data-s="${esc(c.s)}" aria-pressed="false">${esc(c.label)}</button>`).join('');
+  $('statusChips').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (b) { state.status = b.dataset.s; render(); } });
+  const regions = [...new Set(state.data.walks.map((w) => w.region))].sort((a, b) => (REGION_ORDER.indexOf(a) + 1 || 99) - (REGION_ORDER.indexOf(b) + 1 || 99));
+  $('region').innerHTML = '<option value="">All regions</option>' + regions.map((r) => `<option>${esc(r)}</option>`).join('');
+  $('q').addEventListener('input', (e) => { state.q = e.target.value; render(); });
+  for (const id of ['region', 'tier', 'sort']) $(id).addEventListener('change', (e) => { state[id] = e.target.value; render(); });
+}
+
+fetch('data/walks.json', { cache: 'no-cache' })
+  .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+  .then((data) => {
+    state.data = data;
+    const gen = data.meta.generatedAt;
+    $('updated').textContent = `Last checked ${fmtWhen(gen)} (Sydney time)`;
+    const ageH = (Date.now() - new Date(gen)) / 3600000;
+    if (ageH > 48) $('banner').innerHTML = '<div class="banner">This information is more than two days old. The daily update may have failed, so treat every status as unconfirmed.</div>';
+    buildControls();
+    render();
+  })
+  .catch((e) => {
+    const notYet = /404/.test(e.message);
+    $('updated').textContent = notYet ? 'The first daily check has not run yet.' : 'The latest check could not be loaded.';
+    $('list').innerHTML = notYet
+      ? '<p class="empty">The first daily check has not run yet. Please come back later, and check the National Parks website directly in the meantime.</p>'
+      : `<p class="empty">Sorry, the walk data could not be loaded (${esc(e.message)}). Please try again later, and check the National Parks website directly.</p>`;
+  });
+</script>
+</body>
+</html>

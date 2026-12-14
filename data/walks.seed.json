@@ -1,0 +1,1375 @@
+{
+  "version": 1,
+  "listUpdated": "2026-12-14",
+  "tierNote": "Draft. 1 = iconic, 2 = classic, 3 = good walk. To be checked with Bushwalking NSW.",
+  "walks": [
+    {
+      "id": "grand-canyon",
+      "name": "Grand Canyon Track",
+      "region": "Blue Mountains",
+      "park": "Blue Mountains National Park",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 6.3,
+      "grade": "Hard",
+      "type": "day",
+      "tier": 1,
+      "aka": [
+        "Neates Glen",
+        "Evans Lookout",
+        "Grand Canyon"
+      ],
+      "note": null,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/grand-canyon-track/local-alerts"
+          ],
+          "aka": [
+            "Neates Glen",
+            "Evans Lookout",
+            "Grand Canyon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "national-pass",
+      "name": "National Pass",
+      "region": "Blue Mountains",
+      "park": "Blue Mountains National Park",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 4.5,
+      "grade": "Hard",
+      "type": "day",
+      "tier": 1,
+      "aka": [
+        "Wentworth Falls",
+        "Valley of the Waters",
+        "Grand Staircase",
+        "Conservation Hut"
+      ],
+      "note": null,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/national-pass/local-alerts"
+          ],
+          "aka": [
+            "Wentworth Falls",
+            "Valley of the Waters",
+            "Grand Staircase",
+            "Conservation Hut"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grand-cliff-top",
+      "name": "Grand Cliff Top Walk",
+      "region": "Blue Mountains",
+      "park": "Blue Mountains National Park",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 19,
+      "grade": "Moderate",
+      "type": "day",
+      "tier": 1,
+      "aka": [
+        "Cliff Top walking track",
+        "Blackheath",
+        "Leura",
+        "Govetts Leap",
+        "Evans Lookout"
+      ],
+      "note": null,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/grand-cliff-top-walk/local-alerts"
+          ],
+          "aka": [
+            "Cliff Top walking track",
+            "Blackheath",
+            "Leura",
+            "Govetts Leap",
+            "Evans Lookout"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "six-foot-track",
+      "name": "Six Foot Track",
+      "region": "Blue Mountains",
+      "park": "Blue Mountains National Park",
+      "managedBy": "NPWS and Jenolan Caves reserve",
+      "coverage": "partial",
+      "distanceKm": 45,
+      "grade": "Very Hard",
+      "type": "multi",
+      "tier": 1,
+      "aka": [
+        "Explorers Tree",
+        "Jenolan Caves",
+        "Coxs River",
+        "Megalong"
+      ],
+      "note": "The Jenolan end is managed by the Jenolan Caves reserve, not NPWS. Check with them as well.",
+      "sections": [
+        {
+          "name": "Whole route (NPWS alert page)",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/six-foot-track/local-alerts"
+          ],
+          "aka": [
+            "Explorers Tree",
+            "Jenolan Caves",
+            "Coxs River",
+            "Megalong"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wentworth-pass",
+      "name": "Wentworth Pass Loop",
+      "region": "Blue Mountains",
+      "park": "Blue Mountains National Park",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 5.4,
+      "grade": "Hard",
+      "type": "day",
+      "tier": 2,
+      "aka": [
+        "Valley of the Waters",
+        "Wentworth Falls",
+        "Slack Stairs",
+        "Darwins Walk"
+      ],
+      "note": null,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/wentworth-pass-loop-walking-track/local-alerts"
+          ],
+          "aka": [
+            "Valley of the Waters",
+            "Wentworth Falls",
+            "Slack Stairs",
+            "Darwins Walk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "federal-pass",
+      "name": "Federal Pass",
+      "region": "Blue Mountains",
+      "park": "Blue Mountains National Park",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 10,
+      "grade": "Moderate",
+      "type": "day",
+      "tier": 2,
+      "aka": [
+        "Scenic World",
+        "Katoomba Falls",
+        "Leura Cascades",
+        "Furber Steps",
+        "Golden Stairs"
+      ],
+      "note": null,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/federal-pass/local-alerts"
+          ],
+          "aka": [
+            "Scenic World",
+            "Katoomba Falls",
+            "Leura Cascades",
+            "Furber Steps",
+            "Golden Stairs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blue-gum-forest",
+      "name": "Blue Gum Forest Track",
+      "region": "Blue Mountains",
+      "park": "Blue Mountains National Park",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 16,
+      "grade": "Moderate",
+      "type": "day",
+      "tier": 2,
+      "aka": [
+        "Perrys Lookdown",
+        "Pierces Pass",
+        "Grose River",
+        "Govetts Creek"
+      ],
+      "note": null,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/pierces-pass-to-blue-gum-forest-walking-track/local-alerts"
+          ],
+          "aka": [
+            "Perrys Lookdown",
+            "Pierces Pass",
+            "Grose River",
+            "Govetts Creek"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mount-solitary",
+      "name": "Mount Solitary Walking Track",
+      "region": "Blue Mountains",
+      "park": "Blue Mountains National Park",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 16,
+      "grade": "Hard",
+      "type": "day",
+      "tier": 2,
+      "aka": [
+        "Ruined Castle",
+        "Golden Stairs",
+        "Kedumba",
+        "Furber Steps"
+      ],
+      "note": null,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mount-solitary-walking-track/local-alerts"
+          ],
+          "aka": [
+            "Ruined Castle",
+            "Golden Stairs",
+            "Kedumba",
+            "Furber Steps"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ruined-castle",
+      "name": "Ruined Castle Walking Track",
+      "region": "Blue Mountains",
+      "park": "Blue Mountains National Park",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 6,
+      "grade": "Hard",
+      "type": "day",
+      "tier": 2,
+      "aka": [
+        "Golden Stairs",
+        "Narrow Neck",
+        "Katoomba"
+      ],
+      "note": null,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/ruined-castle-walking-track/local-alerts"
+          ],
+          "aka": [
+            "Golden Stairs",
+            "Narrow Neck",
+            "Katoomba"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prince-henry-cliff-walk",
+      "name": "Prince Henry Cliff Walk",
+      "region": "Blue Mountains",
+      "park": "Blue Mountains National Park",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 7,
+      "grade": "Moderate",
+      "type": "day",
+      "tier": 3,
+      "aka": [
+        "Echo Point",
+        "Gordon Falls",
+        "Leura",
+        "Katoomba Falls"
+      ],
+      "note": null,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/prince-henry-cliff-walk/local-alerts"
+          ],
+          "aka": [
+            "Echo Point",
+            "Gordon Falls",
+            "Leura",
+            "Katoomba Falls"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "overcliff-undercliff",
+      "name": "Overcliff-Undercliff Track",
+      "region": "Blue Mountains",
+      "park": "Blue Mountains National Park",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 5,
+      "grade": "Moderate",
+      "type": "day",
+      "tier": 3,
+      "aka": [
+        "Wentworth Falls",
+        "Falls Reserve",
+        "Princes Rock"
+      ],
+      "note": null,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/overcliff-undercliff-track/local-alerts"
+          ],
+          "aka": [
+            "Wentworth Falls",
+            "Falls Reserve",
+            "Princes Rock"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "govetts-leap-evans",
+      "name": "Govetts Leap to Evans Lookout",
+      "region": "Blue Mountains",
+      "park": "Blue Mountains National Park",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 6,
+      "grade": "Moderate",
+      "type": "day",
+      "tier": 3,
+      "aka": [
+        "Cliff Top walking track",
+        "Govetts Leap",
+        "Evans Lookout",
+        "Blackheath"
+      ],
+      "note": null,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/cliff-top-walking-track/local-alerts"
+          ],
+          "aka": [
+            "Cliff Top walking track",
+            "Govetts Leap",
+            "Evans Lookout",
+            "Blackheath"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coast-track",
+      "name": "The Coast Track",
+      "region": "Sydney",
+      "park": "Royal National Park",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 26,
+      "grade": "Hard",
+      "type": "day",
+      "tier": 1,
+      "aka": [
+        "Bundeena",
+        "Otford",
+        "Garie Beach",
+        "Burning Palms",
+        "Wattamolla"
+      ],
+      "note": null,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/the-coast-track/local-alerts"
+          ],
+          "aka": [
+            "Bundeena",
+            "Otford",
+            "Garie Beach",
+            "Burning Palms",
+            "Wattamolla"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spit-to-manly",
+      "name": "Spit Bridge to Manly Walk",
+      "region": "Sydney",
+      "park": "Sydney Harbour National Park",
+      "managedBy": "NPWS and councils",
+      "coverage": "partial",
+      "distanceKm": 10,
+      "grade": "Moderate",
+      "type": "day",
+      "tier": 1,
+      "aka": [
+        "Manly Scenic Walkway",
+        "Spit Bridge",
+        "Grotto Point",
+        "Dobroyd",
+        "Fairlight"
+      ],
+      "note": "Parts of this walk are on council land. NPWS alerts cover the national park sections only.",
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/manly-scenic-walkway/local-alerts"
+          ],
+          "aka": [
+            "Manly Scenic Walkway",
+            "Spit Bridge",
+            "Grotto Point",
+            "Dobroyd",
+            "Fairlight"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "barrenjoey",
+      "name": "Barrenjoey Lighthouse Walk",
+      "region": "Sydney",
+      "park": "Ku-ring-gai Chase National Park",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 2,
+      "grade": "Moderate",
+      "type": "day",
+      "tier": 1,
+      "aka": [
+        "Barrenjoey Head",
+        "Palm Beach",
+        "Smugglers Track"
+      ],
+      "note": "The alert page address is for the lighthouse, not the track. It covers the same headland.",
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/barrenjoey-lighthouse/local-alerts"
+          ],
+          "aka": [
+            "Barrenjoey Head",
+            "Palm Beach",
+            "Smugglers Track"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bondi-coogee",
+      "name": "Bondi to Coogee Coastal Walk",
+      "region": "Sydney",
+      "park": "Council land (Waverley and Randwick)",
+      "managedBy": "Waverley and Randwick councils",
+      "coverage": "none",
+      "distanceKm": 6,
+      "grade": "Easy",
+      "type": "day",
+      "tier": 1,
+      "aka": [
+        "Bondi",
+        "Tamarama",
+        "Bronte",
+        "Clovelly",
+        "Gordons Bay",
+        "Coogee",
+        "Waverley Cemetery"
+      ],
+      "note": "Managed by Waverley and Randwick councils. NPWS alerts do not apply, so this page cannot confirm the walk is open. Check the council websites.",
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.waverley.nsw.gov.au/recreation/beaches_and_coast"
+          ],
+          "aka": [
+            "Bondi",
+            "Tamarama",
+            "Bronte",
+            "Clovelly",
+            "Gordons Bay",
+            "Coogee",
+            "Waverley Cemetery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "great-north-walk",
+      "name": "Great North Walk, full route",
+      "region": "Sydney",
+      "park": "Many (NPWS, council, state forest)",
+      "managedBy": "Varies by section",
+      "coverage": "partial",
+      "distanceKm": 250,
+      "grade": "Hard",
+      "type": "multi",
+      "tier": 1,
+      "aka": [
+        "Macquarie Place",
+        "Newcastle",
+        "Great North Walk"
+      ],
+      "note": "NPWS alerts cover only the park sections listed. Other sections cross council land and state forest, which these alerts do not cover.",
+      "sections": [
+        {
+          "name": "Lane Cove National Park",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/great-north-walk-lane-cove-national-park/local-alerts"
+          ],
+          "aka": [
+            "Lane Cove",
+            "Hunters Hill",
+            "Epping"
+          ]
+        },
+        {
+          "name": "Ku-ring-gai Chase National Park",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/great-north-walk-in-kuringgai-chase-national-park/local-alerts"
+          ],
+          "aka": [
+            "Berowra",
+            "Cowan",
+            "Bobbin Head"
+          ]
+        },
+        {
+          "name": "Brisbane Water National Park",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/great-north-walk-brisbane-water-national-park/local-alerts"
+          ],
+          "aka": [
+            "Brisbane Water",
+            "Patonga",
+            "Gosford"
+          ]
+        },
+        {
+          "name": "Palm Grove Nature Reserve",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/great-north-walk-palm-grove-nature-reserve/local-alerts"
+          ],
+          "aka": [
+            "Palm Grove"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gnw-kuringgai",
+      "name": "Great North Walk, Ku-ring-gai Chase section",
+      "region": "Sydney",
+      "park": "Ku-ring-gai Chase National Park",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 27,
+      "grade": "Hard",
+      "type": "day",
+      "tier": 3,
+      "aka": [
+        "Great North Walk",
+        "Berowra",
+        "Cowan",
+        "Bobbin Head",
+        "Governor Phillip"
+      ],
+      "note": null,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/great-north-walk-in-kuringgai-chase-national-park/local-alerts"
+          ],
+          "aka": [
+            "Great North Walk",
+            "Berowra",
+            "Cowan",
+            "Bobbin Head",
+            "Governor Phillip"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sphinx-bobbin",
+      "name": "Sphinx Memorial to Bobbin Head",
+      "region": "Sydney",
+      "park": "Ku-ring-gai Chase National Park",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 10,
+      "grade": "Moderate",
+      "type": "day",
+      "tier": 3,
+      "aka": [
+        "Sphinx Memorial",
+        "Bobbin Head",
+        "Warrimoo"
+      ],
+      "note": null,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/sphinx-memorial-to-bobbin-head-loop-track/local-alerts"
+          ],
+          "aka": [
+            "Sphinx Memorial",
+            "Bobbin Head",
+            "Warrimoo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "karloo",
+      "name": "Karloo Walking Track",
+      "region": "Sydney",
+      "park": "Royal National Park",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 10,
+      "grade": "Moderate",
+      "type": "day",
+      "tier": 3,
+      "aka": [
+        "Heathcote",
+        "Karloo Pools",
+        "Uloola Falls"
+      ],
+      "note": null,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/karloo-walking-track/local-alerts"
+          ],
+          "aka": [
+            "Heathcote",
+            "Karloo Pools",
+            "Uloola Falls"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bouddi-coastal",
+      "name": "Bouddi Coastal Walk",
+      "region": "Central Coast and Hunter",
+      "park": "Bouddi National Park",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 8,
+      "grade": "Moderate",
+      "type": "day",
+      "tier": 3,
+      "aka": [
+        "Putty Beach",
+        "Little Beach",
+        "Maitland Bay",
+        "Killcare"
+      ],
+      "note": null,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bouddi-coastal-walk/local-alerts"
+          ],
+          "aka": [
+            "Putty Beach",
+            "Little Beach",
+            "Maitland Bay",
+            "Killcare"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tomaree-head",
+      "name": "Tomaree Head Summit Walk",
+      "region": "Central Coast and Hunter",
+      "park": "Tomaree National Park",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 2.2,
+      "grade": "Moderate",
+      "type": "day",
+      "tier": 2,
+      "aka": [
+        "Shoal Bay",
+        "Zenith Beach"
+      ],
+      "note": null,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/tomaree-head-summit-walk/local-alerts"
+          ],
+          "aka": [
+            "Shoal Bay",
+            "Zenith Beach"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tomaree-coastal",
+      "name": "Tomaree Coastal Walk",
+      "region": "Central Coast and Hunter",
+      "park": "Tomaree National Park",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 27,
+      "grade": "Hard",
+      "type": "multi",
+      "tier": 2,
+      "aka": [
+        "Great Walk",
+        "Birubi",
+        "Fingal Bay",
+        "Zenith Beach",
+        "Wreck Beach"
+      ],
+      "note": null,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/tomaree-coastal-walk-app/local-alerts"
+          ],
+          "aka": [
+            "Great Walk",
+            "Birubi",
+            "Fingal Bay",
+            "Zenith Beach",
+            "Wreck Beach"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mungo",
+      "name": "Mungo Walking Track",
+      "region": "Central Coast and Hunter",
+      "park": "Myall Lakes National Park",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 21,
+      "grade": "Moderate",
+      "type": "day",
+      "tier": 2,
+      "aka": [
+        "Myall Lakes",
+        "Mungo Brush",
+        "Bombah Point"
+      ],
+      "note": null,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mungo-walking-track/local-alerts"
+          ],
+          "aka": [
+            "Myall Lakes",
+            "Mungo Brush",
+            "Bombah Point"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pigeon-house",
+      "name": "Pigeon House Mountain (Didthul)",
+      "region": "South Coast",
+      "park": "Morton National Park",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 7.1,
+      "grade": "Very Hard",
+      "type": "day",
+      "tier": 2,
+      "aka": [
+        "Didthul",
+        "Pigeon House",
+        "Ulladulla"
+      ],
+      "note": null,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/pigeon-house-mountain-didthul-walking-track/local-alerts"
+          ],
+          "aka": [
+            "Didthul",
+            "Pigeon House",
+            "Ulladulla"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "murramarang-south-coast",
+      "name": "Murramarang South Coast Walk",
+      "region": "South Coast",
+      "park": "Murramarang National Park",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 34,
+      "grade": "Hard",
+      "type": "multi",
+      "tier": 2,
+      "aka": [
+        "Great Walk",
+        "Pretty Beach",
+        "Pebbly Beach",
+        "Durras",
+        "Depot Beach"
+      ],
+      "note": null,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/murramarang-south-coast-walk-camping-only/local-alerts"
+          ],
+          "aka": [
+            "Great Walk",
+            "Pretty Beach",
+            "Pebbly Beach",
+            "Durras",
+            "Depot Beach"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pretty-pebbly",
+      "name": "Pretty Beach to Pebbly Beach",
+      "region": "South Coast",
+      "park": "Murramarang National Park",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 7,
+      "grade": "Moderate",
+      "type": "day",
+      "tier": 3,
+      "aka": [
+        "Pretty Beach",
+        "Pebbly Beach"
+      ],
+      "note": null,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/pretty-beach-to-pebbly-beach-walking-track/local-alerts"
+          ],
+          "aka": [
+            "Pretty Beach",
+            "Pebbly Beach"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minnamurra-falls",
+      "name": "Minnamurra Falls Walk",
+      "region": "South Coast",
+      "park": "Budderoo National Park",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 2.6,
+      "grade": "Easy",
+      "type": "day",
+      "tier": 3,
+      "aka": [
+        "Minnamurra Rainforest",
+        "Upper Falls",
+        "Lower Falls"
+      ],
+      "note": null,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/minnamurra-falls-walk/local-alerts"
+          ],
+          "aka": [
+            "Minnamurra Rainforest",
+            "Upper Falls",
+            "Lower Falls"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "light-to-light",
+      "name": "Light to Light Walk",
+      "region": "South Coast",
+      "park": "Beowa National Park",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 32,
+      "grade": "Hard",
+      "type": "multi",
+      "tier": 1,
+      "aka": [
+        "Great Walk",
+        "Boyds Tower",
+        "Green Cape",
+        "Saltwater Creek",
+        "Twofold Bay"
+      ],
+      "note": null,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/light-to-light-walk-camping-self-guided/local-alerts"
+          ],
+          "aka": [
+            "Great Walk",
+            "Boyds Tower",
+            "Green Cape",
+            "Saltwater Creek",
+            "Twofold Bay"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kosciuszko-summit",
+      "name": "Mount Kosciuszko Summit Walk",
+      "region": "Snowy Mountains",
+      "park": "Kosciuszko National Park",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 18,
+      "grade": "Very Hard",
+      "type": "day",
+      "tier": 1,
+      "aka": [
+        "Thredbo",
+        "Eagles Nest",
+        "Rawson Pass",
+        "Charlotte Pass"
+      ],
+      "note": null,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mount-kosciuszko-summit-walk/local-alerts"
+          ],
+          "aka": [
+            "Thredbo",
+            "Eagles Nest",
+            "Rawson Pass",
+            "Charlotte Pass"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "main-range",
+      "name": "Main Range Walking Track",
+      "region": "Snowy Mountains",
+      "park": "Kosciuszko National Park",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 22,
+      "grade": "Very Hard",
+      "type": "day",
+      "tier": 2,
+      "aka": [
+        "Charlotte Pass",
+        "Blue Lake",
+        "Rawson Pass",
+        "Seamans Hut"
+      ],
+      "note": null,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/main-range-walking-track/local-alerts"
+          ],
+          "aka": [
+            "Charlotte Pass",
+            "Blue Lake",
+            "Rawson Pass",
+            "Seamans Hut"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "snowies-alpine-walk",
+      "name": "Snowies Alpine Walk",
+      "region": "Snowy Mountains",
+      "park": "Kosciuszko National Park",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 56,
+      "grade": "Very Hard",
+      "type": "multi",
+      "tier": 2,
+      "aka": [
+        "Great Walk",
+        "Guthega",
+        "Charlotte Pass",
+        "Thredbo",
+        "Perisher"
+      ],
+      "note": null,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/experiences/snowies-alpine-walk/local-alerts"
+          ],
+          "aka": [
+            "Great Walk",
+            "Guthega",
+            "Charlotte Pass",
+            "Thredbo",
+            "Perisher"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cape-byron",
+      "name": "Cape Byron Walking Track",
+      "region": "North Coast",
+      "park": "Walgun Cape Byron State Conservation Area",
+      "managedBy": "NPWS and Byron Shire Council",
+      "coverage": "partial",
+      "distanceKm": null,
+      "grade": null,
+      "type": "day",
+      "tier": 1,
+      "aka": [
+        "Walgun Cape Byron",
+        "Captain Cook Lookout",
+        "The Pass",
+        "Wategos",
+        "Cape Byron Lighthouse",
+        "Lighthouse Road",
+        "boardwalk"
+      ],
+      "note": "Parts of the walk, including town sections and Lighthouse Road, are managed by Byron Shire Council. NPWS alerts cover the reserve only.",
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/walgun-cape-byron-walking-track/local-alerts"
+          ],
+          "aka": [
+            "Walgun Cape Byron",
+            "Captain Cook Lookout",
+            "The Pass",
+            "Wategos",
+            "Cape Byron Lighthouse",
+            "Lighthouse Road",
+            "boardwalk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wonga-walk",
+      "name": "Wonga Walk",
+      "region": "North Coast",
+      "park": "Dorrigo National Park",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 6,
+      "grade": "Moderate",
+      "type": "day",
+      "tier": 3,
+      "aka": [
+        "Dorrigo Rainforest Centre",
+        "Crystal Shower Falls",
+        "Tristania Falls"
+      ],
+      "note": null,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/wonga-walk/local-alerts"
+          ],
+          "aka": [
+            "Dorrigo Rainforest Centre",
+            "Crystal Shower Falls",
+            "Tristania Falls"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minyon-falls",
+      "name": "Minyon Falls Walking Track",
+      "region": "North Coast",
+      "park": "Nightcap National Park",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 4,
+      "grade": "Easy",
+      "type": "day",
+      "tier": 2,
+      "aka": [
+        "Minyon Falls",
+        "Minyon Grass",
+        "Rocky Creek Dam"
+      ],
+      "note": null,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/minyon-falls-walking-track/local-alerts"
+          ],
+          "aka": [
+            "Minyon Falls",
+            "Minyon Grass",
+            "Rocky Creek Dam"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brindle-creek",
+      "name": "Brindle Creek Walking Track",
+      "region": "North Coast",
+      "park": "Border Ranges National Park",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 3,
+      "grade": "Moderate",
+      "type": "day",
+      "tier": 3,
+      "aka": [
+        "Border Ranges",
+        "Bar Mountain",
+        "Brindle Creek"
+      ],
+      "note": null,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/brindle-creek-walking-track/local-alerts"
+          ],
+          "aka": [
+            "Border Ranges",
+            "Bar Mountain",
+            "Brindle Creek"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gidjuum-gulganyi",
+      "name": "Gidjuum Gulganyi Walk",
+      "region": "North Coast",
+      "park": "Nightcap, Mount Jerusalem and Whian Whian",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 42,
+      "grade": "Hard",
+      "type": "multi",
+      "tier": 2,
+      "aka": [
+        "Great Walk",
+        "Nightcap",
+        "Mount Jerusalem",
+        "Whian Whian",
+        "Minyon Falls"
+      ],
+      "note": null,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/gidjuum-gulganyi-walk-camping-self-guided/local-alerts"
+          ],
+          "aka": [
+            "Great Walk",
+            "Nightcap",
+            "Mount Jerusalem",
+            "Whian Whian",
+            "Minyon Falls"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "green-gully",
+      "name": "Green Gully Track",
+      "region": "New England",
+      "park": "Oxley Wild Rivers National Park",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 65,
+      "grade": "Hard",
+      "type": "multi",
+      "tier": 2,
+      "aka": [
+        "Great Walk",
+        "Green Gully",
+        "Walcha",
+        "Oxley Wild Rivers"
+      ],
+      "note": null,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/the-green-gully-track-cabins/local-alerts"
+          ],
+          "aka": [
+            "Great Walk",
+            "Green Gully",
+            "Walcha",
+            "Oxley Wild Rivers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "breadknife",
+      "name": "Breadknife and Grand High Tops",
+      "region": "North West",
+      "park": "Warrumbungle National Park",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 14.5,
+      "grade": "Hard",
+      "type": "day",
+      "tier": 1,
+      "aka": [
+        "Pincham carpark",
+        "Grand High Tops",
+        "Breadknife",
+        "Gurianawa",
+        "Siding Spring"
+      ],
+      "note": null,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/breadknife-and-grand-high-tops-walk/local-alerts"
+          ],
+          "aka": [
+            "Pincham carpark",
+            "Grand High Tops",
+            "Breadknife",
+            "Gurianawa",
+            "Siding Spring"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k2k",
+      "name": "Kanangra to Katoomba (K2K)",
+      "region": "Blue Mountains",
+      "park": "Kanangra-Boyd and Blue Mountains National Parks",
+      "managedBy": "NPWS",
+      "coverage": "partial",
+      "distanceKm": 45,
+      "grade": "Very Hard",
+      "type": "multi",
+      "tier": 2,
+      "aka": [
+        "K2K",
+        "Kanangra Walls",
+        "Mount Cloudmaker",
+        "Coxs River",
+        "Medlow Gap",
+        "Narrow Neck",
+        "Mobbs Swamp"
+      ],
+      "note": "There is no NPWS page for this route. Park alerts are read for the two parks it crosses, but conditions such as track regrowth and river levels are not covered. Check with Bushwalking NSW before going.",
+      "sections": [
+        {
+          "name": "Kanangra-Boyd National Park (Kanangra Walls to the Cox's River)",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kanangraboyd-national-park/local-alerts"
+          ],
+          "aka": [
+            "Kanangra Walls",
+            "Mount Cloudmaker",
+            "Dex Creek",
+            "Coxs River"
+          ]
+        },
+        {
+          "name": "Blue Mountains National Park (Cox's River to Katoomba)",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park/local-alerts"
+          ],
+          "aka": [
+            "Medlow Gap",
+            "Mobbs Swamp",
+            "Narrow Neck",
+            "Golden Stairs",
+            "Katoomba",
+            "Coxs River"
+          ]
+        }
+      ]
+    }
+  ]
+}

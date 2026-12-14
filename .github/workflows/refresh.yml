@@ -1,0 +1,70 @@
+name: Daily refresh
+
+on:
+  schedule:
+    # 19:00 UTC is 6am in Sydney during daylight saving and 5am otherwise.
+    - cron: '0 19 * * *'
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Optional. Walk ids to test, comma separated (for example grand-canyon,six-foot-track). Writes a partial file and does not publish.'
+        required: false
+        default: ''
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Run the tests
+        run: npm test
+
+      - name: Install the browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Refresh
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ONLY: ${{ github.event.inputs.only }}
+          MAX_CALLS: '80'
+        run: node scripts/refresh.mjs
+
+      - name: Keep the raw page text for debugging (7 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw-pages
+          path: |
+            data/raw/
+            data/partial-run.json
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Save the new data
+        if: success() && github.event.inputs.only == ''
+        run: |
+          git config user.name "nsw-walks refresh"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/data/walks.json data/state.json
+          if git diff --cached --quiet; then
+            echo "No changes to save"
+          else
+            git commit -m "Daily refresh $(date -u +%Y-%m-%d)"
+            git push
+          fi

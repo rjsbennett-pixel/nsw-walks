@@ -1,0 +1,29 @@
+{
+  "six-foot-track": {
+    "page_readable": true,
+    "page_header_status": "Affected by closures, check current alerts",
+    "alerts": [
+      { "title": "Six Foot Track closed between Coxs River and Megalong Valley", "scope": "section", "severity": "part_closed", "start_date": "2026-11-02", "end_date": null, "summary": "Part of the track is closed. Use the alternative route.", "quote": "Sample quote for testing only.", "confidence": "high" }
+    ]
+  },
+  "tomaree-coastal": {
+    "page_readable": true,
+    "page_header_status": "Open, check current alerts",
+    "alerts": [
+      { "title": "Box Beach Road closure", "scope": "trailhead", "severity": "closed", "start_date": "2026-09-21", "end_date": "2026-09-24", "summary": "Road closed for works.", "quote": "Sample quote for testing only.", "confidence": "high" }
+    ]
+  },
+  "grand-canyon": {
+    "page_readable": true,
+    "page_header_status": "Open, check current alerts",
+    "alerts": [
+      { "title": "Track upgrade", "scope": "walk", "severity": "caution", "start_date": null, "end_date": "2027-02-28", "summary": "Expect work crews on the track.", "quote": "Sample quote for testing only.", "confidence": "high" },
+      { "title": "Fire trail closed", "scope": "nearby", "severity": "closed", "start_date": null, "end_date": null, "summary": "A different trail is closed.", "quote": "Sample quote for testing only.", "confidence": "high" }
+    ]
+  },
+  "k2k": {
+    "page_readable": false,
+    "page_header_status": null,
+    "alerts": []
+  }
+}

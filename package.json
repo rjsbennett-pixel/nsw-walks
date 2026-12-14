@@ -1,0 +1,19 @@
+{
+  "name": "nsw-walks",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Daily status for 40 NSW walks, read from NPWS alert pages",
+  "scripts": {
+    "refresh": "node scripts/refresh.mjs",
+    "refresh:mock": "MOCK=1 node scripts/refresh.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "playwright": "^1.66.0"
+  }
+}
