@@ -1,0 +1,1840 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-14T20:13:27.783Z",
+    "today": "2026-12-15",
+    "model": "claude-haiku-5-5",
+    "walkCount": 40,
+    "statusCounts": {
+      "Could not read": 40
+    },
+    "unreadableSections": 44,
+    "usage": {
+      "calls": 0,
+      "input": 0,
+      "output": 0,
+      "reused": 0
+    },
+    "listUpdated": "2026-12-14",
+    "tierNote": "Draft. 1 = iconic, 2 = classic, 3 = good walk. To be checked with Bushwalking NSW."
+  },
+  "walks": [
+    {
+      "id": "grand-canyon",
+      "name": "Grand Canyon Track",
+      "region": "Blue Mountains",
+      "park": "Blue Mountains National Park",
+      "managedBy": "NPWS",
+      "type": "day",
+      "tier": 1,
+      "distanceKm": 6.3,
+      "grade": "Hard",
+      "coverage": "full",
+      "coverageNote": null,
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/grand-canyon-track/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "national-pass",
+      "name": "National Pass",
+      "region": "Blue Mountains",
+      "park": "Blue Mountains National Park",
+      "managedBy": "NPWS",
+      "type": "day",
+      "tier": 1,
+      "distanceKm": 4.5,
+      "grade": "Hard",
+      "coverage": "full",
+      "coverageNote": null,
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/national-pass/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "grand-cliff-top",
+      "name": "Grand Cliff Top Walk",
+      "region": "Blue Mountains",
+      "park": "Blue Mountains National Park",
+      "managedBy": "NPWS",
+      "type": "day",
+      "tier": 1,
+      "distanceKm": 19,
+      "grade": "Moderate",
+      "coverage": "full",
+      "coverageNote": null,
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/grand-cliff-top-walk/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "six-foot-track",
+      "name": "Six Foot Track",
+      "region": "Blue Mountains",
+      "park": "Blue Mountains National Park",
+      "managedBy": "NPWS and Jenolan Caves reserve",
+      "type": "multi",
+      "tier": 1,
+      "distanceKm": 45,
+      "grade": "Very Hard",
+      "coverage": "partial",
+      "coverageNote": "The Jenolan end is managed by the Jenolan Caves reserve, not NPWS. Check with them as well.",
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole route (NPWS alert page)",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/six-foot-track/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "wentworth-pass",
+      "name": "Wentworth Pass Loop",
+      "region": "Blue Mountains",
+      "park": "Blue Mountains National Park",
+      "managedBy": "NPWS",
+      "type": "day",
+      "tier": 2,
+      "distanceKm": 5.4,
+      "grade": "Hard",
+      "coverage": "full",
+      "coverageNote": null,
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/wentworth-pass-loop-walking-track/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "federal-pass",
+      "name": "Federal Pass",
+      "region": "Blue Mountains",
+      "park": "Blue Mountains National Park",
+      "managedBy": "NPWS",
+      "type": "day",
+      "tier": 2,
+      "distanceKm": 10,
+      "grade": "Moderate",
+      "coverage": "full",
+      "coverageNote": null,
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/federal-pass/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "blue-gum-forest",
+      "name": "Blue Gum Forest Track",
+      "region": "Blue Mountains",
+      "park": "Blue Mountains National Park",
+      "managedBy": "NPWS",
+      "type": "day",
+      "tier": 2,
+      "distanceKm": 16,
+      "grade": "Moderate",
+      "coverage": "full",
+      "coverageNote": null,
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/pierces-pass-to-blue-gum-forest-walking-track/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "mount-solitary",
+      "name": "Mount Solitary Walking Track",
+      "region": "Blue Mountains",
+      "park": "Blue Mountains National Park",
+      "managedBy": "NPWS",
+      "type": "day",
+      "tier": 2,
+      "distanceKm": 16,
+      "grade": "Hard",
+      "coverage": "full",
+      "coverageNote": null,
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mount-solitary-walking-track/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "ruined-castle",
+      "name": "Ruined Castle Walking Track",
+      "region": "Blue Mountains",
+      "park": "Blue Mountains National Park",
+      "managedBy": "NPWS",
+      "type": "day",
+      "tier": 2,
+      "distanceKm": 6,
+      "grade": "Hard",
+      "coverage": "full",
+      "coverageNote": null,
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/ruined-castle-walking-track/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "prince-henry-cliff-walk",
+      "name": "Prince Henry Cliff Walk",
+      "region": "Blue Mountains",
+      "park": "Blue Mountains National Park",
+      "managedBy": "NPWS",
+      "type": "day",
+      "tier": 3,
+      "distanceKm": 7,
+      "grade": "Moderate",
+      "coverage": "full",
+      "coverageNote": null,
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/prince-henry-cliff-walk/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "overcliff-undercliff",
+      "name": "Overcliff-Undercliff Track",
+      "region": "Blue Mountains",
+      "park": "Blue Mountains National Park",
+      "managedBy": "NPWS",
+      "type": "day",
+      "tier": 3,
+      "distanceKm": 5,
+      "grade": "Moderate",
+      "coverage": "full",
+      "coverageNote": null,
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/overcliff-undercliff-track/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "govetts-leap-evans",
+      "name": "Govetts Leap to Evans Lookout",
+      "region": "Blue Mountains",
+      "park": "Blue Mountains National Park",
+      "managedBy": "NPWS",
+      "type": "day",
+      "tier": 3,
+      "distanceKm": 6,
+      "grade": "Moderate",
+      "coverage": "full",
+      "coverageNote": null,
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/cliff-top-walking-track/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "coast-track",
+      "name": "The Coast Track",
+      "region": "Sydney",
+      "park": "Royal National Park",
+      "managedBy": "NPWS",
+      "type": "day",
+      "tier": 1,
+      "distanceKm": 26,
+      "grade": "Hard",
+      "coverage": "full",
+      "coverageNote": null,
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/the-coast-track/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "spit-to-manly",
+      "name": "Spit Bridge to Manly Walk",
+      "region": "Sydney",
+      "park": "Sydney Harbour National Park",
+      "managedBy": "NPWS and councils",
+      "type": "day",
+      "tier": 1,
+      "distanceKm": 10,
+      "grade": "Moderate",
+      "coverage": "partial",
+      "coverageNote": "Parts of this walk are on council land. NPWS alerts cover the national park sections only.",
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/manly-scenic-walkway/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "barrenjoey",
+      "name": "Barrenjoey Lighthouse Walk",
+      "region": "Sydney",
+      "park": "Ku-ring-gai Chase National Park",
+      "managedBy": "NPWS",
+      "type": "day",
+      "tier": 1,
+      "distanceKm": 2,
+      "grade": "Moderate",
+      "coverage": "full",
+      "coverageNote": "The alert page address is for the lighthouse, not the track. It covers the same headland.",
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/barrenjoey-lighthouse/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "bondi-coogee",
+      "name": "Bondi to Coogee Coastal Walk",
+      "region": "Sydney",
+      "park": "Council land (Waverley and Randwick)",
+      "managedBy": "Waverley and Randwick councils",
+      "type": "day",
+      "tier": 1,
+      "distanceKm": 6,
+      "grade": "Easy",
+      "coverage": "none",
+      "coverageNote": "Managed by Waverley and Randwick councils. NPWS alerts do not apply, so this page cannot confirm the walk is open. Check the council websites.",
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.waverley.nsw.gov.au/recreation/beaches_and_coast",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "great-north-walk",
+      "name": "Great North Walk, full route",
+      "region": "Sydney",
+      "park": "Many (NPWS, council, state forest)",
+      "managedBy": "Varies by section",
+      "type": "multi",
+      "tier": 1,
+      "distanceKm": 250,
+      "grade": "Hard",
+      "coverage": "partial",
+      "coverageNote": "NPWS alerts cover only the park sections listed. Other sections cross council land and state forest, which these alerts do not cover.",
+      "status": "Could not read",
+      "reason": "Lane Cove National Park: The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Lane Cove National Park",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/great-north-walk-lane-cove-national-park/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        },
+        {
+          "name": "Ku-ring-gai Chase National Park",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/great-north-walk-in-kuringgai-chase-national-park/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        },
+        {
+          "name": "Brisbane Water National Park",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/great-north-walk-brisbane-water-national-park/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        },
+        {
+          "name": "Palm Grove Nature Reserve",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/great-north-walk-palm-grove-nature-reserve/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "gnw-kuringgai",
+      "name": "Great North Walk, Ku-ring-gai Chase section",
+      "region": "Sydney",
+      "park": "Ku-ring-gai Chase National Park",
+      "managedBy": "NPWS",
+      "type": "day",
+      "tier": 3,
+      "distanceKm": 27,
+      "grade": "Hard",
+      "coverage": "full",
+      "coverageNote": null,
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/great-north-walk-in-kuringgai-chase-national-park/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "sphinx-bobbin",
+      "name": "Sphinx Memorial to Bobbin Head",
+      "region": "Sydney",
+      "park": "Ku-ring-gai Chase National Park",
+      "managedBy": "NPWS",
+      "type": "day",
+      "tier": 3,
+      "distanceKm": 10,
+      "grade": "Moderate",
+      "coverage": "full",
+      "coverageNote": null,
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/sphinx-memorial-to-bobbin-head-loop-track/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "karloo",
+      "name": "Karloo Walking Track",
+      "region": "Sydney",
+      "park": "Royal National Park",
+      "managedBy": "NPWS",
+      "type": "day",
+      "tier": 3,
+      "distanceKm": 10,
+      "grade": "Moderate",
+      "coverage": "full",
+      "coverageNote": null,
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/karloo-walking-track/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "bouddi-coastal",
+      "name": "Bouddi Coastal Walk",
+      "region": "Central Coast and Hunter",
+      "park": "Bouddi National Park",
+      "managedBy": "NPWS",
+      "type": "day",
+      "tier": 3,
+      "distanceKm": 8,
+      "grade": "Moderate",
+      "coverage": "full",
+      "coverageNote": null,
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bouddi-coastal-walk/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "tomaree-head",
+      "name": "Tomaree Head Summit Walk",
+      "region": "Central Coast and Hunter",
+      "park": "Tomaree National Park",
+      "managedBy": "NPWS",
+      "type": "day",
+      "tier": 2,
+      "distanceKm": 2.2,
+      "grade": "Moderate",
+      "coverage": "full",
+      "coverageNote": null,
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/tomaree-head-summit-walk/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "tomaree-coastal",
+      "name": "Tomaree Coastal Walk",
+      "region": "Central Coast and Hunter",
+      "park": "Tomaree National Park",
+      "managedBy": "NPWS",
+      "type": "multi",
+      "tier": 2,
+      "distanceKm": 27,
+      "grade": "Hard",
+      "coverage": "full",
+      "coverageNote": null,
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/tomaree-coastal-walk-app/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "mungo",
+      "name": "Mungo Walking Track",
+      "region": "Central Coast and Hunter",
+      "park": "Myall Lakes National Park",
+      "managedBy": "NPWS",
+      "type": "day",
+      "tier": 2,
+      "distanceKm": 21,
+      "grade": "Moderate",
+      "coverage": "full",
+      "coverageNote": null,
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mungo-walking-track/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "pigeon-house",
+      "name": "Pigeon House Mountain (Didthul)",
+      "region": "South Coast",
+      "park": "Morton National Park",
+      "managedBy": "NPWS",
+      "type": "day",
+      "tier": 2,
+      "distanceKm": 7.1,
+      "grade": "Very Hard",
+      "coverage": "full",
+      "coverageNote": null,
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/pigeon-house-mountain-didthul-walking-track/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "murramarang-south-coast",
+      "name": "Murramarang South Coast Walk",
+      "region": "South Coast",
+      "park": "Murramarang National Park",
+      "managedBy": "NPWS",
+      "type": "multi",
+      "tier": 2,
+      "distanceKm": 34,
+      "grade": "Hard",
+      "coverage": "full",
+      "coverageNote": null,
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/murramarang-south-coast-walk-camping-only/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "pretty-pebbly",
+      "name": "Pretty Beach to Pebbly Beach",
+      "region": "South Coast",
+      "park": "Murramarang National Park",
+      "managedBy": "NPWS",
+      "type": "day",
+      "tier": 3,
+      "distanceKm": 7,
+      "grade": "Moderate",
+      "coverage": "full",
+      "coverageNote": null,
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/pretty-beach-to-pebbly-beach-walking-track/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "minnamurra-falls",
+      "name": "Minnamurra Falls Walk",
+      "region": "South Coast",
+      "park": "Budderoo National Park",
+      "managedBy": "NPWS",
+      "type": "day",
+      "tier": 3,
+      "distanceKm": 2.6,
+      "grade": "Easy",
+      "coverage": "full",
+      "coverageNote": null,
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/minnamurra-falls-walk/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "light-to-light",
+      "name": "Light to Light Walk",
+      "region": "South Coast",
+      "park": "Beowa National Park",
+      "managedBy": "NPWS",
+      "type": "multi",
+      "tier": 1,
+      "distanceKm": 32,
+      "grade": "Hard",
+      "coverage": "full",
+      "coverageNote": null,
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/light-to-light-walk-camping-self-guided/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "kosciuszko-summit",
+      "name": "Mount Kosciuszko Summit Walk",
+      "region": "Snowy Mountains",
+      "park": "Kosciuszko National Park",
+      "managedBy": "NPWS",
+      "type": "day",
+      "tier": 1,
+      "distanceKm": 18,
+      "grade": "Very Hard",
+      "coverage": "full",
+      "coverageNote": null,
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mount-kosciuszko-summit-walk/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "main-range",
+      "name": "Main Range Walking Track",
+      "region": "Snowy Mountains",
+      "park": "Kosciuszko National Park",
+      "managedBy": "NPWS",
+      "type": "day",
+      "tier": 2,
+      "distanceKm": 22,
+      "grade": "Very Hard",
+      "coverage": "full",
+      "coverageNote": null,
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/main-range-walking-track/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "snowies-alpine-walk",
+      "name": "Snowies Alpine Walk",
+      "region": "Snowy Mountains",
+      "park": "Kosciuszko National Park",
+      "managedBy": "NPWS",
+      "type": "multi",
+      "tier": 2,
+      "distanceKm": 56,
+      "grade": "Very Hard",
+      "coverage": "full",
+      "coverageNote": null,
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/experiences/snowies-alpine-walk/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "cape-byron",
+      "name": "Cape Byron Walking Track",
+      "region": "North Coast",
+      "park": "Walgun Cape Byron State Conservation Area",
+      "managedBy": "NPWS and Byron Shire Council",
+      "type": "day",
+      "tier": 1,
+      "distanceKm": null,
+      "grade": null,
+      "coverage": "partial",
+      "coverageNote": "Parts of the walk, including town sections and Lighthouse Road, are managed by Byron Shire Council. NPWS alerts cover the reserve only.",
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/walgun-cape-byron-walking-track/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "wonga-walk",
+      "name": "Wonga Walk",
+      "region": "North Coast",
+      "park": "Dorrigo National Park",
+      "managedBy": "NPWS",
+      "type": "day",
+      "tier": 3,
+      "distanceKm": 6,
+      "grade": "Moderate",
+      "coverage": "full",
+      "coverageNote": null,
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/wonga-walk/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "minyon-falls",
+      "name": "Minyon Falls Walking Track",
+      "region": "North Coast",
+      "park": "Nightcap National Park",
+      "managedBy": "NPWS",
+      "type": "day",
+      "tier": 2,
+      "distanceKm": 4,
+      "grade": "Easy",
+      "coverage": "full",
+      "coverageNote": null,
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/minyon-falls-walking-track/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "brindle-creek",
+      "name": "Brindle Creek Walking Track",
+      "region": "North Coast",
+      "park": "Border Ranges National Park",
+      "managedBy": "NPWS",
+      "type": "day",
+      "tier": 3,
+      "distanceKm": 3,
+      "grade": "Moderate",
+      "coverage": "full",
+      "coverageNote": null,
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/brindle-creek-walking-track/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "gidjuum-gulganyi",
+      "name": "Gidjuum Gulganyi Walk",
+      "region": "North Coast",
+      "park": "Nightcap, Mount Jerusalem and Whian Whian",
+      "managedBy": "NPWS",
+      "type": "multi",
+      "tier": 2,
+      "distanceKm": 42,
+      "grade": "Hard",
+      "coverage": "full",
+      "coverageNote": null,
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/gidjuum-gulganyi-walk-camping-self-guided/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "green-gully",
+      "name": "Green Gully Track",
+      "region": "New England",
+      "park": "Oxley Wild Rivers National Park",
+      "managedBy": "NPWS",
+      "type": "multi",
+      "tier": 2,
+      "distanceKm": 65,
+      "grade": "Hard",
+      "coverage": "full",
+      "coverageNote": null,
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/the-green-gully-track-cabins/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "breadknife",
+      "name": "Breadknife and Grand High Tops",
+      "region": "North West",
+      "park": "Warrumbungle National Park",
+      "managedBy": "NPWS",
+      "type": "day",
+      "tier": 1,
+      "distanceKm": 14.5,
+      "grade": "Hard",
+      "coverage": "full",
+      "coverageNote": null,
+      "status": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/breadknife-and-grand-high-tops-walk/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "k2k",
+      "name": "Kanangra to Katoomba (K2K)",
+      "region": "Blue Mountains",
+      "park": "Kanangra-Boyd and Blue Mountains National Parks",
+      "managedBy": "NPWS",
+      "type": "multi",
+      "tier": 2,
+      "distanceKm": 45,
+      "grade": "Very Hard",
+      "coverage": "partial",
+      "coverageNote": "There is no NPWS page for this route. Park alerts are read for the two parks it crosses, but conditions such as track regrowth and river levels are not covered. Check with Bushwalking NSW before going.",
+      "status": "Could not read",
+      "reason": "Kanangra-Boyd National Park (Kanangra Walls to the Cox's River): The alert page could not be read (Alerts section not found on the page).",
+      "checkedAt": "2026-12-14T20:13:27.783Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Kanangra-Boyd National Park (Kanangra Walls to the Cox's River)",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kanangraboyd-national-park/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        },
+        {
+          "name": "Blue Mountains National Park (Cox's River to Katoomba)",
+          "status": "Could not read",
+          "reason": "The alert page could not be read (Alerts section not found on the page).",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/blue-mountains-national-park/local-alerts",
+              "ok": false,
+              "error": "Alerts section not found on the page"
+            }
+          ],
+          "checkedAt": "2026-12-14T20:13:27.783Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ]
+    }
+  ],
+  "reviewQueue": [
+    {
+      "walkId": "grand-canyon",
+      "walk": "Grand Canyon Track",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "national-pass",
+      "walk": "National Pass",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "grand-cliff-top",
+      "walk": "Grand Cliff Top Walk",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "six-foot-track",
+      "walk": "Six Foot Track",
+      "unit": "Whole route (NPWS alert page)",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "wentworth-pass",
+      "walk": "Wentworth Pass Loop",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "federal-pass",
+      "walk": "Federal Pass",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "blue-gum-forest",
+      "walk": "Blue Gum Forest Track",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "mount-solitary",
+      "walk": "Mount Solitary Walking Track",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "ruined-castle",
+      "walk": "Ruined Castle Walking Track",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "prince-henry-cliff-walk",
+      "walk": "Prince Henry Cliff Walk",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "overcliff-undercliff",
+      "walk": "Overcliff-Undercliff Track",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "govetts-leap-evans",
+      "walk": "Govetts Leap to Evans Lookout",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "coast-track",
+      "walk": "The Coast Track",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "spit-to-manly",
+      "walk": "Spit Bridge to Manly Walk",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "barrenjoey",
+      "walk": "Barrenjoey Lighthouse Walk",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "bondi-coogee",
+      "walk": "Bondi to Coogee Coastal Walk",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "great-north-walk",
+      "walk": "Great North Walk, full route",
+      "unit": "Lane Cove National Park",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "great-north-walk",
+      "walk": "Great North Walk, full route",
+      "unit": "Ku-ring-gai Chase National Park",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "great-north-walk",
+      "walk": "Great North Walk, full route",
+      "unit": "Brisbane Water National Park",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "great-north-walk",
+      "walk": "Great North Walk, full route",
+      "unit": "Palm Grove Nature Reserve",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "gnw-kuringgai",
+      "walk": "Great North Walk, Ku-ring-gai Chase section",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "sphinx-bobbin",
+      "walk": "Sphinx Memorial to Bobbin Head",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "karloo",
+      "walk": "Karloo Walking Track",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "bouddi-coastal",
+      "walk": "Bouddi Coastal Walk",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "tomaree-head",
+      "walk": "Tomaree Head Summit Walk",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "tomaree-coastal",
+      "walk": "Tomaree Coastal Walk",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "mungo",
+      "walk": "Mungo Walking Track",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "pigeon-house",
+      "walk": "Pigeon House Mountain (Didthul)",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "murramarang-south-coast",
+      "walk": "Murramarang South Coast Walk",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "pretty-pebbly",
+      "walk": "Pretty Beach to Pebbly Beach",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "minnamurra-falls",
+      "walk": "Minnamurra Falls Walk",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "light-to-light",
+      "walk": "Light to Light Walk",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "kosciuszko-summit",
+      "walk": "Mount Kosciuszko Summit Walk",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "main-range",
+      "walk": "Main Range Walking Track",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "snowies-alpine-walk",
+      "walk": "Snowies Alpine Walk",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "cape-byron",
+      "walk": "Cape Byron Walking Track",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "wonga-walk",
+      "walk": "Wonga Walk",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "minyon-falls",
+      "walk": "Minyon Falls Walking Track",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "brindle-creek",
+      "walk": "Brindle Creek Walking Track",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "gidjuum-gulganyi",
+      "walk": "Gidjuum Gulganyi Walk",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "green-gully",
+      "walk": "Green Gully Track",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "breadknife",
+      "walk": "Breadknife and Grand High Tops",
+      "unit": "Whole walk",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "k2k",
+      "walk": "Kanangra to Katoomba (K2K)",
+      "unit": "Kanangra-Boyd National Park (Kanangra Walls to the Cox's River)",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    },
+    {
+      "walkId": "k2k",
+      "walk": "Kanangra to Katoomba (K2K)",
+      "unit": "Blue Mountains National Park (Cox's River to Katoomba)",
+      "why": "Could not read",
+      "reason": "The alert page could not be read (Alerts section not found on the page)."
+    }
+  ]
+}
