@@ -33,7 +33,8 @@ function deepText() {
   return out.join(' ').replace(/ *\n */g, '\n').replace(/\n{2,}/g, '\n').trim();
 }
 
-const RESULTS_MARKER = /search results|matching locations|no current alerts|applies from|when:/i;
+// A page with alerts has a results list; a page with none says so in one of a few ways.
+const RESULTS_MARKER = /search results|matching locations|no current (or future )?alerts|no alerts|applies from|when:/i;
 
 function trimToAlerts(text) {
   const m = text.search(/search results/i);

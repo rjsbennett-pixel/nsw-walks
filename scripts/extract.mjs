@@ -11,7 +11,7 @@ export const TOOL = {
     properties: {
       page_readable: {
         type: 'boolean',
-        description: 'True only if the page shows its alerts section, either with alerts or with an explicit "no current alerts" message. False if it is only menu text, an error, or a blank page.',
+        description: 'True only if the page shows its alerts section, either with alerts or with an explicit message such as "There are no current or future alerts for this location". False if it is only menu text, an error, or a blank page.',
       },
       page_header_status: {
         type: ['string', 'null'],
