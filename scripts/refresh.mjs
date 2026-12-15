@@ -56,6 +56,11 @@ async function main() {
   }
   const failedPages = [...pages.values()].filter((p) => !p.ok).length;
   log(`Fetched ${pages.size - failedPages} pages, ${failedPages} failed`);
+  // Keep what the browser saw on failed pages, so a failure can be diagnosed from the run's saved files.
+  fs.mkdirSync(RAW, { recursive: true });
+  for (const [u, p] of pages) {
+    if (!p.ok && p.debug) fs.writeFileSync(path.join(RAW, `failed-${sha(u)}.txt`), `${u}\n${p.error}\n\n${p.debug}\n`);
+  }
 
   // 2. Classify and judge each unit (a walk, or a section of a route).
   let client = null, extractUnit = null;
@@ -177,8 +182,9 @@ async function main() {
   };
 
   const dest = ONLY ? PARTIAL : OUT;
-  if (!MOCK && !ONLY && previousOut && share > MAX_UNREADABLE_SHARE) {
-    console.error(`${unreadable} of ${withAddress.length} sections could not be read. Keeping the last good data.`);
+  // Never publish a run that mostly failed, even the first one: a wall of "Could not read" is worse than no page.
+  if (!MOCK && !ONLY && share > MAX_UNREADABLE_SHARE) {
+    console.error(`${unreadable} of ${withAddress.length} sections could not be read. ${previousOut ? 'Keeping the last good data.' : 'Nothing was published.'}`);
     process.exit(1);
   }
 
