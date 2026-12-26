@@ -153,7 +153,7 @@ async function main() {
     const worst = units.find((u) => u.status === status) ?? units[0];
     outWalks.push({
       id: walk.id, name: walk.name, region: walk.region, park: walk.park, managedBy: walk.managedBy,
-      type: walk.type, tier: walk.tier, distanceKm: walk.distanceKm, grade: walk.grade,
+      type: walk.type, tier: walk.tier, distanceKm: walk.distanceKm, grade: walk.grade, lat: walk.lat, lng: walk.lng, locConf: walk.locConf,
       coverage: walk.coverage, coverageNote: coverageNote(walk.coverage, walk.note),
       status,
       reason: units.length > 1 && status !== 'Open' ? `${worst.name}: ${worst.reason}` : worst.reason,

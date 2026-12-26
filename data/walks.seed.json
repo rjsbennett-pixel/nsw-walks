@@ -32,7 +32,10 @@
             "Grand Canyon"
           ]
         }
-      ]
+      ],
+      "lat": -33.6528,
+      "lng": 150.3135,
+      "locConf": "medium"
     },
     {
       "id": "national-pass",
@@ -65,7 +68,10 @@
             "Conservation Hut"
           ]
         }
-      ]
+      ],
+      "lat": -33.7203,
+      "lng": 150.3626,
+      "locConf": "high"
     },
     {
       "id": "grand-cliff-top",
@@ -100,7 +106,10 @@
             "Evans Lookout"
           ]
         }
-      ]
+      ],
+      "lat": -33.7327,
+      "lng": 150.312,
+      "locConf": "medium"
     },
     {
       "id": "six-foot-track",
@@ -133,7 +142,10 @@
             "Megalong"
           ]
         }
-      ]
+      ],
+      "lat": -33.703,
+      "lng": 150.2895,
+      "locConf": "high"
     },
     {
       "id": "wentworth-pass",
@@ -166,7 +178,10 @@
             "Darwins Walk"
           ]
         }
-      ]
+      ],
+      "lat": -33.7203,
+      "lng": 150.3626,
+      "locConf": "high"
     },
     {
       "id": "federal-pass",
@@ -201,7 +216,10 @@
             "Golden Stairs"
           ]
         }
-      ]
+      ],
+      "lat": -33.7291,
+      "lng": 150.3031,
+      "locConf": "high"
     },
     {
       "id": "blue-gum-forest",
@@ -234,7 +252,10 @@
             "Govetts Creek"
           ]
         }
-      ]
+      ],
+      "lat": -33.5996,
+      "lng": 150.3468,
+      "locConf": "medium"
     },
     {
       "id": "mount-solitary",
@@ -267,7 +288,10 @@
             "Furber Steps"
           ]
         }
-      ]
+      ],
+      "lat": -33.729,
+      "lng": 150.3013,
+      "locConf": "high"
     },
     {
       "id": "ruined-castle",
@@ -298,7 +322,10 @@
             "Katoomba"
           ]
         }
-      ]
+      ],
+      "lat": -33.7344,
+      "lng": 150.2824,
+      "locConf": "high"
     },
     {
       "id": "prince-henry-cliff-walk",
@@ -331,7 +358,10 @@
             "Katoomba Falls"
           ]
         }
-      ]
+      ],
+      "lat": -33.7235,
+      "lng": 150.3347,
+      "locConf": "medium"
     },
     {
       "id": "overcliff-undercliff",
@@ -362,7 +392,10 @@
             "Princes Rock"
           ]
         }
-      ]
+      ],
+      "lat": -33.7252,
+      "lng": 150.3695,
+      "locConf": "high"
     },
     {
       "id": "govetts-leap-evans",
@@ -395,7 +428,10 @@
             "Blackheath"
           ]
         }
-      ]
+      ],
+      "lat": -33.6279,
+      "lng": 150.3115,
+      "locConf": "high"
     },
     {
       "id": "coast-track",
@@ -430,7 +466,10 @@
             "Wattamolla"
           ]
         }
-      ]
+      ],
+      "lat": -34.0827,
+      "lng": 151.151,
+      "locConf": "high"
     },
     {
       "id": "spit-to-manly",
@@ -465,7 +504,10 @@
             "Fairlight"
           ]
         }
-      ]
+      ],
+      "lat": -33.802,
+      "lng": 151.246,
+      "locConf": "high"
     },
     {
       "id": "barrenjoey",
@@ -496,7 +538,10 @@
             "Smugglers Track"
           ]
         }
-      ]
+      ],
+      "lat": -33.5802,
+      "lng": 151.3298,
+      "locConf": "medium"
     },
     {
       "id": "bondi-coogee",
@@ -535,7 +580,10 @@
             "Waverley Cemetery"
           ]
         }
-      ]
+      ],
+      "lat": -33.895,
+      "lng": 151.274,
+      "locConf": "high"
     },
     {
       "id": "great-north-walk",
@@ -597,7 +645,10 @@
             "Palm Grove"
           ]
         }
-      ]
+      ],
+      "lat": -33.863,
+      "lng": 151.21,
+      "locConf": "high"
     },
     {
       "id": "gnw-kuringgai",
@@ -632,7 +683,10 @@
             "Governor Phillip"
           ]
         }
-      ]
+      ],
+      "lat": -33.66,
+      "lng": 151.161,
+      "locConf": "medium"
     },
     {
       "id": "sphinx-bobbin",
@@ -663,7 +717,10 @@
             "Warrimoo"
           ]
         }
-      ]
+      ],
+      "lat": -33.6888,
+      "lng": 151.1559,
+      "locConf": "high"
     },
     {
       "id": "karloo",
@@ -694,7 +751,10 @@
             "Uloola Falls"
           ]
         }
-      ]
+      ],
+      "lat": -34.0848,
+      "lng": 151.0074,
+      "locConf": "low"
     },
     {
       "id": "bouddi-coastal",
@@ -727,7 +787,10 @@
             "Killcare"
           ]
         }
-      ]
+      ],
+      "lat": -33.531,
+      "lng": 151.363,
+      "locConf": "medium"
     },
     {
       "id": "tomaree-head",
@@ -756,7 +819,10 @@
             "Zenith Beach"
           ]
         }
-      ]
+      ],
+      "lat": -32.715,
+      "lng": 152.186,
+      "locConf": "high"
     },
     {
       "id": "tomaree-coastal",
@@ -791,7 +857,10 @@
             "Wreck Beach"
           ]
         }
-      ]
+      ],
+      "lat": -32.783,
+      "lng": 152.075,
+      "locConf": "low"
     },
     {
       "id": "mungo",
@@ -822,7 +891,10 @@
             "Bombah Point"
           ]
         }
-      ]
+      ],
+      "lat": -32.5118,
+      "lng": 152.326,
+      "locConf": "medium"
     },
     {
       "id": "pigeon-house",
@@ -853,7 +925,10 @@
             "Ulladulla"
           ]
         }
-      ]
+      ],
+      "lat": -35.3493,
+      "lng": 150.265,
+      "locConf": "high"
     },
     {
       "id": "murramarang-south-coast",
@@ -888,7 +963,10 @@
             "Depot Beach"
           ]
         }
-      ]
+      ],
+      "lat": -35.6084,
+      "lng": 150.3283,
+      "locConf": "medium"
     },
     {
       "id": "pretty-pebbly",
@@ -917,7 +995,10 @@
             "Pebbly Beach"
           ]
         }
-      ]
+      ],
+      "lat": -35.5629,
+      "lng": 150.3712,
+      "locConf": "medium"
     },
     {
       "id": "minnamurra-falls",
@@ -948,7 +1029,10 @@
             "Lower Falls"
           ]
         }
-      ]
+      ],
+      "lat": -34.6347,
+      "lng": 150.7273,
+      "locConf": "high"
     },
     {
       "id": "light-to-light",
@@ -983,7 +1067,10 @@
             "Twofold Bay"
           ]
         }
-      ]
+      ],
+      "lat": -37.2615,
+      "lng": 150.0495,
+      "locConf": "medium"
     },
     {
       "id": "kosciuszko-summit",
@@ -1016,7 +1103,10 @@
             "Charlotte Pass"
           ]
         }
-      ]
+      ],
+      "lat": -36.494,
+      "lng": 148.288,
+      "locConf": "high"
     },
     {
       "id": "main-range",
@@ -1049,7 +1139,10 @@
             "Seamans Hut"
           ]
         }
-      ]
+      ],
+      "lat": -36.435,
+      "lng": 148.332,
+      "locConf": "high"
     },
     {
       "id": "snowies-alpine-walk",
@@ -1084,7 +1177,10 @@
             "Perisher"
           ]
         }
-      ]
+      ],
+      "lat": -36.382,
+      "lng": 148.373,
+      "locConf": "medium"
     },
     {
       "id": "cape-byron",
@@ -1123,7 +1219,10 @@
             "boardwalk"
           ]
         }
-      ]
+      ],
+      "lat": -28.639,
+      "lng": 153.636,
+      "locConf": "high"
     },
     {
       "id": "wonga-walk",
@@ -1154,7 +1253,10 @@
             "Tristania Falls"
           ]
         }
-      ]
+      ],
+      "lat": -30.364,
+      "lng": 152.729,
+      "locConf": "high"
     },
     {
       "id": "minyon-falls",
@@ -1185,7 +1287,10 @@
             "Rocky Creek Dam"
           ]
         }
-      ]
+      ],
+      "lat": -28.613,
+      "lng": 153.39,
+      "locConf": "high"
     },
     {
       "id": "brindle-creek",
@@ -1216,7 +1321,10 @@
             "Brindle Creek"
           ]
         }
-      ]
+      ],
+      "lat": -28.372,
+      "lng": 153.087,
+      "locConf": "low"
     },
     {
       "id": "gidjuum-gulganyi",
@@ -1251,7 +1359,10 @@
             "Minyon Falls"
           ]
         }
-      ]
+      ],
+      "lat": -28.632,
+      "lng": 153.318,
+      "locConf": "low"
     },
     {
       "id": "green-gully",
@@ -1284,7 +1395,10 @@
             "Oxley Wild Rivers"
           ]
         }
-      ]
+      ],
+      "lat": -31.019,
+      "lng": 152.096,
+      "locConf": "low"
     },
     {
       "id": "breadknife",
@@ -1319,7 +1433,10 @@
             "Siding Spring"
           ]
         }
-      ]
+      ],
+      "lat": -31.2864,
+      "lng": 148.9975,
+      "locConf": "medium"
     },
     {
       "id": "k2k",
@@ -1369,7 +1486,10 @@
             "Coxs River"
           ]
         }
-      ]
+      ],
+      "lat": -33.993,
+      "lng": 150.122,
+      "locConf": "high"
     }
   ]
 }
