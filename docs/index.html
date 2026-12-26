@@ -298,8 +298,16 @@ function render() {
 let map = null, cluster = null, locs = {};
 function initMap() {
   if (!window.L) { $('mapwrap').hidden = true; return; }
-  map = L.map('map', { scrollWheelZoom: false, minZoom: 5 }).setView([-33.2, 150.6], 6);
+  const NSW_BOUNDS = [[-37.6, 140.9], [-28.0, 153.8]];
+  map = L.map('map', { scrollWheelZoom: false, zoomSnap: 0.25, maxBounds: [[-38.6, 139.6], [-27.2, 155.2]], maxBoundsViscosity: 0.9 });
+  map.fitBounds(NSW_BOUNDS, { animate: false, padding: [24, 24] });
+  map.setMinZoom(map.getZoom() - 0.5);
   L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 15, attribution: 'Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, SRTM | Style &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)' }).addTo(map);
+  fetch('data/nsw.json').then((r) => r.json()).then((rings) => {
+    const world = [[-89, -179.9], [-89, 179.9], [89, 179.9], [89, -179.9]];
+    L.polygon([world, ...rings], { stroke: false, fillColor: '#EEEBE3', fillOpacity: 0.78, interactive: false, fillRule: 'evenodd' }).addTo(map);
+    L.polyline(rings[0], { color: '#3F5237', weight: 1.5, opacity: 0.8, interactive: false }).addTo(map);
+  }).catch(() => {});
   cluster = L.markerClusterGroup({ maxClusterRadius: 38, showCoverageOnHover: false, iconCreateFunction: (c) => L.divIcon({ html: `<div class="pin clus">${c.getChildCount()}</div>`, className: '', iconSize: [36, 36] }) });
   map.addLayer(cluster);
   map.on('click', () => map.scrollWheelZoom.enable());
