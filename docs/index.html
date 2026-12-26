@@ -10,6 +10,8 @@
 <meta property="og:image" content="https://rjsbennett-pixel.github.io/nsw-walks/img/escarpment.jpg">
 <meta property="og:type" content="website">
 <meta name="color-scheme" content="light">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="vendor/MarkerCluster.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -105,6 +107,17 @@
   footer.wrap { padding:40px 24px 56px; font-size:14px; line-height:1.6; color:var(--muted); }
   footer .row { display:flex; flex-wrap:wrap; gap:20px 40px; align-items:flex-start; justify-content:space-between; }
   footer p { margin:0 0 10px; max-width:70ch; }
+  .mapwrap { margin:0 0 30px; }
+  #map { height:480px; border:1px solid var(--line); border-radius:2px; background:#DFE3D8; font-family:var(--text); }
+  .mapnote { margin:8px 0 0; font:400 12px var(--mono); color:var(--muted); letter-spacing:.02em; }
+  .pin { width:26px; height:26px; border-radius:50%; border:2px solid #fff; display:flex; align-items:center; justify-content:center; font:700 13px var(--mono); box-shadow:0 1px 4px rgba(0,0,0,.5); }
+  .pin.clus { width:36px; height:36px; background:#1E2421; color:#F8F6F0; font-size:14px; border-width:3px; }
+  .leaflet-marker-icon:focus-visible .pin { outline:3px solid var(--sand); outline-offset:2px; }
+  .leaflet-popup-content-wrapper { border-radius:3px; }
+  .pop { font:400 14px/1.4 var(--text); color:var(--ink); } .pop strong { font:700 16px/1.25 var(--display); display:block; margin-bottom:6px; }
+  .pop .m { font:400 12px var(--mono); color:var(--muted); margin-top:6px; }
+  .pop button { margin-top:10px; min-height:40px; width:100%; border:0; border-radius:3px; background:var(--ink); color:#fff; font:600 14px var(--text); cursor:pointer; }
+  .card.flash { outline:3px solid var(--sand); outline-offset:2px; }
   .sr { position:absolute; left:-9999px; }
   @media (max-width:720px) {
     h1 { font-size:50px; } h2 { font-size:30px; } .lede { font-size:17px; } .hero { min-height:640px; }
@@ -112,6 +125,7 @@
     .hero > img { object-position:35% 55%; }
     .wrap { padding-left:16px; padding-right:16px; } footer.wrap { padding-left:16px; padding-right:16px; } .nav nav { gap:14px; } .btn { justify-content:center; width:100%; }
     .chips { flex-wrap:nowrap; overflow-x:auto; padding-bottom:4px; } .chip { flex:0 0 auto; }
+    #map { height:380px; }
     .band img { height:300px; } .rec .box { padding:24px 20px; } .why { gap:28px; } .why .tx p { font-size:16px; }
   }
 </style>
@@ -153,6 +167,8 @@
     <select id="sort" aria-label="Sort order"><option value="region">Group by region</option><option value="status">Worst status first</option></select>
   </div>
   <noscript>This page needs JavaScript to show the walks.</noscript>
+  <div class="mapwrap" id="mapwrap"><div id="map" role="region" aria-label="Map of the walks, showing approximate trailhead locations"></div>
+    <p class="mapnote">Pins show approximate trailheads, coloured by today&rsquo;s status. Use the official park map to navigate. Click the map to turn on scroll zoom.</p></div>
   <div id="list"></div>
 </main>
 
@@ -199,6 +215,8 @@
   </div>
 </footer>
 
+<script src="vendor/leaflet.js"></script>
+<script src="vendor/leaflet.markercluster.js"></script>
 <script>
 const STATUSES = ['Closed', 'Part closed', 'Check', 'Open with notices', 'Open', 'Could not read'];
 const RANK = { 'Open': 0, 'Open with notices': 1, 'Could not read': 2, 'Check': 3, 'Part closed': 4, 'Closed': 5 };
@@ -241,7 +259,7 @@ function cardHtml(w) {
     ${s.stale ? `<div class="ev d">Showing the last good reading.</div>` : ''}
     ${evidenceHtml(s)}
     <div class="src">${s.sources.map((x) => `<a href="${esc(x.url)}" rel="noopener" target="_blank">Official alert page</a>${x.ok ? '' : ' (not read)'}`).join(' &middot; ')}</div>`).join('');
-  return `<article class="card" style="border-left-color:${BAR[w.status] || '#8A949C'}">
+  return `<article class="card" id="walk-${esc(w.id)}" style="border-left-color:${BAR[w.status] || '#8A949C'}">
     <div class="top"><div><h4 class="name">${esc(w.name)}</h4><p class="meta">${esc(meta)}</p></div>${pill(w.status)}</div>
     <p class="reason">${esc(w.reason)}</p>
     ${w.coverageNote ? `<p class="cov">${esc(w.coverageNote)}</p>` : ''}
@@ -260,6 +278,7 @@ function render() {
     (!q || (w.name + ' ' + w.park + ' ' + w.region).toLowerCase().includes(q)));
 
   document.querySelectorAll('#statusChips .chip').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.s || '') === state.status)));
+  updateMap(list);
 
   if (!list.length) { $('list').innerHTML = '<p class="empty">No walks match these filters.</p>'; return; }
 
@@ -276,6 +295,51 @@ function render() {
     byRegion.get(r).sort((a, b) => a.tier - b.tier || a.name.localeCompare(b.name)).map(cardHtml).join('') + '</div>').join('');
 }
 
+let map = null, cluster = null, locs = {};
+function initMap() {
+  if (!window.L) { $('mapwrap').hidden = true; return; }
+  map = L.map('map', { scrollWheelZoom: false, minZoom: 5 }).setView([-33.2, 150.6], 6);
+  L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 15, attribution: 'Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, SRTM | Style &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)' }).addTo(map);
+  cluster = L.markerClusterGroup({ maxClusterRadius: 38, showCoverageOnHover: false, iconCreateFunction: (c) => L.divIcon({ html: `<div class="pin clus">${c.getChildCount()}</div>`, className: '', iconSize: [36, 36] }) });
+  map.addLayer(cluster);
+  map.on('click', () => map.scrollWheelZoom.enable());
+  map.on('mouseout', () => map.scrollWheelZoom.disable());
+  map.on('popupopen', (e) => {
+    const b = e.popup.getElement().querySelector('[data-go]');
+    if (b) b.addEventListener('click', () => goToWalk(b.dataset.go));
+  });
+}
+function goToWalk(id) {
+  const el = $('walk-' + id);
+  if (!el) return;
+  map.closePopup();
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  el.tabIndex = -1; el.focus({ preventScroll: true });
+  el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 2200);
+}
+function popupHtml(w, loc) {
+  const conf = loc.conf === 'low' ? 'Very rough location' : 'Approximate trailhead';
+  return `<div class="pop"><strong>${esc(w.name)}</strong>${pill(w.status)}<div class="m">${esc(w.park)}</div><div class="m">${conf}</div><button type="button" data-go="${esc(w.id)}">See this walk&rsquo;s details</button></div>`;
+}
+function updateMap(list) {
+  if (!map) return;
+  cluster.clearLayers();
+  const pts = [];
+  for (const w of list) {
+    const loc = w.lat != null ? { lat: w.lat, lng: w.lng, conf: w.locConf } : locs[w.id];
+    if (!loc) continue;
+    const dark = w.status === 'Check' ? '#1E2421' : '#fff';
+    const m = L.marker([loc.lat, loc.lng], {
+      icon: L.divIcon({ className: '', html: `<div class="pin" style="background:${BAR[w.status]};color:${dark}">${ICON[w.status]}</div>`, iconSize: [26, 26] }),
+      title: `${w.name}: ${w.status}`, alt: `${w.name}: ${w.status}`,
+    });
+    m.bindPopup(popupHtml(w, loc), { maxWidth: 260 });
+    cluster.addLayer(m);
+    pts.push([loc.lat, loc.lng]);
+  }
+  if (pts.length) map.fitBounds(pts, { padding: [30, 30], maxZoom: 11 });
+}
+
 function buildControls() {
   const counts = state.data.meta.statusCounts || {};
   const total = state.data.walks.length;
@@ -288,10 +352,13 @@ function buildControls() {
   for (const id of ['region', 'tier', 'sort']) $(id).addEventListener('change', (e) => { state[id] = e.target.value; render(); });
 }
 
+const locP = fetch('data/locations.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
 fetch('data/walks.json', { cache: 'no-cache' })
   .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-  .then((data) => {
+  .then(async (data) => {
     state.data = data;
+    locs = await locP;
+    initMap();
     const gen = data.meta.generatedAt;
     $('updated').textContent = `Map key / last checked ${fmtWhen(gen)} (Sydney time)`;
     const ageH = (Date.now() - new Date(gen)) / 3600000;
