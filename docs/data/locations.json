@@ -1,1 +1,202 @@
-{"grand-canyon":{"lat":-33.6528,"lng":150.3135,"conf":"medium"},"national-pass":{"lat":-33.7203,"lng":150.3626,"conf":"high"},"grand-cliff-top":{"lat":-33.7327,"lng":150.312,"conf":"medium"},"six-foot-track":{"lat":-33.703,"lng":150.2895,"conf":"high"},"wentworth-pass":{"lat":-33.7203,"lng":150.3626,"conf":"high"},"federal-pass":{"lat":-33.7291,"lng":150.3031,"conf":"high"},"blue-gum-forest":{"lat":-33.5996,"lng":150.3468,"conf":"medium"},"mount-solitary":{"lat":-33.729,"lng":150.3013,"conf":"high"},"ruined-castle":{"lat":-33.7344,"lng":150.2824,"conf":"high"},"prince-henry-cliff-walk":{"lat":-33.7235,"lng":150.3347,"conf":"medium"},"overcliff-undercliff":{"lat":-33.7252,"lng":150.3695,"conf":"high"},"govetts-leap-evans":{"lat":-33.6279,"lng":150.3115,"conf":"high"},"coast-track":{"lat":-34.0827,"lng":151.151,"conf":"high"},"spit-to-manly":{"lat":-33.802,"lng":151.246,"conf":"high"},"barrenjoey":{"lat":-33.5802,"lng":151.3298,"conf":"medium"},"bondi-coogee":{"lat":-33.895,"lng":151.274,"conf":"high"},"great-north-walk":{"lat":-33.863,"lng":151.21,"conf":"high"},"gnw-kuringgai":{"lat":-33.66,"lng":151.161,"conf":"medium"},"sphinx-bobbin":{"lat":-33.6888,"lng":151.1559,"conf":"high"},"karloo":{"lat":-34.0848,"lng":151.0074,"conf":"low"},"bouddi-coastal":{"lat":-33.531,"lng":151.363,"conf":"medium"},"tomaree-head":{"lat":-32.715,"lng":152.186,"conf":"high"},"tomaree-coastal":{"lat":-32.783,"lng":152.075,"conf":"low"},"mungo":{"lat":-32.5118,"lng":152.326,"conf":"medium"},"pigeon-house":{"lat":-35.3493,"lng":150.265,"conf":"high"},"murramarang-south-coast":{"lat":-35.6084,"lng":150.3283,"conf":"medium"},"pretty-pebbly":{"lat":-35.5629,"lng":150.3712,"conf":"medium"},"minnamurra-falls":{"lat":-34.6347,"lng":150.7273,"conf":"high"},"light-to-light":{"lat":-37.2615,"lng":150.0495,"conf":"medium"},"kosciuszko-summit":{"lat":-36.494,"lng":148.288,"conf":"high"},"main-range":{"lat":-36.435,"lng":148.332,"conf":"high"},"snowies-alpine-walk":{"lat":-36.382,"lng":148.373,"conf":"medium"},"cape-byron":{"lat":-28.639,"lng":153.636,"conf":"high"},"wonga-walk":{"lat":-30.364,"lng":152.729,"conf":"high"},"minyon-falls":{"lat":-28.613,"lng":153.39,"conf":"high"},"brindle-creek":{"lat":-28.372,"lng":153.087,"conf":"low"},"gidjuum-gulganyi":{"lat":-28.632,"lng":153.318,"conf":"low"},"green-gully":{"lat":-31.019,"lng":152.096,"conf":"low"},"breadknife":{"lat":-31.2864,"lng":148.9975,"conf":"medium"},"k2k":{"lat":-33.993,"lng":150.122,"conf":"high"}}
+{
+ "grand-canyon": {
+  "lat": -33.6528,
+  "lng": 150.3135,
+  "conf": "medium"
+ },
+ "national-pass": {
+  "lat": -33.7203,
+  "lng": 150.3626,
+  "conf": "high"
+ },
+ "grand-cliff-top": {
+  "lat": -33.7327,
+  "lng": 150.312,
+  "conf": "medium"
+ },
+ "six-foot-track": {
+  "lat": -33.703,
+  "lng": 150.2895,
+  "conf": "high"
+ },
+ "wentworth-pass": {
+  "lat": -33.7203,
+  "lng": 150.3626,
+  "conf": "high"
+ },
+ "federal-pass": {
+  "lat": -33.7291,
+  "lng": 150.3031,
+  "conf": "high"
+ },
+ "blue-gum-forest": {
+  "lat": -33.5996,
+  "lng": 150.3468,
+  "conf": "medium"
+ },
+ "mount-solitary": {
+  "lat": -33.729,
+  "lng": 150.3013,
+  "conf": "high"
+ },
+ "ruined-castle": {
+  "lat": -33.7344,
+  "lng": 150.2824,
+  "conf": "high"
+ },
+ "prince-henry-cliff-walk": {
+  "lat": -33.7235,
+  "lng": 150.3347,
+  "conf": "medium"
+ },
+ "overcliff-undercliff": {
+  "lat": -33.7252,
+  "lng": 150.3695,
+  "conf": "high"
+ },
+ "govetts-leap-evans": {
+  "lat": -33.6279,
+  "lng": 150.3115,
+  "conf": "high"
+ },
+ "coast-track": {
+  "lat": -34.0827,
+  "lng": 151.151,
+  "conf": "high"
+ },
+ "spit-to-manly": {
+  "lat": -33.802,
+  "lng": 151.246,
+  "conf": "high"
+ },
+ "barrenjoey": {
+  "lat": -33.5802,
+  "lng": 151.3298,
+  "conf": "medium"
+ },
+ "bondi-coogee": {
+  "lat": -33.895,
+  "lng": 151.274,
+  "conf": "high"
+ },
+ "great-north-walk": {
+  "lat": -33.863,
+  "lng": 151.21,
+  "conf": "high"
+ },
+ "sphinx-bobbin": {
+  "lat": -33.6888,
+  "lng": 151.1559,
+  "conf": "high"
+ },
+ "karloo": {
+  "lat": -34.0848,
+  "lng": 151.0074,
+  "conf": "low"
+ },
+ "bouddi-coastal": {
+  "lat": -33.531,
+  "lng": 151.363,
+  "conf": "medium"
+ },
+ "tomaree-head": {
+  "lat": -32.715,
+  "lng": 152.186,
+  "conf": "high"
+ },
+ "tomaree-coastal": {
+  "lat": -32.783,
+  "lng": 152.075,
+  "conf": "low"
+ },
+ "mungo": {
+  "lat": -32.5118,
+  "lng": 152.326,
+  "conf": "medium"
+ },
+ "pigeon-house": {
+  "lat": -35.3493,
+  "lng": 150.265,
+  "conf": "high"
+ },
+ "murramarang-south-coast": {
+  "lat": -35.6084,
+  "lng": 150.3283,
+  "conf": "medium"
+ },
+ "minnamurra-falls": {
+  "lat": -34.6347,
+  "lng": 150.7273,
+  "conf": "high"
+ },
+ "light-to-light": {
+  "lat": -37.2615,
+  "lng": 150.0495,
+  "conf": "medium"
+ },
+ "kosciuszko-summit": {
+  "lat": -36.494,
+  "lng": 148.288,
+  "conf": "high"
+ },
+ "main-range": {
+  "lat": -36.435,
+  "lng": 148.332,
+  "conf": "high"
+ },
+ "snowies-alpine-walk": {
+  "lat": -36.382,
+  "lng": 148.373,
+  "conf": "medium"
+ },
+ "cape-byron": {
+  "lat": -28.639,
+  "lng": 153.636,
+  "conf": "high"
+ },
+ "wonga-walk": {
+  "lat": -30.364,
+  "lng": 152.729,
+  "conf": "high"
+ },
+ "minyon-falls": {
+  "lat": -28.613,
+  "lng": 153.39,
+  "conf": "high"
+ },
+ "brindle-creek": {
+  "lat": -28.372,
+  "lng": 153.087,
+  "conf": "low"
+ },
+ "gidjuum-gulganyi": {
+  "lat": -28.632,
+  "lng": 153.318,
+  "conf": "low"
+ },
+ "green-gully": {
+  "lat": -31.019,
+  "lng": 152.096,
+  "conf": "low"
+ },
+ "breadknife": {
+  "lat": -31.2864,
+  "lng": 148.9975,
+  "conf": "medium"
+ },
+ "k2k": {
+  "lat": -33.993,
+  "lng": 150.122,
+  "conf": "high"
+ },
+ "yuraygir-coastal": {
+  "lat": -29.4814,
+  "lng": 153.3638,
+  "conf": "high"
+ },
+ "gloucester-tops": {
+  "lat": -32.0613,
+  "lng": 151.6101,
+  "conf": "medium"
+ }
+}

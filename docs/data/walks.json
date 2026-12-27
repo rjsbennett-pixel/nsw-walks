@@ -5,10 +5,10 @@
     "model": "claude-haiku-5-5",
     "walkCount": 40,
     "statusCounts": {
-      "Open": 16,
+      "Open": 15,
       "Part closed": 6,
-      "Open with notices": 14,
-      "Could not read": 1,
+      "Open with notices": 13,
+      "Could not read": 3,
       "Closed": 1,
       "Check": 2
     },
@@ -1141,83 +1141,6 @@
       "distanceKind": "one-way"
     },
     {
-      "id": "gnw-kuringgai",
-      "name": "Great North Walk, Ku-ring-gai Chase section",
-      "region": "Sydney",
-      "park": "Ku-ring-gai Chase National Park",
-      "managedBy": "NPWS",
-      "type": "day",
-      "tier": 3,
-      "distanceKm": 11,
-      "grade": "Hard",
-      "coverage": "full",
-      "coverageNote": null,
-      "status": "Open with notices",
-      "reason": "A pollution event safety warning applies to the Great North Walk in Berowra Valley National Park and Brisbane Water National Park; walkers should check conditions and take care near affected waterways.",
-      "checkedAt": "2026-12-26T19:29:43.322Z",
-      "stale": false,
-      "sections": [
-        {
-          "name": "Whole walk",
-          "status": "Open with notices",
-          "reason": "A pollution event safety warning applies to the Great North Walk in Berowra Valley National Park and Brisbane Water National Park; walkers should check conditions and take care near affected waterways.",
-          "sources": [
-            {
-              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/great-north-walk-in-kuringgai-chase-national-park/local-alerts",
-              "ok": true,
-              "error": null
-            }
-          ],
-          "checkedAt": "2026-12-26T19:29:43.322Z",
-          "stale": false,
-          "staleSince": null,
-          "cached": false,
-          "evidence": [
-            {
-              "title": "Safety warning - pollution event",
-              "scope": "section",
-              "severity": "caution",
-              "summary": "A pollution event safety warning applies to the Great North Walk in Berowra Valley National Park and Brisbane Water National Park; walkers should check conditions and take care near affected waterways.",
-              "quote": "Safety warning - pollution event Where: All parts of Great North walk - Berowra Valley National Park",
-              "start": "2026-10-12",
-              "end": null,
-              "confidence": "medium",
-              "counts": true,
-              "expired": false,
-              "upcoming": false
-            },
-            {
-              "title": "Notice - ground baiting (1080 poison)",
-              "scope": "park",
-              "severity": "info",
-              "summary": "Ground baiting with 1080 poison applies to all parts of Ku-ring-gai Chase National Park until 1 Feb 2027; walkers should take care and watch for signage.",
-              "quote": "Notice - ground baiting (1080 poison) Where: All parts of Ku-ring-gai Chase National Park",
-              "start": "2026-10-13",
-              "end": "2027-02-01",
-              "confidence": "medium",
-              "counts": false,
-              "expired": false,
-              "upcoming": false
-            },
-            {
-              "title": "Upcoming notice - ground baiting (1080 poison)",
-              "scope": "park",
-              "severity": "info",
-              "summary": "A further 1080 ground baiting notice covers all parts of Ku-ring-gai Chase National Park from 31 Jan 2027 to 1 Aug 2027.",
-              "quote": "Upcoming notice in 35 days - ground baiting (1080 poison) Where: All parts of Ku-ring-gai Chase National Park",
-              "start": "2027-01-31",
-              "end": "2027-08-01",
-              "confidence": "medium",
-              "counts": false,
-              "expired": false,
-              "upcoming": true
-            }
-          ]
-        }
-      ],
-      "distanceKind": "one-way"
-    },
-    {
       "id": "sphinx-bobbin",
       "name": "Sphinx Memorial to Bobbin Head",
       "region": "Sydney",
@@ -1677,57 +1600,6 @@
       ],
       "distanceKind": "one-way",
       "rating": 4
-    },
-    {
-      "id": "pretty-pebbly",
-      "name": "Pretty Beach to Pebbly Beach",
-      "region": "South Coast",
-      "park": "Murramarang National Park",
-      "managedBy": "NPWS",
-      "type": "day",
-      "tier": 3,
-      "distanceKm": 8,
-      "grade": "Hard",
-      "coverage": "full",
-      "coverageNote": null,
-      "status": "Open",
-      "reason": "No current alerts name this walk.",
-      "checkedAt": "2026-12-26T19:29:43.322Z",
-      "stale": false,
-      "sections": [
-        {
-          "name": "Whole walk",
-          "status": "Open",
-          "reason": "No current alerts name this walk.",
-          "sources": [
-            {
-              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/pretty-beach-to-pebbly-beach-walking-track/local-alerts",
-              "ok": true,
-              "error": null
-            }
-          ],
-          "checkedAt": "2026-12-26T19:29:43.322Z",
-          "stale": false,
-          "staleSince": null,
-          "cached": false,
-          "evidence": [
-            {
-              "title": "NPWS fire ban",
-              "scope": "park",
-              "severity": "info",
-              "summary": "A NPWS fire ban applies to all parts of the listed areas from 10 December 2026 and will be reviewed on 23 December 2026; the ban is listed under the walk's own entry but covers the wider region, so walkers should check current fire restrictions before visiting.",
-              "quote": "NPWS fire ban Details Where: All parts of ( see on map ) .",
-              "start": null,
-              "end": null,
-              "confidence": "medium",
-              "counts": false,
-              "expired": false,
-              "upcoming": false
-            }
-          ]
-        }
-      ],
-      "distanceKind": "one-way"
     },
     {
       "id": "minnamurra-falls",
@@ -2470,6 +2342,88 @@
         }
       ],
       "distanceKind": "one-way"
+    },
+    {
+      "id": "yuraygir-coastal",
+      "name": "Yuraygir Coastal Walk",
+      "region": "North Coast",
+      "park": "Yuraygir National Park",
+      "managedBy": "NPWS",
+      "type": "multi",
+      "tier": 2,
+      "distanceKm": 65,
+      "grade": "Hard",
+      "coverage": "full",
+      "coverageNote": null,
+      "status": "Could not read",
+      "reason": "Added today. The first daily check hasn't run for this walk yet. Look at the official alert page before you go.",
+      "checkedAt": "2026-12-26T19:29:43.322Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "Not checked yet.",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/yuraygir-coastal-walk/local-alerts",
+              "ok": false,
+              "error": "Not checked yet"
+            }
+          ],
+          "checkedAt": "2026-12-26T19:29:43.322Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ],
+      "lat": -29.4814,
+      "lng": 153.3638,
+      "locConf": "high",
+      "rating": null,
+      "distanceKind": "one-way"
+    },
+    {
+      "id": "gloucester-tops",
+      "name": "Gloucester Tops Circuit",
+      "region": "Central Coast and Hunter",
+      "park": "Barrington Tops National Park",
+      "managedBy": "NPWS",
+      "type": "day",
+      "tier": 2,
+      "distanceKm": 8,
+      "grade": "Hard",
+      "coverage": "full",
+      "coverageNote": null,
+      "status": "Could not read",
+      "reason": "Added today. The first daily check hasn't run for this walk yet. Look at the official alert page before you go.",
+      "checkedAt": "2026-12-26T19:29:43.322Z",
+      "stale": false,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "status": "Could not read",
+          "reason": "Not checked yet.",
+          "sources": [
+            {
+              "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/gloucester-tops-circuit/local-alerts",
+              "ok": false,
+              "error": "Not checked yet"
+            }
+          ],
+          "checkedAt": "2026-12-26T19:29:43.322Z",
+          "stale": false,
+          "staleSince": null,
+          "cached": false,
+          "evidence": []
+        }
+      ],
+      "lat": -32.0613,
+      "lng": 151.6101,
+      "locConf": "medium",
+      "rating": null,
+      "distanceKind": "loop"
     }
   ],
   "reviewQueue": [

@@ -672,45 +672,6 @@
       "distanceKind": "one-way"
     },
     {
-      "id": "gnw-kuringgai",
-      "name": "Great North Walk, Ku-ring-gai Chase section",
-      "region": "Sydney",
-      "park": "Ku-ring-gai Chase National Park",
-      "managedBy": "NPWS",
-      "coverage": "full",
-      "distanceKm": 11,
-      "grade": "Hard",
-      "type": "day",
-      "tier": 3,
-      "aka": [
-        "Great North Walk",
-        "Berowra",
-        "Cowan",
-        "Bobbin Head",
-        "Governor Phillip"
-      ],
-      "note": null,
-      "sections": [
-        {
-          "name": "Whole walk",
-          "urls": [
-            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/great-north-walk-in-kuringgai-chase-national-park/local-alerts"
-          ],
-          "aka": [
-            "Great North Walk",
-            "Berowra",
-            "Cowan",
-            "Bobbin Head",
-            "Governor Phillip"
-          ]
-        }
-      ],
-      "lat": -33.66,
-      "lng": 151.161,
-      "locConf": "medium",
-      "distanceKind": "one-way"
-    },
-    {
       "id": "sphinx-bobbin",
       "name": "Sphinx Memorial to Bobbin Head",
       "region": "Sydney",
@@ -1000,39 +961,6 @@
       "locConf": "medium",
       "distanceKind": "one-way",
       "rating": 4
-    },
-    {
-      "id": "pretty-pebbly",
-      "name": "Pretty Beach to Pebbly Beach",
-      "region": "South Coast",
-      "park": "Murramarang National Park",
-      "managedBy": "NPWS",
-      "coverage": "full",
-      "distanceKm": 8,
-      "grade": "Hard",
-      "type": "day",
-      "tier": 3,
-      "aka": [
-        "Pretty Beach",
-        "Pebbly Beach"
-      ],
-      "note": null,
-      "sections": [
-        {
-          "name": "Whole walk",
-          "urls": [
-            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/pretty-beach-to-pebbly-beach-walking-track/local-alerts"
-          ],
-          "aka": [
-            "Pretty Beach",
-            "Pebbly Beach"
-          ]
-        }
-      ],
-      "lat": -35.5629,
-      "lng": 150.3712,
-      "locConf": "medium",
-      "distanceKind": "one-way"
     },
     {
       "id": "minnamurra-falls",
@@ -1537,6 +1465,84 @@
       "lng": 150.122,
       "locConf": "high",
       "distanceKind": "one-way"
+    },
+    {
+      "id": "yuraygir-coastal",
+      "name": "Yuraygir Coastal Walk",
+      "region": "North Coast",
+      "park": "Yuraygir National Park",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 65,
+      "grade": "Hard",
+      "type": "multi",
+      "tier": 2,
+      "aka": [
+        "Angourie",
+        "Brooms Head",
+        "Illaroo",
+        "Wooli",
+        "Red Rock",
+        "Sandon River"
+      ],
+      "note": null,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/yuraygir-coastal-walk/local-alerts"
+          ],
+          "aka": [
+            "Angourie",
+            "Brooms Head",
+            "Illaroo",
+            "Wooli",
+            "Red Rock",
+            "Sandon River"
+          ]
+        }
+      ],
+      "lat": -29.4814,
+      "lng": 153.3638,
+      "locConf": "high",
+      "distanceKind": "one-way"
+    },
+    {
+      "id": "gloucester-tops",
+      "name": "Gloucester Tops Circuit",
+      "region": "Central Coast and Hunter",
+      "park": "Barrington Tops National Park",
+      "managedBy": "NPWS",
+      "coverage": "full",
+      "distanceKm": 8,
+      "grade": "Hard",
+      "type": "day",
+      "tier": 2,
+      "aka": [
+        "Antarctic Beech Forest",
+        "Gloucester Falls",
+        "River walking track",
+        "Gloucester Tops"
+      ],
+      "note": null,
+      "sections": [
+        {
+          "name": "Whole walk",
+          "urls": [
+            "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/gloucester-tops-circuit/local-alerts"
+          ],
+          "aka": [
+            "Antarctic Beech Forest",
+            "Gloucester Falls",
+            "River walking track",
+            "Gloucester Tops"
+          ]
+        }
+      ],
+      "lat": -32.0613,
+      "lng": 151.6101,
+      "locConf": "medium",
+      "distanceKind": "loop"
     }
   ]
 }
