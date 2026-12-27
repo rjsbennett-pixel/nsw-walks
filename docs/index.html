@@ -80,6 +80,14 @@
   .tags { display:flex; flex-wrap:wrap; gap:6px; }
   .tag { font:400 11px var(--mono); color:var(--muted); border:1px solid var(--line); border-radius:2px; padding:1px 7px; text-transform:uppercase; letter-spacing:.04em; }
   .rate { margin:4px 0 0; font:400 12px var(--mono); color:var(--muted); } .rate .st { color:#B8651A; letter-spacing:1px; font-size:15px; } .rate .off { color:#D8D2C2; } .rate .who { text-transform:uppercase; letter-spacing:.04em; }
+  .vote { margin:8px 0 0; font:400 12px var(--mono); color:var(--muted); } .vote[hidden] { display:none; }
+  .vote .avg { color:var(--ink); } .vote .st { color:#B8651A; letter-spacing:1px; font-size:15px; } .vote .off { color:#D8D2C2; }
+  .vote .lab { text-transform:uppercase; letter-spacing:.04em; }
+  .vote .pick { display:flex; align-items:center; gap:2px; margin-top:4px; flex-wrap:wrap; } .vote .pick .ask { margin-right:6px; }
+  .vote .pick button { all:unset; cursor:pointer; font-size:22px; line-height:1; padding:6px 3px; min-width:30px; min-height:30px; box-sizing:border-box; text-align:center; color:#D8D2C2; }
+  .vote .pick button.on { color:#B8651A; } .vote .pick button:hover, .vote .pick button:focus-visible { color:#B8651A; outline:none; }
+  .vote .pick button:focus-visible { box-shadow:0 0 0 2px #B8651A; border-radius:4px; }
+  .vote .thx { margin-left:6px; color:#2B5A3C; }
   a.tag.wx { color:#2B5A3C; text-decoration:none; border-color:#9DB8A5; margin-left:auto; padding:3px 9px; } a.tag.wx:hover { background:#E4EDE6; }
   details { margin:0; } summary { cursor:pointer; font-size:14px; font-weight:600; color:var(--link); min-height:32px; }
   .ev { border-top:1px solid var(--line); padding:8px 0; font-size:14px; } .ev:first-of-type { border-top:0; }
@@ -208,6 +216,7 @@
     <p>I walk because it&rsquo;s where I reset. Nothing flattens a day on the trail like arriving at a locked gate. So every morning this page reads the National Parks alerts for forty NSW walks and tells you plainly what&rsquo;s open.</p>
     <p>I believe the trail provides. It just can&rsquo;t provide a way through a closed gate. Have a look, then look up from the screen and go.</p>
     <p>WalkOn is an independent project and isn&rsquo;t affiliated with NSW National Parks. The status on each walk is worked out from the National Parks alert pages, shortened by an AI model, and checked against fixed rules. It can be wrong or out of date, so the official page is always the final word.</p>
+    <p>The star ratings work two ways. &ldquo;Richard&rsquo;s rating&rdquo; is mine, for walks I&rsquo;ve done. &ldquo;Walkers&rsquo; rating&rdquo; is from visitors, one anonymous vote per browser, and it only shows once a walk has five. It&rsquo;s a rough guide to how much people enjoyed a walk, not a poll, and it says nothing about the conditions on the day.</p>
     <p>Spotted a mistake, or want to get in touch? Email <a id="mailLink" href="#recommend">me through the form below</a>.</p>
     <p class="mono" style="font-size:13px;color:var(--muted)">Built by Richard, a Sydney bushwalker.</p>
   </div>
@@ -294,6 +303,41 @@ document.getElementById('recForm').addEventListener('submit', async (e) => {
     track('recommend_submit'); f.reset(); msg.textContent = 'Thank you. I read every suggestion.';
   } catch (err) { f.querySelector('button').disabled = false; msg.textContent = 'Sorry, that didn\u2019t send. Please try again in a moment.'; }
 });
+const MIN_VOTES = 5;
+let community = null;                       // { walkId: { n, avg } } once the rating service answers; stays null if it doesn't
+const voterId = (() => {
+  try { let v = localStorage.getItem('walkon.voter'); if (!v) { v = Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, '0')).join(''); localStorage.setItem('walkon.voter', v); } return v; }
+  catch (e) { return Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, '0')).join(''); }
+})();
+const myVote = (id) => { try { return Number(localStorage.getItem('walkon.v.' + id)) || 0; } catch (e) { return 0; } };
+const setMyVote = (id, n) => { try { localStorage.setItem('walkon.v.' + id, String(n)); } catch (e) {} };
+const starRow = (n) => `<span class="st" aria-hidden="true">${'&#9733;'.repeat(Math.round(n))}<span class="off">${'&#9733;'.repeat(5 - Math.round(n))}</span></span>`;
+function voteHtml(w) {
+  if (!community) return '';
+  const c = community[w.id], mine = myVote(w.id);
+  const head = c && c.n >= MIN_VOTES
+    ? `<span class="lab">Walkers&rsquo; rating</span> ${starRow(c.avg)} <span class="avg">${c.avg.toFixed(1)}</span> (${c.n} votes)`
+    : `<span class="lab">Walkers&rsquo; rating</span> shown once ${MIN_VOTES} people have voted`;
+  const pick = [1, 2, 3, 4, 5].map((n) => `<button type="button" data-vote="${n}" data-walk="${esc(w.id)}" class="${n <= mine ? 'on' : ''}" aria-label="${n} star${n > 1 ? 's' : ''}" aria-pressed="${n === mine}">&#9733;</button>`).join('');
+  return `<div class="vote">${head}<div class="pick" role="group" aria-label="Rate ${esc(w.name)}"><span class="ask">${mine ? 'Your rating' : 'Walked it? How much did you enjoy it?'}</span>${pick}<span class="thx" role="status"></span></div></div>`;
+}
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('button[data-vote]'); if (!b) return;
+  const id = b.dataset.walk, n = Number(b.dataset.vote), row = b.closest('.pick'), thx = row.querySelector('.thx');
+  row.querySelectorAll('button').forEach((x) => { const on = Number(x.dataset.vote) <= n; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(Number(x.dataset.vote) === n)); });
+  row.querySelector('.ask').textContent = 'Your rating';
+  setMyVote(id, n); thx.textContent = 'Thanks.';
+  const body = new URLSearchParams({ kind: 'vote', walk: id, stars: String(n), voter: voterId, website: '', t: String(formLoaded) });
+  try { await fetch(RECOMMEND_URL, { method: 'POST', mode: 'no-cors', body }); track('rate_walk', { walk: id, stars: n }); } catch (err) { thx.textContent = 'Couldn\u2019t send that. Try again in a moment.'; }
+});
+async function loadCommunity() {
+  if (!RECOMMEND_URL) return;
+  try {
+    const r = await fetch(RECOMMEND_URL + '?ratings=1', { cache: 'no-cache' });
+    const j = await r.json();
+    if (j && j.ok && j.ratings) { community = j.ratings; if (state.data) render(); }
+  } catch (e) { community = null; }       // service not ready or offline: the voting row simply stays hidden
+}
 const state = { near: null, data: null, status: '', q: '', region: '', tier: '', grade: '', dist: '', sort: 'region' };
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -333,7 +377,7 @@ function cardHtml(w) {
     ${evidenceHtml(s)}
     <div class="src">${s.sources.map((x) => `<a href="${esc(x.url)}" rel="noopener" target="_blank">${w.coverage === 'none' ? 'Council website' : 'Official alert page'}</a>${x.ok ? '' : ' (not read)'}${w.coverage !== 'none' && /\/local-alerts\/?$/.test(x.url) ? ` &middot; <a href="${esc(x.url.replace(/\/local-alerts\/?$/, ''))}" rel="noopener" target="_blank">Official walk page</a>` : ''}`).join(' &middot; ')}</div>`).join('');
   return `<article class="card" id="walk-${esc(w.id)}" style="border-left-color:${BAR[w.status] || '#8A949C'}">
-    <div class="top"><div><h4 class="name">${esc(w.name)}</h4><p class="meta">${esc(meta)}</p>${stars}</div>${pill(w.status)}</div>
+    <div class="top"><div><h4 class="name">${esc(w.name)}</h4><p class="meta">${esc(meta)}</p>${stars}${voteHtml(w)}</div>${pill(w.status)}</div>
     <p class="reason">${esc(w.reason)}</p>
     ${w.status === 'Check' ? '<p class="cov">Check means this one can’t be confirmed from here. Look at the official page before you go.</p>' : ''}
     ${w.coverageNote ? `<p class="cov">${esc(w.coverageNote)}</p>` : ''}
@@ -507,6 +551,7 @@ fetch('data/walks.json', { cache: 'no-cache' })
     if (ageH > 48) $('banner').innerHTML = '<div class="banner">This information is more than two days old. The daily update may have failed, so treat every status as unconfirmed.</div>';
     buildControls();
     render();
+    loadCommunity();
   })
   .catch((e) => {
     const notYet = /404/.test(e.message);
