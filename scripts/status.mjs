@@ -55,7 +55,7 @@ export function judgeUnit(extraction, ctx) {
   }
 
   const evidence = [];
-  let needsReview = false;
+  let needsReview = false, explainsHeader = false;
   let closed = null, part = null, stale = null, notice = null, upcoming = null;
 
   for (const raw of extraction.alerts ?? []) {
@@ -84,6 +84,7 @@ export function judgeUnit(extraction, ctx) {
     if (a.severity === 'closed') closed ??= a;
     else if (a.severity === 'part_closed') part ??= a;
     else notice ??= a;
+    if (!serious && /clos/i.test(`${a.title} ${a.summary}`)) explainsHeader = true; // e.g. a vehicle-only closure
   }
 
   // Counting alerts first, then context, newest end date last.
@@ -110,7 +111,7 @@ export function judgeUnit(extraction, ctx) {
 
   // The page's own header is a second signal.
   const header = String(extraction.page_header_status ?? '');
-  if ((status === 'Open' || status === 'Open with notices') && /closed/i.test(header) && !/open/i.test(header)) {
+  if ((status === 'Open' || (status === 'Open with notices' && !explainsHeader)) && /closed/i.test(header) && !/open/i.test(header)) {
     status = 'Check';
     reason = `The page header says "${header}" but no alert explains it.`;
   }

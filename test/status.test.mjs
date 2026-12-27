@@ -115,3 +115,12 @@ test('the statewide alert count in the site header does not change the cache key
   assert.notEqual(textForHash(page(389)), textForHash(page(389).replace('fire ban', 'closure')));
   assert.match(textForHash(page(386)), /Local alerts\n2/);
 });
+
+test('a vehicle-only closure explains a "Some parts closed" header, so the walk is Open with notices', () => {
+  const r = judgeUnit(ok([alert({ severity: 'caution', scope: 'section', title: 'Emergency closure', summary: 'Vehicle access is closed on Samurai Beach; walkers are not stopped.' })], { page_header_status: 'Some parts closed' }), { today });
+  assert.equal(r.status, 'Open with notices');
+});
+test('a "Some parts closed" header with only an unrelated notice still needs checking', () => {
+  const r = judgeUnit(ok([alert({ severity: 'caution', scope: 'walk', title: 'Fire ban', summary: 'A fire ban applies.' })], { page_header_status: 'Some parts closed' }), { today });
+  assert.equal(r.status, 'Check');
+});
