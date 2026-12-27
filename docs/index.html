@@ -80,15 +80,15 @@
   .tags { display:flex; flex-wrap:wrap; gap:6px; }
   .tag { font:400 11px var(--mono); color:var(--muted); border:1px solid var(--line); border-radius:2px; padding:1px 7px; text-transform:uppercase; letter-spacing:.04em; }
   .rate { margin:4px 0 0; font:400 12px var(--mono); color:var(--muted); } .rate .st { color:#B8651A; letter-spacing:1px; font-size:15px; } .rate .off { color:#D8D2C2; } .rate .who { text-transform:uppercase; letter-spacing:.04em; }
-  .vote { margin:8px 0 0; font:400 12px var(--mono); color:var(--muted); } .vote[hidden] { display:none; }
+  .vote { margin:2px 0 0; font:400 12px var(--mono); color:var(--muted); } .vote[hidden] { display:none; }
   .vote .avg { color:var(--ink); } .vote .st { color:#B8651A; letter-spacing:1px; font-size:15px; } .vote .off { color:#D8D2C2; }
   .vote .lab { text-transform:uppercase; letter-spacing:.04em; }
-  .vote .pick { display:flex; align-items:center; gap:2px; margin-top:4px; flex-wrap:wrap; } .vote .pick .ask { margin-right:6px; }
-  .vote .pick button { all:unset; cursor:pointer; font-size:22px; line-height:1; padding:6px 3px; min-width:30px; min-height:30px; box-sizing:border-box; text-align:center; color:#D8D2C2; }
+  .vote .pick { display:flex; align-items:center; gap:0; margin-top:0; flex-wrap:wrap; } .vote .pick .ask { margin-right:6px; }
+  .vote .pick button { all:unset; cursor:pointer; font-size:20px; line-height:1; padding:6px 2px; min-width:28px; min-height:30px; box-sizing:border-box; text-align:center; color:#D8D2C2; }
   .vote .pick button.on { color:#B8651A; } .vote .pick button:hover, .vote .pick button:focus-visible { color:#B8651A; outline:none; }
   .vote .pick button:focus-visible { box-shadow:0 0 0 2px #B8651A; border-radius:4px; }
   .vote .thx { margin-left:6px; color:#2B5A3C; }
-  a.tag.wx { color:#2B5A3C; text-decoration:none; border-color:#9DB8A5; margin-left:auto; padding:3px 9px; } a.tag.wx:hover { background:#E4EDE6; }
+  a.tag.wx { color:#2B5A3C; text-decoration:none; border-color:#9DB8A5; padding:3px 9px; } a.tag.wx:hover { background:#E4EDE6; }
   details { margin:0; } summary { cursor:pointer; font-size:14px; font-weight:600; color:var(--link); min-height:32px; }
   .ev { border-top:1px solid var(--line); padding:8px 0; font-size:14px; } .ev:first-of-type { border-top:0; }
   .ev .t { font-weight:600; } .ev .d { color:var(--muted); font-size:13px; }
@@ -102,10 +102,10 @@
   .why .ph img { display:block; width:100%; aspect-ratio:4/5; object-fit:cover; object-position:46% 60%; border-radius:2px; }
   figcaption, .figcap { margin:8px 0 0; font:400 12px var(--mono); color:var(--muted); letter-spacing:.03em; }
   .why .tx { flex:1 1 400px; min-width:0; display:flex; flex-direction:column; gap:18px; }
-  .who { margin:72px auto 0; display:flex; flex-wrap:wrap; gap:48px; align-items:center; align-content:center; flex-direction:row-reverse; }
-  .who .ph { flex:0 1 300px; min-width:0; margin:0 auto; } .who .ph img { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; border-radius:2px; }
-  .who .ph figcaption { margin-top:8px; font:400 12px var(--mono); color:var(--muted); }
-  .who .tx { flex:1 1 400px; min-width:0; display:flex; flex-direction:column; gap:18px; } .who .tx p { margin:0; font-size:18px; line-height:1.65; color:var(--body); }
+  .bio { margin:72px auto 0; display:flex; flex-wrap:wrap; gap:48px; align-items:center; align-content:center; flex-direction:row-reverse; }
+  .bio .ph { flex:0 1 300px; min-width:0; margin:0 auto; } .bio .ph img { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; border-radius:2px; }
+  .bio .ph figcaption { margin-top:8px; font:400 12px var(--mono); color:var(--muted); }
+  .bio .tx { flex:1 1 400px; min-width:0; display:flex; flex-direction:column; gap:18px; } .bio .tx p { margin:0; font-size:18px; line-height:1.65; color:var(--body); }
   .why .tx p { margin:0; font-size:18px; line-height:1.65; color:var(--body); }
   .kicker { margin:0; font:400 13px var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--sand); }
   .band { margin:72px 0 0; position:relative; }
@@ -154,7 +154,7 @@
     .wrap { padding-left:16px; padding-right:16px; } footer.wrap { padding-left:16px; padding-right:16px; } .nav nav { gap:14px; } .btn { justify-content:center; width:100%; }
     .chips { flex-wrap:nowrap; overflow-x:auto; padding-bottom:4px; } .chip { flex:0 0 auto; }
     #map { height:380px; }
-    .who { gap:28px; } .who .tx p { font-size:16px; }
+    .bio { gap:28px; } .bio .tx p { font-size:16px; }
     .band img { height:300px; } .rec .box { padding:24px 20px; } .why { gap:28px; } .why .tx p { font-size:16px; }
   }
   .backtop { margin:20px 0 0; text-align:right; font:400 13px var(--mono); text-transform:uppercase; letter-spacing:.04em; }
@@ -225,7 +225,7 @@
     <p>Spotted a mistake, or want to get in touch? Email <a id="mailLink" href="#recommend">me through the form below</a>.</p>
   </div>
 </section>
-<section class="wrap who" id="who">
+<section class="wrap bio" id="who">
   <figure class="ph"><img src="img/richard.jpg" alt="Richard, smiling in a blue jacket with a lime green hood, a cap and sunglasses" loading="lazy" width="720" height="900"><figcaption>Richard</figcaption></figure>
   <div class="tx">
     <p class="kicker">Who&rsquo;s behind it</p>
@@ -331,9 +331,9 @@ function voteHtml(w) {
   const c = community[w.id], mine = myVote(w.id);
   const head = c && c.n >= MIN_VOTES
     ? `<span class="lab">Walkers&rsquo; rating</span> ${starRow(c.avg)} <span class="avg">${c.avg.toFixed(1)}</span> (${c.n} votes)`
-    : `<span class="lab">Walkers&rsquo; rating</span> shown once ${MIN_VOTES} people have voted`;
+    : `<span class="lab">Walkers&rsquo; rating</span> needs ${MIN_VOTES} votes to show`;
   const pick = [1, 2, 3, 4, 5].map((n) => `<button type="button" data-vote="${n}" data-walk="${esc(w.id)}" class="${n <= mine ? 'on' : ''}" aria-label="${n} star${n > 1 ? 's' : ''}" aria-pressed="${n === mine}">&#9733;</button>`).join('');
-  return `<div class="vote">${head}<div class="pick" role="group" aria-label="Rate ${esc(w.name)}"><span class="ask">${mine ? 'Your rating' : 'Walked it? How much did you enjoy it?'}</span>${pick}<span class="thx" role="status"></span></div></div>`;
+  return `<div class="vote">${head}<div class="pick" role="group" aria-label="Rate ${esc(w.name)}"><span class="ask">${mine ? 'Your rating' : 'Walked it? Rate it'}</span>${pick}<span class="thx" role="status"></span></div></div>`;
 }
 document.addEventListener('click', async (e) => {
   const b = e.target.closest('button[data-vote]'); if (!b) return;
