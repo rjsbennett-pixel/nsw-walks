@@ -102,6 +102,10 @@
   .why .ph img { display:block; width:100%; aspect-ratio:4/5; object-fit:cover; object-position:46% 60%; border-radius:2px; }
   figcaption, .figcap { margin:8px 0 0; font:400 12px var(--mono); color:var(--muted); letter-spacing:.03em; }
   .why .tx { flex:1 1 400px; min-width:0; display:flex; flex-direction:column; gap:18px; }
+  .who { margin:72px auto 0; display:flex; flex-wrap:wrap; gap:48px; align-items:center; align-content:center; flex-direction:row-reverse; }
+  .who .ph { flex:0 1 300px; min-width:0; margin:0 auto; } .who .ph img { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; border-radius:2px; }
+  .who .ph figcaption { margin-top:8px; font:400 12px var(--mono); color:var(--muted); }
+  .who .tx { flex:1 1 400px; min-width:0; display:flex; flex-direction:column; gap:18px; } .who .tx p { margin:0; font-size:18px; line-height:1.65; color:var(--body); }
   .why .tx p { margin:0; font-size:18px; line-height:1.65; color:var(--body); }
   .kicker { margin:0; font:400 13px var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--sand); }
   .band { margin:72px 0 0; position:relative; }
@@ -150,6 +154,7 @@
     .wrap { padding-left:16px; padding-right:16px; } footer.wrap { padding-left:16px; padding-right:16px; } .nav nav { gap:14px; } .btn { justify-content:center; width:100%; }
     .chips { flex-wrap:nowrap; overflow-x:auto; padding-bottom:4px; } .chip { flex:0 0 auto; }
     #map { height:380px; }
+    .who { gap:28px; } .who .tx p { font-size:16px; }
     .band img { height:300px; } .rec .box { padding:24px 20px; } .why { gap:28px; } .why .tx p { font-size:16px; }
   }
   .backtop { margin:20px 0 0; text-align:right; font:400 13px var(--mono); text-transform:uppercase; letter-spacing:.04em; }
@@ -218,7 +223,16 @@
     <p>WalkOn is an independent project and isn&rsquo;t affiliated with NSW National Parks. The status on each walk is worked out from the National Parks alert pages, shortened by an AI model, and checked against fixed rules. It can be wrong or out of date, so the official page is always the final word.</p>
     <p>The star ratings work two ways. &ldquo;Richard&rsquo;s rating&rdquo; is mine, for walks I&rsquo;ve done. &ldquo;Walkers&rsquo; rating&rdquo; is from visitors, one anonymous vote per browser, and it only shows once a walk has five. It&rsquo;s a rough guide to how much people enjoyed a walk, not a poll, and it says nothing about the conditions on the day.</p>
     <p>Spotted a mistake, or want to get in touch? Email <a id="mailLink" href="#recommend">me through the form below</a>.</p>
-    <p class="mono" style="font-size:13px;color:var(--muted)">Built by Richard, a Sydney bushwalker.</p>
+  </div>
+</section>
+<section class="wrap who" id="who">
+  <figure class="ph"><img src="img/richard.jpg" alt="Richard, smiling in a blue jacket with a lime green hood, a cap and sunglasses" loading="lazy" width="720" height="900"><figcaption>Richard</figcaption></figure>
+  <div class="tx">
+    <p class="kicker">Who&rsquo;s behind it</p>
+    <h2>I&rsquo;m Richard, and I walk to reset.</h2>
+    <p>In 2023 I was made redundant for the third time. I&rsquo;d spent five years in a high-pressure job and I was spent. I grew up in the UK, walking the Pennine Way, Scafell, Helvellyn and Croagh Patrick, and I knew my happy place was on the trail. So I went back out to my local trails to find some space. I reconnected with nature, and I rewilded a bit in the process.</p>
+    <p>These days it&rsquo;s the Blue Mountains, the south coast and the Snowies. I&rsquo;ve done the Six Foot Track, the Grand Cliff Top, the Murramarang multi-day walk and the climb up Kosciuszko, and I walk as often as I can. I think time in nature helps you re-centre, and that looking up from the desk is good for most of us.</p>
+    <p>By day I work in digital growth and AI, which is why WalkOn reads the alerts with an AI model rather than by hand. I also volunteer with the National Parks Association of NSW on its marketing. WalkOn is my own project, though, and isn&rsquo;t run by the Association.</p>
   </div>
 </section>
 
