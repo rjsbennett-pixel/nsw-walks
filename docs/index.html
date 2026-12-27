@@ -69,7 +69,7 @@
   h3.region .d { font-weight:400; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr)); gap:14px; align-items:start; }
   .card { background:var(--card); border:1px solid var(--line); border-left-width:6px; border-radius:2px; padding:16px 20px; display:flex; flex-direction:column; gap:10px; }
-  .top { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; flex-wrap:wrap; }
+  .top { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; } .top > div { min-width:0; } .top .pill { flex:none; }
   .name { margin:0; font:700 20px/1.2 var(--display); }
   .meta { margin:4px 0 0; font:400 12px var(--mono); color:var(--muted); letter-spacing:.02em; }
   .pill { display:inline-flex; align-items:center; gap:6px; padding:4px 9px; border-radius:3px; font:600 12px/1.2 var(--mono); letter-spacing:.02em; text-transform:uppercase; white-space:nowrap; }
@@ -80,14 +80,19 @@
   .tags { display:flex; flex-wrap:wrap; gap:6px; }
   .tag { font:400 11px var(--mono); color:var(--muted); border:1px solid var(--line); border-radius:2px; padding:1px 7px; text-transform:uppercase; letter-spacing:.04em; }
   .rate { margin:4px 0 0; font:400 12px var(--mono); color:var(--muted); } .rate .st { color:#B8651A; letter-spacing:1px; font-size:15px; } .rate .off { color:#D8D2C2; } .rate .who { text-transform:uppercase; letter-spacing:.04em; }
-  .vote { margin:2px 0 0; font:400 12px var(--mono); color:var(--muted); } .vote[hidden] { display:none; }
-  .vote .avg { color:var(--ink); } .vote .st { color:#B8651A; letter-spacing:1px; font-size:15px; } .vote .off { color:#D8D2C2; }
-  .vote .lab { text-transform:uppercase; letter-spacing:.04em; }
-  .vote .pick { display:flex; align-items:center; gap:0; margin-top:0; flex-wrap:wrap; } .vote .pick .ask { margin-right:6px; }
-  .vote .pick button { all:unset; cursor:pointer; font-size:20px; line-height:1; padding:6px 2px; min-width:28px; min-height:30px; box-sizing:border-box; text-align:center; color:#D8D2C2; }
-  .vote .pick button.on { color:#B8651A; } .vote .pick button:hover, .vote .pick button:focus-visible { color:#B8651A; outline:none; }
-  .vote .pick button:focus-visible { box-shadow:0 0 0 2px #B8651A; border-radius:4px; }
-  .vote .thx { margin-left:6px; color:#2B5A3C; }
+  .rates { margin:0; display:flex; flex-wrap:wrap; gap:4px 18px; font:400 12px var(--mono); color:var(--muted); align-items:center; }
+  .rates .rt { display:inline-flex; align-items:center; gap:6px; } .rates .rt b { color:var(--ink); font-weight:600; } .rates .dim { color:#8A8F8A; }
+  .rates .st { color:#B8651A; letter-spacing:1px; font-size:15px; } .rates .off { color:#D8D2C2; } .rates .who { text-transform:uppercase; letter-spacing:.04em; }
+  button.tag.act { background:#fff; color:var(--link); border-color:var(--link); cursor:pointer; padding:3px 9px; } button.tag.act:hover { background:#EAF0EF; }
+  button.tag.act:focus-visible, .ratepanel button:focus-visible { outline:2px solid #B8651A; outline-offset:2px; }
+  .ratepanel { background:#fff; border:1px solid var(--line); border-radius:2px; padding:12px 14px; display:flex; flex-direction:column; gap:8px; } .ratepanel[hidden] { display:none; }
+  .ratepanel .q { margin:0; font-size:15px; font-weight:600; } .ratepanel .q span { display:block; font:400 12px var(--mono); color:var(--muted); margin-top:2px; }
+  .ratepanel .pick { display:flex; gap:2px; } .ratepanel .pick button { all:unset; cursor:pointer; font-size:30px; line-height:1; padding:4px 4px; color:#D8D2C2; min-width:36px; min-height:40px; box-sizing:border-box; text-align:center; }
+  .ratepanel .pick button.on, .ratepanel .pick button:hover { color:#B8651A; } .ratepanel .pick button:focus-visible { box-shadow:0 0 0 2px #B8651A; border-radius:4px; }
+  .ratepanel .go { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .ratepanel .send { all:unset; cursor:pointer; background:var(--link); color:#fff; font:600 13px var(--mono); padding:9px 16px; border-radius:3px; letter-spacing:.02em; } .ratepanel .send:disabled { background:#B9C3C1; cursor:default; }
+  .ratepanel .cancel { all:unset; cursor:pointer; font:400 13px var(--mono); color:var(--muted); text-decoration:underline; padding:8px 4px; }
+  .ratepanel .thx { font:400 13px var(--mono); color:#2B5A3C; }
   a.tag.wx { color:#2B5A3C; text-decoration:none; border-color:#9DB8A5; padding:3px 9px; } a.tag.wx:hover { background:#E4EDE6; }
   details { margin:0; } summary { cursor:pointer; font-size:14px; font-weight:600; color:var(--link); min-height:32px; }
   .ev { border-top:1px solid var(--line); padding:8px 0; font-size:14px; } .ev:first-of-type { border-top:0; }
@@ -326,23 +331,61 @@ const voterId = (() => {
 const myVote = (id) => { try { return Number(localStorage.getItem('walkon.v.' + id)) || 0; } catch (e) { return 0; } };
 const setMyVote = (id, n) => { try { localStorage.setItem('walkon.v.' + id, String(n)); } catch (e) {} };
 const starRow = (n) => `<span class="st" aria-hidden="true">${'&#9733;'.repeat(Math.round(n))}<span class="off">${'&#9733;'.repeat(5 - Math.round(n))}</span></span>`;
-function voteHtml(w) {
+function ratesHtml(w) {
+  const mine = w.rating ? `<span class="rt" aria-label="Richard&rsquo;s rating: ${w.rating} out of 5">${starRow(w.rating)} <span class="who">Richard</span></span>` : '';
+  let walkers = '';
+  if (community) {
+    const c = community[w.id];
+    walkers = c && c.n >= MIN_VOTES
+      ? `<span class="rt" aria-label="Walkers&rsquo; rating: ${c.avg.toFixed(1)} out of 5 from ${c.n} votes">${starRow(c.avg)} <b>${c.avg.toFixed(1)}</b> <span class="who">walkers (${c.n})</span></span>`
+      : `<span class="rt dim"><span class="who">Walkers: not enough votes yet</span></span>`;
+  }
+  return mine || walkers ? `<p class="rates">${mine}${walkers}</p>` : '';
+}
+function rateBtnHtml(w) {
   if (!community) return '';
-  const c = community[w.id], mine = myVote(w.id);
-  const head = c && c.n >= MIN_VOTES
-    ? `<span class="lab">Walkers&rsquo; rating</span> ${starRow(c.avg)} <span class="avg">${c.avg.toFixed(1)}</span> (${c.n} votes)`
-    : `<span class="lab">Walkers&rsquo; rating</span> needs ${MIN_VOTES} votes to show`;
-  const pick = [1, 2, 3, 4, 5].map((n) => `<button type="button" data-vote="${n}" data-walk="${esc(w.id)}" class="${n <= mine ? 'on' : ''}" aria-label="${n} star${n > 1 ? 's' : ''}" aria-pressed="${n === mine}">&#9733;</button>`).join('');
-  return `<div class="vote">${head}<div class="pick" role="group" aria-label="Rate ${esc(w.name)}"><span class="ask">${mine ? 'Your rating' : 'Walked it? Rate it'}</span>${pick}<span class="thx" role="status"></span></div></div>`;
+  const m = myVote(w.id);
+  return `<button type="button" class="tag act" data-rate="${esc(w.id)}" aria-expanded="false" aria-controls="rp-${esc(w.id)}">${m ? `&#9733; You rated it ${m} &middot; change` : '&#9734; Rate this walk'}</button>`;
+}
+function ratePanelHtml(w) {
+  if (!community) return '';
+  const stars = [1, 2, 3, 4, 5].map((n) => `<button type="button" data-star="${n}" role="radio" aria-checked="false" aria-label="${n} star${n > 1 ? 's' : ''}">&#9733;</button>`).join('');
+  return `<div class="ratepanel" id="rp-${esc(w.id)}" data-walk="${esc(w.id)}" hidden>
+    <p class="q">How much did you enjoy ${esc(w.name)}? <span>Pick a rating, then send it. One vote per browser; you can change it later.</span></p>
+    <div class="pick" role="radiogroup" aria-label="Your rating">${stars}</div>
+    <div class="go"><button type="button" class="send" disabled>Send rating</button><button type="button" class="cancel">Cancel</button><span class="thx" role="status" aria-live="polite"></span></div>
+  </div>`;
+}
+function paintPick(panel, n) {
+  panel.dataset.sel = String(n || 0);
+  panel.querySelectorAll('[data-star]').forEach((x) => { const on = Number(x.dataset.star) <= n; x.classList.toggle('on', on); x.setAttribute('aria-checked', String(Number(x.dataset.star) === n)); });
+  panel.querySelector('.send').disabled = !n;
 }
 document.addEventListener('click', async (e) => {
-  const b = e.target.closest('button[data-vote]'); if (!b) return;
-  const id = b.dataset.walk, n = Number(b.dataset.vote), row = b.closest('.pick'), thx = row.querySelector('.thx');
-  row.querySelectorAll('button').forEach((x) => { const on = Number(x.dataset.vote) <= n; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(Number(x.dataset.vote) === n)); });
-  row.querySelector('.ask').textContent = 'Your rating';
-  setMyVote(id, n); thx.textContent = 'Thanks.';
-  const body = new URLSearchParams({ kind: 'vote', walk: id, stars: String(n), voter: voterId, website: '', t: String(formLoaded) });
-  try { await fetch(RECOMMEND_URL, { method: 'POST', mode: 'no-cors', body }); track('rate_walk', { walk: id, stars: n }); } catch (err) { thx.textContent = 'Couldn\u2019t send that. Try again in a moment.'; }
+  const open = e.target.closest('button[data-rate]');
+  if (open) {
+    const panel = document.getElementById('rp-' + open.dataset.rate); const show = panel.hidden;
+    panel.hidden = !show; open.setAttribute('aria-expanded', String(show));
+    if (show) { paintPick(panel, myVote(open.dataset.rate)); panel.querySelector('.thx').textContent = ''; panel.querySelector('.send').textContent = 'Send rating'; }
+    return;
+  }
+  const star = e.target.closest('button[data-star]');
+  if (star) { paintPick(star.closest('.ratepanel'), Number(star.dataset.star)); return; }
+  const cancel = e.target.closest('.ratepanel .cancel');
+  if (cancel) { const panel = cancel.closest('.ratepanel'); panel.hidden = true; document.querySelector(`button[data-rate="${panel.dataset.walk}"]`)?.setAttribute('aria-expanded', 'false'); return; }
+  const send = e.target.closest('.ratepanel .send');
+  if (send) {
+    const panel = send.closest('.ratepanel'), id = panel.dataset.walk, n = Number(panel.dataset.sel), thx = panel.querySelector('.thx');
+    if (!n) return;
+    send.disabled = true; thx.textContent = 'Sending\u2026';
+    const body = new URLSearchParams({ kind: 'vote', walk: id, stars: String(n), voter: voterId, website: '', t: String(formLoaded) });
+    try {
+      await fetch(RECOMMEND_URL, { method: 'POST', mode: 'no-cors', body });
+      setMyVote(id, n); track('rate_walk', { walk: id, stars: n });
+      thx.textContent = `\u2713 Thanks. Your ${n}-star rating has been sent.`; send.textContent = 'Send again'; send.disabled = true;
+      const btn = document.querySelector(`button[data-rate="${id}"]`); if (btn) btn.innerHTML = `&#9733; You rated it ${n} &middot; change`;
+    } catch (err) { send.disabled = false; thx.textContent = 'That didn\u2019t send. Please try again in a moment.'; }
+  }
 });
 async function loadCommunity() {
   if (!RECOMMEND_URL) return;
@@ -383,7 +426,6 @@ function cardHtml(w) {
   const tags = [w.type === 'multi' ? 'Multi-day' : 'Day walk', w.tier === 1 ? 'Iconic (draft)' : ''].filter(Boolean);
   const loc = locOf(w);
   const wx = loc ? `<a class="tag wx" href="https://www.windy.com/${loc.lat.toFixed(3)}/${loc.lng.toFixed(3)}?${loc.lat.toFixed(3)},${loc.lng.toFixed(3)},11" rel="noopener" target="_blank">Weather forecast &nearr;</a>` : '';
-  const stars = w.rating ? `<p class="rate" aria-label="Richard&rsquo;s rating: ${w.rating} out of 5"><span class="st" aria-hidden="true">${'&#9733;'.repeat(w.rating)}<span class="off">${'&#9733;'.repeat(5 - w.rating)}</span></span> <span class="who">Richard&rsquo;s rating</span></p>` : '';
   const multi = w.sections.length > 1;
   const body = w.sections.map((s) => `
     ${multi ? `<div class="sec">${esc(s.name)} ${pill(s.status)}</div>` : ''}
@@ -391,11 +433,13 @@ function cardHtml(w) {
     ${evidenceHtml(s)}
     <div class="src">${s.sources.map((x) => `<a href="${esc(x.url)}" rel="noopener" target="_blank">${w.coverage === 'none' ? 'Council website' : 'Official alert page'}</a>${x.ok ? '' : ' (not read)'}${w.coverage !== 'none' && /\/local-alerts\/?$/.test(x.url) ? ` &middot; <a href="${esc(x.url.replace(/\/local-alerts\/?$/, ''))}" rel="noopener" target="_blank">Official walk page</a>` : ''}`).join(' &middot; ')}</div>`).join('');
   return `<article class="card" id="walk-${esc(w.id)}" style="border-left-color:${BAR[w.status] || '#8A949C'}">
-    <div class="top"><div><h4 class="name">${esc(w.name)}</h4><p class="meta">${esc(meta)}</p>${stars}${voteHtml(w)}</div>${pill(w.status)}</div>
+    <div class="top"><div><h4 class="name">${esc(w.name)}</h4><p class="meta">${esc(meta)}</p></div>${pill(w.status)}</div>
     <p class="reason">${esc(w.reason)}</p>
     ${w.status === 'Check' ? '<p class="cov">Check means this one can’t be confirmed from here. Look at the official page before you go.</p>' : ''}
     ${w.coverageNote ? `<p class="cov">${esc(w.coverageNote)}</p>` : ''}
-    <div class="tags">${tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}${wx}</div>
+    ${ratesHtml(w)}
+    <div class="tags">${tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}${wx}${rateBtnHtml(w)}</div>
+    ${ratePanelHtml(w)}
     <details><summary>What the alert pages say</summary>${body}</details>
   </article>`;
 }
