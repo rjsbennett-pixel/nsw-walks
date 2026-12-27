@@ -37,7 +37,7 @@
   .brand { display:flex; align-items:center; gap:10px; font:800 24px var(--display); letter-spacing:-.01em; color:#fff; text-decoration:none; }
   .nav nav { display:flex; gap:22px; font:400 13px var(--mono); text-transform:uppercase; letter-spacing:.04em; }
   .nav nav a { color:#fff; text-decoration:none; min-height:44px; display:inline-flex; align-items:center; }
-  .nav nav a { white-space:nowrap; } .nav nav .lg { margin-left:1ch; }
+  .nav nav a { white-space:nowrap; }
   .nav nav a:hover { text-decoration:underline; color:#fff; }
   .hero .grow { flex:0 0 64px; }
   .hero .copy { flex:1; padding-bottom:40px; display:flex; flex-direction:column; gap:18px; }
@@ -79,6 +79,7 @@
   .cov { margin:0; font-size:14px; color:var(--muted); }
   .tags { display:flex; flex-wrap:wrap; gap:6px; }
   .tag { font:400 11px var(--mono); color:var(--muted); border:1px solid var(--line); border-radius:2px; padding:1px 7px; text-transform:uppercase; letter-spacing:.04em; }
+  a.tag.wx { color:#2B5A3C; text-decoration:none; border-color:#9DB8A5; margin-left:auto; padding:3px 9px; } a.tag.wx:hover { background:#E4EDE6; }
   details { margin:0; } summary { cursor:pointer; font-size:14px; font-weight:600; color:var(--link); min-height:32px; }
   .ev { border-top:1px solid var(--line); padding:8px 0; font-size:14px; } .ev:first-of-type { border-top:0; }
   .ev .t { font-weight:600; } .ev .d { color:var(--muted); font-size:13px; }
@@ -144,9 +145,10 @@
   }
   .backtop { margin:20px 0 0; text-align:right; font:400 13px var(--mono); text-transform:uppercase; letter-spacing:.04em; }
   .backtop a { display:inline-flex; align-items:center; min-height:44px; }
-  .totop { position:fixed; right:16px; bottom:16px; z-index:900; width:44px; height:44px; border-radius:50%; border:0; background:var(--ink); color:#fff; font:600 12px/1 inherit; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.3); opacity:0; visibility:hidden; transition:opacity .2s, visibility .2s; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:2px; }
+  .totop { position:fixed; right:16px; bottom:16px; z-index:900; width:60px; height:60px; border-radius:50%; border:2px solid #fff; background:var(--sandlt); color:#1E2421; font:600 11px/1 var(--mono); text-transform:uppercase; letter-spacing:.04em; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.3); opacity:0; visibility:hidden; transition:opacity .2s, visibility .2s; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:1px; }
   .totop.show { opacity:1; visibility:visible; }
-  .totop:focus-visible { outline:3px solid #fff; outline-offset:2px; box-shadow:0 0 0 5px var(--ink); }
+  .totop:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+  .totop:hover { background:#d99a5b; }
   @media (max-width:640px) { .nav nav .lg { display:none; } }
   @media (prefers-reduced-motion:reduce) { .totop { transition:none; } }
 </style>
@@ -157,7 +159,7 @@
   <div class="shade"></div>
   <div class="wrap nav">
     <a class="brand" href="#top" id="top"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="#FFFFFF" stroke-width="1.6"><path d="M32.3 18.0 C32.5 20.9 32.2 24.7 30.6 27.2 C29.0 29.6 25.6 31.9 22.8 32.7 C19.9 33.5 16.3 32.8 13.5 31.8 C10.7 30.9 7.6 29.1 5.9 26.8 C4.1 24.5 3.1 21.0 3.1 18.0 C3.1 15.0 4.0 11.5 5.6 9.0 C7.3 6.6 10.4 4.0 13.2 3.2 C16.0 2.5 19.7 3.4 22.4 4.4 C25.1 5.5 27.8 7.4 29.4 9.7 C31.1 11.9 32.1 15.1 32.3 18.0Z"/><path d="M28.6 18.0 C28.7 20.2 27.6 23.3 26.1 24.8 C24.6 26.4 21.8 27.0 19.6 27.2 C17.5 27.5 15.2 27.1 13.3 26.2 C11.4 25.2 9.0 23.5 8.2 21.6 C7.3 19.6 7.5 16.5 8.3 14.5 C9.1 12.4 11.0 10.1 12.9 9.1 C14.8 8.1 17.5 8.0 19.7 8.4 C21.8 8.8 24.3 9.9 25.8 11.5 C27.3 13.1 28.6 15.8 28.6 18.0Z"/><path d="M23.8 18.0 C23.8 19.4 23.2 21.3 22.3 22.3 C21.3 23.2 19.4 23.9 18.0 23.9 C16.6 23.9 14.7 23.3 13.7 22.3 C12.7 21.3 11.9 19.4 11.9 18.0 C12.0 16.6 13.0 14.9 14.0 14.0 C15.0 13.0 16.6 12.4 18.0 12.4 C19.4 12.3 21.4 12.6 22.4 13.6 C23.4 14.5 23.8 16.6 23.8 18.0Z"/><circle cx="18" cy="18" r="3" fill="#9A5B2B" stroke="none"/></svg>WalkOn</a>
-    <nav aria-label="Main"><a href="#walks">The walks</a><a href="#why">Why</a><a href="#recommend">Recommend<span class="lg">a walk</span></a><a href="#how">How it works</a></nav>
+    <nav aria-label="Main"><a href="#walks">The walks</a><a href="#why">About</a><a href="#recommend">Recommend<span class="lg">&nbsp;a walk</span></a><a href="#how">How it works</a></nav>
   </div>
   <div class="grow"></div>
   <div class="wrap copy">
@@ -180,11 +182,13 @@
 <main class="wrap" id="walks">
   <h2 class="listhead">The walks</h2>
   <p class="intro">Each status is read from the National Parks alert page for that walk. Sort by worst status first, or filter by the colours above.</p>
-  <p class="safety"><strong>Check before you go.</strong> This page is a guide, not an official source. Alerts change quickly, and a walk shown as Open may not be. Always read the manager&rsquo;s own page and the weather forecast before you set out.</p>
+  <p class="safety"><strong>Check before you go.</strong> This page is a guide, not an official source. Alerts change quickly, and a walk shown as Open may not be. Always read the manager&rsquo;s own page and the weather forecast before you set out. The Bureau of Meteorology&rsquo;s <a href="https://www.bom.gov.au/nsw/warnings/" rel="noopener" target="_blank">NSW warnings</a> are the place to check for storms, fire weather and floods.</p>
   <div class="tools" style="margin-top:18px">
     <input type="search" id="q" placeholder="Search walks or parks" aria-label="Search walks or parks">
     <select id="region" aria-label="Region"><option value="">All regions</option></select>
     <select id="tier" aria-label="Walk type"><option value="">All walks</option><option value="1">Iconic walks only</option><option value="multi">Multi-day only</option></select>
+    <select id="grade" aria-label="Difficulty"><option value="">Any difficulty</option><option>Easy</option><option>Moderate</option><option>Hard</option><option>Very Hard</option></select>
+    <select id="dist" aria-label="Distance"><option value="">Any distance</option><option value="s">Under 5 km</option><option value="m">5 to 10 km</option><option value="l">10 to 20 km</option><option value="xl">Over 20 km</option></select>
     <select id="sort" aria-label="Sort order"><option value="region">Group by region</option><option value="status">Worst status first</option><option value="near" disabled>Nearest first</option></select>
     <button type="button" class="chip" id="nearBtn" aria-pressed="false">&#9678; Walks near me</button>
   </div>
@@ -198,10 +202,12 @@
 <section class="wrap why" id="why">
   <figure class="ph"><img src="img/walker.jpg" alt="A walker with a red pack on a sandy bush track through eucalypts" loading="lazy"><figcaption>South coast NSW, December 2021 &middot; photo: Richard</figcaption></figure>
   <div class="tx">
-    <p class="kicker">Why this exists</p>
+    <p class="kicker">About WalkOn</p>
     <h2>Walk first. Look up from the desk.</h2>
     <p>I walk because it&rsquo;s where I reset. Nothing flattens a day on the trail like arriving at a locked gate. So every morning this page reads the National Parks alerts for forty NSW walks and tells you plainly what&rsquo;s open.</p>
     <p>I believe the trail provides. It just can&rsquo;t provide a way through a closed gate. Have a look, then look up from the screen and go.</p>
+    <p>WalkOn is an independent project and isn&rsquo;t affiliated with NSW National Parks. The status on each walk is worked out from the National Parks alert pages, shortened by an AI model, and checked against fixed rules. It can be wrong or out of date, so the official page is always the final word.</p>
+    <p>Spotted a mistake, or want to get in touch? Email <a id="mailLink" href="#recommend">me through the form below</a>.</p>
     <p class="mono" style="font-size:13px;color:var(--muted)">Built by Richard, a Sydney bushwalker.</p>
   </div>
 </section>
@@ -251,7 +257,7 @@
   </div>
 </footer>
 
-<button type="button" class="totop" id="toTop" aria-label="Back to the top of the page"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 9l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Top</button>
+<button type="button" class="totop" id="toTop" aria-label="Back to the top of the page"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4h8v8c0 2 2 3 5 4 4 1.3 7 3 7 6v4H6v-5c0-5 3-9 3-17z" fill="#1E2421"/><rect x="6" y="25" width="23" height="3" rx="1" fill="#fff"/><path d="M9 4h8v3H9z" fill="#fff"/><path d="M17 11.5l-3-1M18.5 14l-4-1.2M21 16l-4.5-1.3" stroke="#F3E7D3" stroke-width="1" stroke-linecap="round" fill="none"/></svg><span>Top</span></button>
 
 <script src="vendor/leaflet.js"></script>
 <script src="vendor/leaflet.markercluster.js"></script>
@@ -287,7 +293,7 @@ document.getElementById('recForm').addEventListener('submit', async (e) => {
     track('recommend_submit'); f.reset(); msg.textContent = 'Thank you. I read every suggestion.';
   } catch (err) { f.querySelector('button').disabled = false; msg.textContent = 'Sorry, that didn\u2019t send. Please try again in a moment.'; }
 });
-const state = { near: null, data: null, status: '', q: '', region: '', tier: '', sort: 'region' };
+const state = { near: null, data: null, status: '', q: '', region: '', tier: '', grade: '', dist: '', sort: 'region' };
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const cls = (s) => 's-' + s.replace(/ /g, '-');
@@ -316,6 +322,8 @@ function cardHtml(w) {
   const dk = nearKm(w);
   const meta = [w.park, km, w.grade, dk != null ? `about ${fmtKm(dk)} km away` : ''].filter(Boolean).join(' · ');
   const tags = [w.type === 'multi' ? 'Multi-day' : 'Day walk', w.tier === 1 ? 'Iconic (draft)' : ''].filter(Boolean);
+  const loc = locOf(w);
+  const wx = loc ? `<a class="tag wx" href="https://www.windy.com/${loc.lat.toFixed(3)}/${loc.lng.toFixed(3)}?${loc.lat.toFixed(3)},${loc.lng.toFixed(3)},11" rel="noopener" target="_blank">Weather forecast &nearr;</a>` : '';
   const multi = w.sections.length > 1;
   const body = w.sections.map((s) => `
     ${multi ? `<div class="sec">${esc(s.name)} ${pill(s.status)}</div>` : ''}
@@ -327,17 +335,20 @@ function cardHtml(w) {
     <p class="reason">${esc(w.reason)}</p>
     ${w.status === 'Check' ? '<p class="cov">Check means this one can’t be confirmed from here. Look at the official page before you go.</p>' : ''}
     ${w.coverageNote ? `<p class="cov">${esc(w.coverageNote)}</p>` : ''}
-    <div class="tags">${tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+    <div class="tags">${tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}${wx}</div>
     <details><summary>What the alert pages say</summary>${body}</details>
   </article>`;
 }
 
+function inDist(k, d) { if (k == null) return false; return d === 's' ? k < 5 : d === 'm' ? k >= 5 && k < 10 : d === 'l' ? k >= 10 && k < 20 : k >= 20; }
 function render() {
   const { walks } = state.data;
   const q = state.q.trim().toLowerCase();
   let list = walks.filter((w) =>
     (!state.status || w.status === state.status) &&
     (!state.region || w.region === state.region) &&
+    (!state.grade || w.grade === state.grade) &&
+    (!state.dist || inDist(w.distanceKm, state.dist)) &&
     (!state.tier || (state.tier === '1' ? w.tier === 1 : w.type === 'multi')) &&
     (!q || (w.name + ' ' + w.park + ' ' + w.region).toLowerCase().includes(q)));
 
@@ -458,6 +469,7 @@ function updateMap(list) {
   } else if (pts.length) map.fitBounds(pts, { padding: [30, 30], maxZoom: 11 });
 }
 
+(function(){ const a = document.getElementById('mailLink'); if (!a) return; const u = 'rjsbennett', d = 'gmail.com'; a.href = 'mail' + 'to:' + u + '@' + d + '?subject=WalkOn'; a.textContent = u + '@' + d; })();
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a[target=_blank]');
   if (a && a.closest('.src')) track('official_page_click', { walk: a.closest('.card')?.id || '' });
@@ -472,7 +484,7 @@ function buildControls() {
   $('region').innerHTML = '<option value="">All regions</option>' + regions.map((r) => `<option>${esc(r)}</option>`).join('');
   $('nearBtn').addEventListener('click', askLocation);
   $('q').addEventListener('input', (e) => { state.q = e.target.value; render(); });
-  for (const id of ['region', 'tier', 'sort']) $(id).addEventListener('change', (e) => { state[id] = e.target.value; render(); });
+  for (const id of ['region', 'tier', 'grade', 'dist', 'sort']) $(id).addEventListener('change', (e) => { state[id] = e.target.value; if (id !== 'sort') track('filter_' + id, { value: e.target.value || 'any' }); render(); });
 }
 
 const locP = fetch('data/locations.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
@@ -499,7 +511,7 @@ fetch('data/walks.json', { cache: 'no-cache' })
   (function(){
     const b = document.getElementById('toTop');
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const upd = () => b.classList.toggle('show', window.scrollY > window.innerHeight * 1.5);
+    const upd = () => b.classList.toggle('show', window.scrollY > window.innerHeight * 0.9);
     window.addEventListener('scroll', upd, {passive:true}); upd();
     b.addEventListener('click', () => { window.scrollTo({top:0, behavior: calm ? 'auto' : 'smooth'}); const h = document.querySelector('a.brand, .brand'); if (h && h.focus) { h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); } });
   })();
