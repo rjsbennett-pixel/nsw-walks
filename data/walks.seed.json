@@ -35,7 +35,8 @@
       ],
       "lat": -33.6528,
       "lng": 150.3135,
-      "locConf": "medium"
+      "locConf": "medium",
+      "rating": 5
     },
     {
       "id": "national-pass",
@@ -109,7 +110,8 @@
       ],
       "lat": -33.7327,
       "lng": 150.312,
-      "locConf": "medium"
+      "locConf": "medium",
+      "rating": 4
     },
     {
       "id": "six-foot-track",
@@ -145,7 +147,8 @@
       ],
       "lat": -33.703,
       "lng": 150.2895,
-      "locConf": "high"
+      "locConf": "high",
+      "rating": 5
     },
     {
       "id": "wentworth-pass",
@@ -469,7 +472,8 @@
       ],
       "lat": -34.0827,
       "lng": 151.151,
-      "locConf": "high"
+      "locConf": "high",
+      "rating": 4
     },
     {
       "id": "spit-to-manly",
@@ -583,7 +587,8 @@
       ],
       "lat": -33.895,
       "lng": 151.274,
-      "locConf": "high"
+      "locConf": "high",
+      "rating": 4
     },
     {
       "id": "great-north-walk",
@@ -720,7 +725,8 @@
       ],
       "lat": -33.6888,
       "lng": 151.1559,
-      "locConf": "high"
+      "locConf": "high",
+      "rating": 3
     },
     {
       "id": "karloo",
@@ -754,7 +760,8 @@
       ],
       "lat": -34.0848,
       "lng": 151.0074,
-      "locConf": "low"
+      "locConf": "low",
+      "rating": 3
     },
     {
       "id": "bouddi-coastal",
@@ -1106,7 +1113,8 @@
       ],
       "lat": -36.494,
       "lng": 148.288,
-      "locConf": "high"
+      "locConf": "high",
+      "rating": 4
     },
     {
       "id": "main-range",

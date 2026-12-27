@@ -79,6 +79,7 @@
   .cov { margin:0; font-size:14px; color:var(--muted); }
   .tags { display:flex; flex-wrap:wrap; gap:6px; }
   .tag { font:400 11px var(--mono); color:var(--muted); border:1px solid var(--line); border-radius:2px; padding:1px 7px; text-transform:uppercase; letter-spacing:.04em; }
+  .rate { margin:4px 0 0; font:400 12px var(--mono); color:var(--muted); } .rate .st { color:#B8651A; letter-spacing:1px; font-size:15px; } .rate .off { color:#D8D2C2; } .rate .who { text-transform:uppercase; letter-spacing:.04em; }
   a.tag.wx { color:#2B5A3C; text-decoration:none; border-color:#9DB8A5; margin-left:auto; padding:3px 9px; } a.tag.wx:hover { background:#E4EDE6; }
   details { margin:0; } summary { cursor:pointer; font-size:14px; font-weight:600; color:var(--link); min-height:32px; }
   .ev { border-top:1px solid var(--line); padding:8px 0; font-size:14px; } .ev:first-of-type { border-top:0; }
@@ -189,7 +190,7 @@
     <select id="tier" aria-label="Walk type"><option value="">All walks</option><option value="1">Iconic walks only</option><option value="multi">Multi-day only</option></select>
     <select id="grade" aria-label="Difficulty"><option value="">Any difficulty</option><option>Easy</option><option>Moderate</option><option>Hard</option><option>Very Hard</option></select>
     <select id="dist" aria-label="Distance"><option value="">Any distance</option><option value="s">Under 5 km</option><option value="m">5 to 10 km</option><option value="l">10 to 20 km</option><option value="xl">Over 20 km</option></select>
-    <select id="sort" aria-label="Sort order"><option value="region">Group by region</option><option value="status">Worst status first</option><option value="near" disabled>Nearest first</option></select>
+    <select id="sort" aria-label="Sort order"><option value="region">Group by region</option><option value="status">Worst status first</option><option value="rating">Highest rated</option><option value="near" disabled>Nearest first</option></select>
     <button type="button" class="chip" id="nearBtn" aria-pressed="false">&#9678; Walks near me</button>
   </div>
   <p class="mapnote" id="nearMsg" role="status" aria-live="polite" style="margin:-8px 0 16px"></p>
@@ -324,14 +325,15 @@ function cardHtml(w) {
   const tags = [w.type === 'multi' ? 'Multi-day' : 'Day walk', w.tier === 1 ? 'Iconic (draft)' : ''].filter(Boolean);
   const loc = locOf(w);
   const wx = loc ? `<a class="tag wx" href="https://www.windy.com/${loc.lat.toFixed(3)}/${loc.lng.toFixed(3)}?${loc.lat.toFixed(3)},${loc.lng.toFixed(3)},11" rel="noopener" target="_blank">Weather forecast &nearr;</a>` : '';
+  const stars = w.rating ? `<p class="rate" aria-label="Richard&rsquo;s rating: ${w.rating} out of 5"><span class="st" aria-hidden="true">${'&#9733;'.repeat(w.rating)}<span class="off">${'&#9733;'.repeat(5 - w.rating)}</span></span> <span class="who">Richard&rsquo;s rating</span></p>` : '';
   const multi = w.sections.length > 1;
   const body = w.sections.map((s) => `
     ${multi ? `<div class="sec">${esc(s.name)} ${pill(s.status)}</div>` : ''}
     ${s.stale ? `<div class="ev d">Showing the last good reading.</div>` : ''}
     ${evidenceHtml(s)}
-    <div class="src">${s.sources.map((x) => `<a href="${esc(x.url)}" rel="noopener" target="_blank">${w.coverage === 'none' ? 'Council website' : 'Official alert page'}</a>${x.ok ? '' : ' (not read)'}`).join(' &middot; ')}</div>`).join('');
+    <div class="src">${s.sources.map((x) => `<a href="${esc(x.url)}" rel="noopener" target="_blank">${w.coverage === 'none' ? 'Council website' : 'Official alert page'}</a>${x.ok ? '' : ' (not read)'}${w.coverage !== 'none' && /\/local-alerts\/?$/.test(x.url) ? ` &middot; <a href="${esc(x.url.replace(/\/local-alerts\/?$/, ''))}" rel="noopener" target="_blank">Official walk page</a>` : ''}`).join(' &middot; ')}</div>`).join('');
   return `<article class="card" id="walk-${esc(w.id)}" style="border-left-color:${BAR[w.status] || '#8A949C'}">
-    <div class="top"><div><h4 class="name">${esc(w.name)}</h4><p class="meta">${esc(meta)}</p></div>${pill(w.status)}</div>
+    <div class="top"><div><h4 class="name">${esc(w.name)}</h4><p class="meta">${esc(meta)}</p>${stars}</div>${pill(w.status)}</div>
     <p class="reason">${esc(w.reason)}</p>
     ${w.status === 'Check' ? '<p class="cov">Check means this one can’t be confirmed from here. Look at the official page before you go.</p>' : ''}
     ${w.coverageNote ? `<p class="cov">${esc(w.coverageNote)}</p>` : ''}
@@ -359,6 +361,11 @@ function render() {
 
   if (state.sort === 'near' && state.near) {
     list = [...list].sort((a, b) => (nearKm(a) ?? 1e9) - (nearKm(b) ?? 1e9));
+    $('list').innerHTML = `<div class="grid">${list.map(cardHtml).join('')}</div>`;
+    return;
+  }
+  if (state.sort === 'rating') {
+    list = [...list].sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0) || a.name.localeCompare(b.name));
     $('list').innerHTML = `<div class="grid">${list.map(cardHtml).join('')}</div>`;
     return;
   }
