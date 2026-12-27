@@ -45,7 +45,8 @@ async function main() {
   if (!walks.length) throw new Error('No walks selected');
 
   // 1. Fetch every distinct address once.
-  const urls = [...new Set(walks.flatMap((w) => w.sections.flatMap((s) => s.urls)))];
+  // Walks that NPWS does not cover (council land) have no alert page to read, so they are not fetched.
+  const urls = [...new Set(walks.filter((w) => w.coverage !== 'none').flatMap((w) => w.sections.flatMap((s) => s.urls)))];
   log(`Reading ${urls.length} alert pages for ${walks.length} walks (today ${today})`);
   let pages;
   if (MOCK) {
@@ -102,7 +103,12 @@ async function main() {
 
       const okPages = unit.urls.map((u) => ({ u, p: pages.get(u) })).filter((x) => x.p?.ok);
 
-      if (!unit.urls.length) {
+      if (walk.coverage === 'none') {
+        // Never shown as Open: nothing reads this walk's closures for us.
+        result.status = 'Check';
+        result.reason = `Run by ${walk.managedBy}, so National Parks alerts don’t cover it. Check their websites before you go.`;
+        result.sources = sources.map((x) => ({ url: x.url, ok: true, error: null }));
+      } else if (!unit.urls.length) {
         result.reason = 'No alert page address has been set for this walk yet.';
       } else if (!okPages.length) {
         const err = sources.map((s) => s.error).filter(Boolean)[0] ?? 'unknown error';
