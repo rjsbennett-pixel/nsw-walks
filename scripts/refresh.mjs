@@ -64,11 +64,12 @@ async function main() {
   }
 
   // 2. Classify and judge each unit (a walk, or a section of a route).
-  let client = null, extractUnit = null;
+  let client = null, extractUnit = null, promptSig = '';
   const fixtures = MOCK ? readJson(FIXTURES, {}) : {};
   if (!MOCK) {
     const mod = await import('./extract.mjs');
     extractUnit = mod.extractUnit;
+    promptSig = mod.SYSTEM;
     client = mod.makeClient();
   }
 
@@ -116,7 +117,7 @@ async function main() {
       } else {
         const text = okPages.map(({ u, p }) => `=== ${u} ===\n${p.text}`).join('\n\n');
         fs.writeFileSync(path.join(RAW, `${key.replace('#', '-')}.txt`), text);
-        const hash = sha(text);
+        const hash = sha(promptSig + '\n' + text);
         let extraction = null, fresh = false;
 
         if (prev?.hash === hash && prev.extraction && daysBetween(prev.extractedAt, now) < REUSE_DAYS) {

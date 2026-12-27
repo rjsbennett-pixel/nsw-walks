@@ -103,3 +103,8 @@ test('Sydney date uses the Sydney calendar day', () => {
   assert.equal(sydneyToday(new Date('2026-12-13T13:30:00Z')), '2026-12-14');
   assert.equal(sydneyToday(new Date('2026-12-13T12:30:00Z')), '2026-12-13');
 });
+
+test('a vehicle-only restriction classed as caution leaves the walk Open with notices', () => {
+  const r = judgeUnit(ok([alert({ scope: 'section', severity: 'caution', summary: 'No vehicle access on the beach' })]), { today });
+  assert.equal(r.status, 'Open with notices');
+});
