@@ -377,16 +377,28 @@ document.addEventListener('click', async (e) => {
   if (send) {
     const panel = send.closest('.ratepanel'), id = panel.dataset.walk, n = Number(panel.dataset.sel), thx = panel.querySelector('.thx');
     if (!n) return;
-    send.disabled = true; thx.textContent = 'Sending\u2026';
-    const body = new URLSearchParams({ kind: 'vote', walk: id, stars: String(n), voter: voterId, website: '', t: String(formLoaded) });
+    send.disabled = true; thx.textContent = 'Saving\u2026';
+    const q = new URLSearchParams({ kind: 'vote', walk: id, stars: String(n), voter: voterId, website: '', t: String(formLoaded) });
     try {
-      await fetch(RECOMMEND_URL, { method: 'POST', mode: 'no-cors', body });
+      const r = await fetch(RECOMMEND_URL + '?' + q.toString(), { cache: 'no-store' });
+      const j = await r.json();
+      if (!j || !j.saved) throw new Error('not saved');
       setMyVote(id, n); track('rate_walk', { walk: id, stars: n });
-      thx.textContent = `\u2713 Thanks. Your ${n}-star rating has been sent.`; send.textContent = 'Send again'; send.disabled = true;
+      thx.textContent = `\u2713 Saved. Your ${n}-star rating is in. Thanks.`; send.textContent = 'Saved'; send.disabled = true;
       const btn = document.querySelector(`button[data-rate="${id}"]`); if (btn) btn.innerHTML = `&#9733; You rated it ${n} &middot; change`;
-    } catch (err) { send.disabled = false; thx.textContent = 'That didn\u2019t send. Please try again in a moment.'; }
+      refreshRates(id);
+    } catch (err) { send.disabled = false; thx.textContent = 'Couldn\u2019t confirm that it saved. Please try again in a moment.'; }
   }
 });
+async function refreshRates(id) {            // after a vote, pull the new averages and redraw just that card's ratings line
+  try {
+    const r = await fetch(RECOMMEND_URL + '?ratings=1', { cache: 'no-store' }); const j = await r.json();
+    if (!(j && j.ok && j.ratings)) return;
+    community = j.ratings;
+    const w = state.data.walks.find((x) => x.id === id), el = document.querySelector(`#walk-${CSS.escape(id)} .rates`);
+    if (w && el) el.outerHTML = ratesHtml(w);
+  } catch (e) {}
+}
 async function loadCommunity() {
   if (!RECOMMEND_URL) return;
   try {

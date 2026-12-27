@@ -26,7 +26,7 @@ function clean_(v, max) {
 function doPost(e) {
   const p = (e && e.parameter) || {};
   const ok = ContentService.createTextOutput('ok');
-  if (p.kind === 'vote') return vote_(p, ok);
+  if (p.kind === 'vote') { saveVote_(p); return ok; }
   if (p.website) return ok;                                   // bot filled the hidden field
   if (Date.now() - Number(p.t || 0) < 3000) return ok;        // submitted faster than a person can
   const walk = clean_(p.walk, 120);
@@ -50,14 +50,15 @@ function doPost(e) {
 
 // ---- Star votes -------------------------------------------------------------------------------
 // One row per (walk, voter). Voting again from the same browser replaces the earlier vote.
-function vote_(p, ok) {
-  if (p.website) return ok;
-  if (Date.now() - Number(p.t || 0) < 2000) return ok;
+// Returns true only when the vote was written to the sheet.
+function saveVote_(p) {
+  if (p.website) return false;
+  if (Date.now() - Number(p.t || 0) < 2000) return false;
   const walk = String(p.walk || '');
   const voter = String(p.voter || '');
   const stars = Number(p.stars);
-  if (!/^[a-z0-9-]{1,60}$/.test(walk) || !/^[a-f0-9]{16,40}$/.test(voter)) return ok;
-  if (!(stars >= 1 && stars <= 5) || stars % 1 !== 0) return ok;
+  if (!/^[a-z0-9-]{1,60}$/.test(walk) || !/^[a-f0-9]{16,40}$/.test(voter)) return false;
+  if (!(stars >= 1 && stars <= 5) || stars % 1 !== 0) return false;
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
@@ -68,7 +69,7 @@ function vote_(p, ok) {
       sh.appendRow(['Updated', 'Walk', 'Stars', 'Voter']);
     }
     const last = sh.getLastRow();
-    if (last > 20000) return ok;                              // safety cap against floods
+    if (last > 20000) return false;                           // safety cap against floods
     let row = 0;
     if (last > 1) {
       const vals = sh.getRange(2, 2, last - 1, 3).getValues(); // walk, stars, voter
@@ -82,12 +83,19 @@ function vote_(p, ok) {
   } finally {
     lock.releaseLock();
   }
-  return ok;
+  return true;
 }
 
 // The page asks for ?ratings=1 and gets { ok: true, ratings: { "walk-id": { n: 12, avg: 4.25 } } }.
+// Votes arrive as ?kind=vote&walk=...&stars=...&voter=... and are answered with { ok: true, saved: true }
+// only once the vote is in the sheet, so the page can say "saved" truthfully.
 function doGet(e) {
   const out = ContentService.createTextOutput().setMimeType(ContentService.MimeType.JSON);
+  if (e && e.parameter && e.parameter.kind === 'vote') {
+    let saved = false;
+    try { saved = saveVote_(e.parameter); } catch (err) { saved = false; }
+    return out.setContent(JSON.stringify({ ok: true, saved: saved }));
+  }
   if (!(e && e.parameter && e.parameter.ratings)) return out.setContent(JSON.stringify({ ok: true }));
   const cache = CacheService.getScriptCache();
   const hit = cache.get('ratings');
