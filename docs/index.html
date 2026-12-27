@@ -7,7 +7,11 @@
 <meta name="description" content="Forty of the best walks in New South Wales, each with today's National Parks alert status. Read every morning, so you know what&rsquo;s open before you leave home.">
 <meta property="og:title" content="WalkOn: check before you trek">
 <meta property="og:description" content="Forty of the best walks in New South Wales, each with today's National Parks alert status.">
-<meta property="og:image" content="https://rjsbennett-pixel.github.io/nsw-walks/img/escarpment.jpg">
+<meta property="og:image" content="https://rjsbennett-pixel.github.io/nsw-walks/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta name="color-scheme" content="light">
 <link rel="stylesheet" href="vendor/leaflet.css">
@@ -117,6 +121,15 @@
   .pop { font:400 14px/1.4 var(--text); color:var(--ink); } .pop strong { font:700 16px/1.25 var(--display); display:block; margin-bottom:6px; }
   .pop .m { font:400 12px var(--mono); color:var(--muted); margin-top:6px; }
   .pop button { margin-top:10px; min-height:40px; width:100%; border:0; border-radius:3px; background:var(--ink); color:#fff; font:600 14px var(--text); cursor:pointer; }
+  #recForm { flex:1 1 380px; min-width:0; display:flex; flex-direction:column; gap:14px; }
+  #recForm[hidden], #recSoon[hidden] { display:none; }
+  #recForm label { display:flex; flex-direction:column; gap:5px; font:600 13px var(--mono); letter-spacing:.03em; text-transform:uppercase; color:var(--ink); }
+  #recForm .req, #recForm .opt { font-weight:400; color:var(--muted); text-transform:none; letter-spacing:0; }
+  #recForm input, #recForm textarea { font:400 16px var(--text); text-transform:none; letter-spacing:0; min-height:44px; padding:10px 12px; border:1px solid #9C9786; border-radius:3px; background:#fff; color:var(--ink); }
+  #recForm .hp { position:absolute; left:-9999px; height:0; overflow:hidden; }
+  #recForm button { align-self:flex-start; }
+  .formnote { margin:0; font-size:14px; color:var(--muted); }
+  .rec .box > #recSoon { flex:1 1 380px; }
   .card.flash { outline:3px solid var(--sand); outline-offset:2px; }
   .sr { position:absolute; left:-9999px; }
   @media (max-width:720px) {
@@ -187,8 +200,19 @@
 
 <section class="wrap rec" id="recommend">
   <div class="box">
-    <div><p class="kicker">Recommend a walk</p><h2 style="font-size:34px">Know a walk that belongs on the list?</h2></div>
-    <div><p style="font-size:17px;line-height:1.6;color:var(--body)">The list is forty walks, and it&rsquo;ll change. Soon you&rsquo;ll be able to tell me about one you think should be on it, and why.</p><p style="font-size:15px;color:var(--muted)">One test: the walk needs a National Parks alert page, so it can be checked every morning.</p><span class="soon">Coming soon</span></div>
+    <div><p class="kicker">Recommend a walk</p><h2 style="font-size:34px">Know a walk that belongs on the list?</h2>
+      <p style="margin-top:14px;font-size:17px;line-height:1.6;color:var(--body)">The list is forty walks, and it&rsquo;ll change. Tell me about one you think should be on it, and why.</p>
+      <p style="margin-top:10px;font-size:15px;color:var(--muted)">One test: the walk needs a National Parks alert page, so it can be checked every morning. I read every suggestion.</p></div>
+    <div id="recSoon"><p style="font-size:17px;line-height:1.6;color:var(--body);margin-bottom:14px">The form is on its way.</p><span class="soon">Coming soon</span></div>
+    <form id="recForm" hidden novalidate>
+      <label>Walk name<span class="req"> (required)</span><input name="walk" maxlength="120" required autocomplete="off"></label>
+      <label>Park or area<input name="area" maxlength="120" autocomplete="off"></label>
+      <label>Why it belongs<textarea name="why" rows="3" maxlength="600"></textarea></label>
+      <label>Your email <span class="opt">(optional, only if you&rsquo;d like a reply)</span><input name="email" type="email" maxlength="120" autocomplete="email"></label>
+      <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn" type="submit" style="border:0;cursor:pointer;font-family:inherit">Send recommendation</button>
+      <p class="formnote" id="recMsg" role="status" aria-live="polite">Suggestions go to a private spreadsheet that only I can read. Your email is used only to reply about your suggestion.</p>
+    </form>
   </div>
 </section>
 
@@ -209,6 +233,7 @@
     <div>
       <p><strong>Could not read</strong> means the page didn&rsquo;t give usable text this morning. It doesn&rsquo;t mean the walk is closed or the page is broken. A closure that is still listed after its end date shows as Check.</p>
       <p>WalkOn is an independent project. It&rsquo;s not affiliated with, or endorsed by, the NSW National Parks and Wildlife Service. Alert information is adapted from NPWS pages, and WalkOn summarises and shortens it. &copy; State of New South Wales and Department of Climate Change, Energy, the Environment and Water (DCCEEW) 2026, used under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. It may be out of date, and it doesn&rsquo;t replace the official page, signs on the track or your own judgement.</p>
+      <p id="privacyNote" hidden>This site uses Google Analytics to count visits and see which parts of the page are used. It doesn&rsquo;t collect names or email addresses.</p>
       <p>The choice of walks, and which are called iconic, is a draft and it&rsquo;ll change. Walks managed by councils, such as Bondi to Coogee, aren&rsquo;t covered by National Parks alerts. Photographs by Richard.</p>
     </div>
     <div class="brand" style="color:var(--ink)"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="#4F5F45" stroke-width="1.6"><path d="M32.3 18.0 C32.5 20.9 32.2 24.7 30.6 27.2 C29.0 29.6 25.6 31.9 22.8 32.7 C19.9 33.5 16.3 32.8 13.5 31.8 C10.7 30.9 7.6 29.1 5.9 26.8 C4.1 24.5 3.1 21.0 3.1 18.0 C3.1 15.0 4.0 11.5 5.6 9.0 C7.3 6.6 10.4 4.0 13.2 3.2 C16.0 2.5 19.7 3.4 22.4 4.4 C25.1 5.5 27.8 7.4 29.4 9.7 C31.1 11.9 32.1 15.1 32.3 18.0Z"/><path d="M28.6 18.0 C28.7 20.2 27.6 23.3 26.1 24.8 C24.6 26.4 21.8 27.0 19.6 27.2 C17.5 27.5 15.2 27.1 13.3 26.2 C11.4 25.2 9.0 23.5 8.2 21.6 C7.3 19.6 7.5 16.5 8.3 14.5 C9.1 12.4 11.0 10.1 12.9 9.1 C14.8 8.1 17.5 8.0 19.7 8.4 C21.8 8.8 24.3 9.9 25.8 11.5 C27.3 13.1 28.6 15.8 28.6 18.0Z"/><path d="M23.8 18.0 C23.8 19.4 23.2 21.3 22.3 22.3 C21.3 23.2 19.4 23.9 18.0 23.9 C16.6 23.9 14.7 23.3 13.7 22.3 C12.7 21.3 11.9 19.4 11.9 18.0 C12.0 16.6 13.0 14.9 14.0 14.0 C15.0 13.0 16.6 12.4 18.0 12.4 C19.4 12.3 21.4 12.6 22.4 13.6 C23.4 14.5 23.8 16.6 23.8 18.0Z"/><circle cx="18" cy="18" r="3" fill="#9A5B2B" stroke="none"/></svg>WalkOn</div>
@@ -225,6 +250,30 @@ const BAR = { 'Closed': '#8A1C14', 'Part closed': '#B8651A', 'Check': '#B89B1A',
 const REGION_ORDER = ['Blue Mountains', 'Sydney', 'Central Coast and Hunter', 'South Coast', 'Snowy Mountains', 'North Coast', 'New England', 'North West'];
 const SCOPE = { walk: 'Names this walk', section: 'Names a section', trailhead: 'Names the trailhead', park: 'Park-wide, context only', nearby: 'Nearby, context only' };
 
+// Switches. Leave empty until each service is set up.
+const GA_ID = '';            // GA4 measurement ID, for example 'G-XXXXXXXXXX'
+const RECOMMEND_URL = '';    // Apps Script web app address that receives recommendations
+function track(name, params) { try { if (window.gtag) window.gtag('event', name, params || {}); } catch (e) {} }
+if (GA_ID) {
+  const g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID); document.head.appendChild(g);
+  window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date()); window.gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+  document.getElementById('privacyNote').hidden = false;
+}
+if (RECOMMEND_URL) { document.getElementById('recSoon').hidden = true; document.getElementById('recForm').hidden = false; }
+const formLoaded = Date.now();
+document.getElementById('recForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target, msg = document.getElementById('recMsg');
+  if (!f.walk.value.trim()) { msg.textContent = 'Please add the name of the walk.'; f.walk.focus(); return; }
+  if (f.email.value && !f.email.checkValidity()) { msg.textContent = 'That email address doesn\u2019t look right. You can leave it blank.'; f.email.focus(); return; }
+  const body = new URLSearchParams(new FormData(f)); body.set('t', String(formLoaded));
+  f.querySelector('button').disabled = true; msg.textContent = 'Sending\u2026';
+  try {
+    await fetch(RECOMMEND_URL, { method: 'POST', mode: 'no-cors', body });
+    track('recommend_submit'); f.reset(); msg.textContent = 'Thank you. I read every suggestion.';
+  } catch (err) { f.querySelector('button').disabled = false; msg.textContent = 'Sorry, that didn\u2019t send. Please try again in a moment.'; }
+});
 const state = { data: null, status: '', q: '', region: '', tier: '', sort: 'region' };
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -321,7 +370,7 @@ function initMap() {
 function goToWalk(id) {
   const el = $('walk-' + id);
   if (!el) return;
-  map.closePopup();
+  map.closePopup(); track('map_pin_details', { walk: id });
   el.scrollIntoView({ behavior: 'smooth', block: 'center' });
   el.tabIndex = -1; el.focus({ preventScroll: true });
   el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 2200);
@@ -349,12 +398,16 @@ function updateMap(list) {
   if (pts.length) map.fitBounds(pts, { padding: [30, 30], maxZoom: 11 });
 }
 
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[target=_blank]');
+  if (a && a.closest('.src')) track('official_page_click', { walk: a.closest('.card')?.id || '' });
+});
 function buildControls() {
   const counts = state.data.meta.statusCounts || {};
   const total = state.data.walks.length;
   const chips = [{ s: '', label: `All walks ${total}` }, ...STATUSES.filter((s) => counts[s]).map((s) => ({ s, label: `${s} ${counts[s]}` }))];
   $('statusChips').innerHTML = chips.map((c) => `<button type="button" class="chip" data-s="${esc(c.s)}" aria-pressed="false">${c.s ? `<span class="sw" style="background:${BAR[c.s]}"></span>` : ''}${esc(c.label)}</button>`).join('');
-  $('statusChips').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (b) { state.status = b.dataset.s; render(); } });
+  $('statusChips').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (b) { state.status = b.dataset.s; track('status_filter', { status: b.dataset.s || 'all' }); render(); } });
   const regions = [...new Set(state.data.walks.map((w) => w.region))].sort((a, b) => (REGION_ORDER.indexOf(a) + 1 || 99) - (REGION_ORDER.indexOf(b) + 1 || 99));
   $('region').innerHTML = '<option value="">All regions</option>' + regions.map((r) => `<option>${esc(r)}</option>`).join('');
   $('q').addEventListener('input', (e) => { state.q = e.target.value; render(); });
