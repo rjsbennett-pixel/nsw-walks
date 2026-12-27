@@ -177,8 +177,10 @@
     <input type="search" id="q" placeholder="Search walks or parks" aria-label="Search walks or parks">
     <select id="region" aria-label="Region"><option value="">All regions</option></select>
     <select id="tier" aria-label="Walk type"><option value="">All walks</option><option value="1">Iconic walks only</option><option value="multi">Multi-day only</option></select>
-    <select id="sort" aria-label="Sort order"><option value="region">Group by region</option><option value="status">Worst status first</option></select>
+    <select id="sort" aria-label="Sort order"><option value="region">Group by region</option><option value="status">Worst status first</option><option value="near" disabled>Nearest first</option></select>
+    <button type="button" class="chip" id="nearBtn" aria-pressed="false">&#9678; Walks near me</button>
   </div>
+  <p class="mapnote" id="nearMsg" role="status" aria-live="polite" style="margin:-8px 0 16px"></p>
   <noscript>This page needs JavaScript to show the walks.</noscript>
   <div class="mapwrap" id="mapwrap"><div id="map" role="region" aria-label="Map of the walks, showing approximate trailhead locations"></div>
     <p class="mapnote">Pins show approximate trailheads, coloured by today&rsquo;s status. Use the official park map to navigate. Click the map to turn on scroll zoom.</p></div>
@@ -274,7 +276,7 @@ document.getElementById('recForm').addEventListener('submit', async (e) => {
     track('recommend_submit'); f.reset(); msg.textContent = 'Thank you. I read every suggestion.';
   } catch (err) { f.querySelector('button').disabled = false; msg.textContent = 'Sorry, that didn\u2019t send. Please try again in a moment.'; }
 });
-const state = { data: null, status: '', q: '', region: '', tier: '', sort: 'region' };
+const state = { near: null, data: null, status: '', q: '', region: '', tier: '', sort: 'region' };
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const cls = (s) => 's-' + s.replace(/ /g, '-');
@@ -300,7 +302,8 @@ function evidenceHtml(sec) {
 
 function cardHtml(w) {
   const km = w.distanceKm ? `${w.distanceKm} km` : '';
-  const meta = [w.park, km, w.grade].filter(Boolean).join(' · ');
+  const dk = nearKm(w);
+  const meta = [w.park, km, w.grade, dk != null ? `about ${fmtKm(dk)} km away` : ''].filter(Boolean).join(' · ');
   const tags = [w.type === 'multi' ? 'Multi-day' : 'Day walk', w.tier === 1 ? 'Iconic (draft)' : ''].filter(Boolean);
   const multi = w.sections.length > 1;
   const body = w.sections.map((s) => `
@@ -332,6 +335,11 @@ function render() {
 
   if (!list.length) { $('list').innerHTML = '<p class="empty">No walks match these filters.</p>'; return; }
 
+  if (state.sort === 'near' && state.near) {
+    list = [...list].sort((a, b) => (nearKm(a) ?? 1e9) - (nearKm(b) ?? 1e9));
+    $('list').innerHTML = `<div class="grid">${list.map(cardHtml).join('')}</div>`;
+    return;
+  }
   if (state.sort === 'status') {
     list = [...list].sort((a, b) => RANK[b.status] - RANK[a.status] || a.name.localeCompare(b.name));
     $('list').innerHTML = `<div class="grid">${list.map(cardHtml).join('')}</div>`;
@@ -375,8 +383,46 @@ function goToWalk(id) {
   el.tabIndex = -1; el.focus({ preventScroll: true });
   el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 2200);
 }
+function locOf(w) { return w.lat != null ? { lat: w.lat, lng: w.lng, conf: w.locConf } : locs[w.id]; }
+function distKm(a, b) {
+  const R = 6371, rad = (x) => x * Math.PI / 180;
+  const dLat = rad(b.lat - a.lat), dLng = rad(b.lng - a.lng);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+function nearKm(w) { const l = locOf(w); return state.near && l ? distKm(state.near, l) : null; }
+function fmtKm(k) { return k < 10 ? k.toFixed(1) : String(Math.round(k)); }
+let youMarker = null;
+function setNear(pos) {
+  state.near = pos;
+  $('nearBtn').setAttribute('aria-pressed', String(!!pos));
+  $('nearBtn').innerHTML = pos ? '&#10005; Clear location' : '&#9678; Walks near me';
+  const opt = document.querySelector('#sort option[value="near"]');
+  opt.disabled = !pos;
+  if (pos) { state.sort = 'near'; $('sort').value = 'near'; }
+  else if (state.sort === 'near') { state.sort = 'region'; $('sort').value = 'region'; }
+  if (youMarker && map) { map.removeLayer(youMarker); youMarker = null; }
+  if (pos && map) youMarker = L.circleMarker([pos.lat, pos.lng], { radius: 8, color: '#fff', weight: 3, fillColor: '#1B4A8A', fillOpacity: 1, interactive: false }).addTo(map);
+  render();
+}
+function askLocation() {
+  const msg = $('nearMsg');
+  if (state.near) { setNear(null); msg.textContent = ''; return; }
+  if (!navigator.geolocation) { msg.textContent = 'This browser can\u2019t share a location. You can still use the region filter.'; return; }
+  msg.textContent = 'Finding you\u2026 your browser will ask first. Your location stays on your device and isn\u2019t sent anywhere.';
+  navigator.geolocation.getCurrentPosition((p) => {
+    setNear({ lat: p.coords.latitude, lng: p.coords.longitude });
+    track('near_me');
+    const nearest = state.data.walks.map((w) => nearKm(w)).filter((x) => x != null).sort((a, b) => a - b)[0];
+    msg.textContent = nearest != null && nearest > 500
+      ? `You\u2019re about ${fmtKm(nearest)} km from the nearest walk on the list. Distances are in a straight line.`
+      : 'Sorted nearest first. Distances are in a straight line, so check the route and drive time.';
+  }, (err) => {
+    msg.textContent = err.code === 1 ? 'Location is blocked for this site, so I can\u2019t sort by distance. You can allow it in your browser settings, or use the region filter.' : 'Couldn\u2019t work out where you are just now. Please try again, or use the region filter.';
+  }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 });
+}
 function popupHtml(w, loc) {
-  const conf = loc.conf === 'low' ? 'Very rough location' : 'Approximate trailhead';
+  const conf = (loc.conf === 'low' ? 'Very rough location' : 'Approximate trailhead') + (nearKm(w) != null ? ` \u00b7 about ${fmtKm(nearKm(w))} km away` : '');
   return `<div class="pop"><strong>${esc(w.name)}</strong>${pill(w.status)}<div class="m">${esc(w.park)}</div><div class="m">${conf}</div><button type="button" data-go="${esc(w.id)}">See this walk&rsquo;s details</button></div>`;
 }
 function updateMap(list) {
@@ -384,7 +430,7 @@ function updateMap(list) {
   cluster.clearLayers();
   const pts = [];
   for (const w of list) {
-    const loc = w.lat != null ? { lat: w.lat, lng: w.lng, conf: w.locConf } : locs[w.id];
+    const loc = locOf(w);
     if (!loc) continue;
     const dark = w.status === 'Check' ? '#1E2421' : '#fff';
     const m = L.marker([loc.lat, loc.lng], {
@@ -395,7 +441,10 @@ function updateMap(list) {
     cluster.addLayer(m);
     pts.push([loc.lat, loc.lng]);
   }
-  if (pts.length) map.fitBounds(pts, { padding: [30, 30], maxZoom: 11 });
+  if (state.near && list.length) {
+    const nearest = [...list].filter((w) => locOf(w)).sort((a, b) => nearKm(a) - nearKm(b)).slice(0, 5).map((w) => [locOf(w).lat, locOf(w).lng]);
+    map.fitBounds([[state.near.lat, state.near.lng], ...nearest], { padding: [40, 40], maxZoom: 11 });
+  } else if (pts.length) map.fitBounds(pts, { padding: [30, 30], maxZoom: 11 });
 }
 
 document.addEventListener('click', (e) => {
@@ -410,6 +459,7 @@ function buildControls() {
   $('statusChips').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (b) { state.status = b.dataset.s; track('status_filter', { status: b.dataset.s || 'all' }); render(); } });
   const regions = [...new Set(state.data.walks.map((w) => w.region))].sort((a, b) => (REGION_ORDER.indexOf(a) + 1 || 99) - (REGION_ORDER.indexOf(b) + 1 || 99));
   $('region').innerHTML = '<option value="">All regions</option>' + regions.map((r) => `<option>${esc(r)}</option>`).join('');
+  $('nearBtn').addEventListener('click', askLocation);
   $('q').addEventListener('input', (e) => { state.q = e.target.value; render(); });
   for (const id of ['region', 'tier', 'sort']) $(id).addEventListener('change', (e) => { state[id] = e.target.value; render(); });
 }
