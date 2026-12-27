@@ -12,7 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { judgeUnit, worstStatus, sydneyToday, coverageNote, STATUS_RANK } from './status.mjs';
+import { judgeUnit, worstStatus, sydneyToday, coverageNote, textForHash, STATUS_RANK } from './status.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SEED = path.join(ROOT, 'data/walks.seed.json');
@@ -117,7 +117,7 @@ async function main() {
       } else {
         const text = okPages.map(({ u, p }) => `=== ${u} ===\n${p.text}`).join('\n\n');
         fs.writeFileSync(path.join(RAW, `${key.replace('#', '-')}.txt`), text);
-        const hash = sha(promptSig + '\n' + text);
+        const hash = sha(promptSig + '\n' + textForHash(text));
         let extraction = null, fresh = false;
 
         if (prev?.hash === hash && prev.extraction && daysBetween(prev.extractedAt, now) < REUSE_DAYS) {

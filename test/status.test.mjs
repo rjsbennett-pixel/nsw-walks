@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { judgeUnit, worstStatus, sydneyToday } from '../scripts/status.mjs';
+import { judgeUnit, worstStatus, sydneyToday, textForHash } from '../scripts/status.mjs';
 
 const today = '2026-12-14';
 const ok = (alerts, extra = {}) => ({ page_readable: true, page_header_status: 'Open, check current alerts', alerts, ...extra });
@@ -107,4 +107,11 @@ test('Sydney date uses the Sydney calendar day', () => {
 test('a vehicle-only restriction classed as caution leaves the walk Open with notices', () => {
   const r = judgeUnit(ok([alert({ scope: 'section', severity: 'caution', summary: 'No vehicle access on the beach' })]), { today });
   assert.equal(r.status, 'Open with notices');
+});
+
+test('the statewide alert count in the site header does not change the cache key', () => {
+  const page = (n) => `Skip to content\nAbout NPWS\nAlerts ${n}\nShow Search\nSearch results\nNPWS fire ban\nLocal alerts\n2`;
+  assert.equal(textForHash(page(389)), textForHash(page(386)));
+  assert.notEqual(textForHash(page(389)), textForHash(page(389).replace('fire ban', 'closure')));
+  assert.match(textForHash(page(386)), /Local alerts\n2/);
 });

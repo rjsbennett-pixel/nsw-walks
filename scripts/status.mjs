@@ -129,3 +129,10 @@ export function coverageNote(coverage, note) {
   if (coverage === 'none') return 'Not covered by NPWS alerts. Check the manager’s website.';
   return null;
 }
+
+// The NPWS site header shows a count of alerts across the whole state (a line like "Alerts 386"), and
+// it changes most days. It isn't part of this walk's alerts, so it is left out of the cache key.
+// Without this, every page looked "changed" every day and nothing was ever reused.
+export function textForHash(text) {
+  return String(text).replace(/^Alerts \d+$/gm, 'Alerts');
+}
