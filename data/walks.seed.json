@@ -11,7 +11,7 @@
       "managedBy": "NPWS",
       "coverage": "full",
       "distanceKm": 6.3,
-      "grade": "Hard",
+      "grade": "Moderate",
       "type": "day",
       "tier": 1,
       "aka": [
@@ -36,7 +36,8 @@
       "lat": -33.6528,
       "lng": 150.3135,
       "locConf": "medium",
-      "rating": 5
+      "rating": 5,
+      "distanceKind": "loop"
     },
     {
       "id": "national-pass",
@@ -72,7 +73,8 @@
       ],
       "lat": -33.7203,
       "lng": 150.3626,
-      "locConf": "high"
+      "locConf": "high",
+      "distanceKind": "loop"
     },
     {
       "id": "grand-cliff-top",
@@ -83,7 +85,7 @@
       "coverage": "full",
       "distanceKm": 19,
       "grade": "Moderate",
-      "type": "day",
+      "type": "multi",
       "tier": 1,
       "aka": [
         "Cliff Top walking track",
@@ -111,7 +113,8 @@
       "lat": -33.7327,
       "lng": 150.312,
       "locConf": "medium",
-      "rating": 4
+      "rating": 4,
+      "distanceKind": "one-way"
     },
     {
       "id": "six-foot-track",
@@ -120,8 +123,8 @@
       "park": "Blue Mountains National Park",
       "managedBy": "NPWS and Jenolan Caves reserve",
       "coverage": "partial",
-      "distanceKm": 45,
-      "grade": "Very Hard",
+      "distanceKm": 42,
+      "grade": "Hard",
       "type": "multi",
       "tier": 1,
       "aka": [
@@ -148,7 +151,8 @@
       "lat": -33.703,
       "lng": 150.2895,
       "locConf": "high",
-      "rating": 5
+      "rating": 5,
+      "distanceKind": "one-way"
     },
     {
       "id": "wentworth-pass",
@@ -157,7 +161,7 @@
       "park": "Blue Mountains National Park",
       "managedBy": "NPWS",
       "coverage": "full",
-      "distanceKm": 5.4,
+      "distanceKm": 5,
       "grade": "Hard",
       "type": "day",
       "tier": 2,
@@ -184,7 +188,8 @@
       ],
       "lat": -33.7203,
       "lng": 150.3626,
-      "locConf": "high"
+      "locConf": "high",
+      "distanceKind": "loop"
     },
     {
       "id": "federal-pass",
@@ -193,8 +198,8 @@
       "park": "Blue Mountains National Park",
       "managedBy": "NPWS",
       "coverage": "full",
-      "distanceKm": 10,
-      "grade": "Moderate",
+      "distanceKm": 13,
+      "grade": "Hard",
       "type": "day",
       "tier": 2,
       "aka": [
@@ -222,7 +227,8 @@
       ],
       "lat": -33.7291,
       "lng": 150.3031,
-      "locConf": "high"
+      "locConf": "high",
+      "distanceKind": "one-way"
     },
     {
       "id": "blue-gum-forest",
@@ -232,7 +238,7 @@
       "managedBy": "NPWS",
       "coverage": "full",
       "distanceKm": 16,
-      "grade": "Moderate",
+      "grade": "Hard",
       "type": "day",
       "tier": 2,
       "aka": [
@@ -258,7 +264,8 @@
       ],
       "lat": -33.5996,
       "lng": 150.3468,
-      "locConf": "medium"
+      "locConf": "medium",
+      "distanceKind": "return"
     },
     {
       "id": "mount-solitary",
@@ -267,9 +274,9 @@
       "park": "Blue Mountains National Park",
       "managedBy": "NPWS",
       "coverage": "full",
-      "distanceKm": 16,
-      "grade": "Hard",
-      "type": "day",
+      "distanceKm": 34,
+      "grade": "Very Hard",
+      "type": "multi",
       "tier": 2,
       "aka": [
         "Ruined Castle",
@@ -294,7 +301,8 @@
       ],
       "lat": -33.729,
       "lng": 150.3013,
-      "locConf": "high"
+      "locConf": "high",
+      "distanceKind": "loop"
     },
     {
       "id": "ruined-castle",
@@ -303,7 +311,7 @@
       "park": "Blue Mountains National Park",
       "managedBy": "NPWS",
       "coverage": "full",
-      "distanceKm": 6,
+      "distanceKm": 6.6,
       "grade": "Hard",
       "type": "day",
       "tier": 2,
@@ -328,7 +336,8 @@
       ],
       "lat": -33.7344,
       "lng": 150.2824,
-      "locConf": "high"
+      "locConf": "high",
+      "distanceKind": "return"
     },
     {
       "id": "prince-henry-cliff-walk",
@@ -364,7 +373,8 @@
       ],
       "lat": -33.7235,
       "lng": 150.3347,
-      "locConf": "medium"
+      "locConf": "medium",
+      "distanceKind": "one-way"
     },
     {
       "id": "overcliff-undercliff",
@@ -373,7 +383,7 @@
       "park": "Blue Mountains National Park",
       "managedBy": "NPWS",
       "coverage": "full",
-      "distanceKm": 5,
+      "distanceKm": 3.5,
       "grade": "Moderate",
       "type": "day",
       "tier": 3,
@@ -398,7 +408,8 @@
       ],
       "lat": -33.7252,
       "lng": 150.3695,
-      "locConf": "high"
+      "locConf": "high",
+      "distanceKind": "loop"
     },
     {
       "id": "govetts-leap-evans",
@@ -434,7 +445,8 @@
       ],
       "lat": -33.6279,
       "lng": 150.3115,
-      "locConf": "high"
+      "locConf": "high",
+      "distanceKind": "return"
     },
     {
       "id": "coast-track",
@@ -443,9 +455,9 @@
       "park": "Royal National Park",
       "managedBy": "NPWS",
       "coverage": "full",
-      "distanceKm": 26,
+      "distanceKm": 27,
       "grade": "Hard",
-      "type": "day",
+      "type": "multi",
       "tier": 1,
       "aka": [
         "Bundeena",
@@ -473,7 +485,8 @@
       "lat": -34.0827,
       "lng": 151.151,
       "locConf": "high",
-      "rating": 4
+      "rating": 4,
+      "distanceKind": "one-way"
     },
     {
       "id": "spit-to-manly",
@@ -511,7 +524,8 @@
       ],
       "lat": -33.802,
       "lng": 151.246,
-      "locConf": "high"
+      "locConf": "high",
+      "distanceKind": "one-way"
     },
     {
       "id": "barrenjoey",
@@ -545,7 +559,8 @@
       ],
       "lat": -33.5802,
       "lng": 151.3298,
-      "locConf": "medium"
+      "locConf": "medium",
+      "distanceKind": "return"
     },
     {
       "id": "bondi-coogee",
@@ -653,7 +668,8 @@
       ],
       "lat": -33.863,
       "lng": 151.21,
-      "locConf": "high"
+      "locConf": "high",
+      "distanceKind": "one-way"
     },
     {
       "id": "gnw-kuringgai",
@@ -662,7 +678,7 @@
       "park": "Ku-ring-gai Chase National Park",
       "managedBy": "NPWS",
       "coverage": "full",
-      "distanceKm": 27,
+      "distanceKm": 11,
       "grade": "Hard",
       "type": "day",
       "tier": 3,
@@ -691,7 +707,8 @@
       ],
       "lat": -33.66,
       "lng": 151.161,
-      "locConf": "medium"
+      "locConf": "medium",
+      "distanceKind": "one-way"
     },
     {
       "id": "sphinx-bobbin",
@@ -701,7 +718,7 @@
       "managedBy": "NPWS",
       "coverage": "full",
       "distanceKm": 10,
-      "grade": "Moderate",
+      "grade": "Hard",
       "type": "day",
       "tier": 3,
       "aka": [
@@ -726,7 +743,8 @@
       "lat": -33.6888,
       "lng": 151.1559,
       "locConf": "high",
-      "rating": 3
+      "rating": 3,
+      "distanceKind": "loop"
     },
     {
       "id": "karloo",
@@ -761,7 +779,8 @@
       "lat": -34.0848,
       "lng": 151.0074,
       "locConf": "low",
-      "rating": 3
+      "rating": 3,
+      "distanceKind": "return"
     },
     {
       "id": "bouddi-coastal",
@@ -770,7 +789,7 @@
       "park": "Bouddi National Park",
       "managedBy": "NPWS",
       "coverage": "full",
-      "distanceKm": 8,
+      "distanceKm": 8.5,
       "grade": "Moderate",
       "type": "day",
       "tier": 3,
@@ -797,7 +816,8 @@
       ],
       "lat": -33.531,
       "lng": 151.363,
-      "locConf": "medium"
+      "locConf": "medium",
+      "distanceKind": "one-way"
     },
     {
       "id": "tomaree-head",
@@ -807,7 +827,7 @@
       "managedBy": "NPWS",
       "coverage": "full",
       "distanceKm": 2.2,
-      "grade": "Moderate",
+      "grade": "Very Hard",
       "type": "day",
       "tier": 2,
       "aka": [
@@ -829,7 +849,8 @@
       ],
       "lat": -32.715,
       "lng": 152.186,
-      "locConf": "high"
+      "locConf": "high",
+      "distanceKind": "return"
     },
     {
       "id": "tomaree-coastal",
@@ -867,7 +888,8 @@
       ],
       "lat": -32.783,
       "lng": 152.075,
-      "locConf": "low"
+      "locConf": "low",
+      "distanceKind": "one-way"
     },
     {
       "id": "mungo",
@@ -877,7 +899,7 @@
       "managedBy": "NPWS",
       "coverage": "full",
       "distanceKm": 21,
-      "grade": "Moderate",
+      "grade": "Hard",
       "type": "day",
       "tier": 2,
       "aka": [
@@ -901,7 +923,8 @@
       ],
       "lat": -32.5118,
       "lng": 152.326,
-      "locConf": "medium"
+      "locConf": "medium",
+      "distanceKind": "one-way"
     },
     {
       "id": "pigeon-house",
@@ -911,7 +934,7 @@
       "managedBy": "NPWS",
       "coverage": "full",
       "distanceKm": 7.1,
-      "grade": "Very Hard",
+      "grade": "Hard",
       "type": "day",
       "tier": 2,
       "aka": [
@@ -935,7 +958,8 @@
       ],
       "lat": -35.3493,
       "lng": 150.265,
-      "locConf": "high"
+      "locConf": "high",
+      "distanceKind": "return"
     },
     {
       "id": "murramarang-south-coast",
@@ -947,7 +971,7 @@
       "distanceKm": 34,
       "grade": "Hard",
       "type": "multi",
-      "tier": 2,
+      "tier": 1,
       "aka": [
         "Great Walk",
         "Pretty Beach",
@@ -973,7 +997,9 @@
       ],
       "lat": -35.6084,
       "lng": 150.3283,
-      "locConf": "medium"
+      "locConf": "medium",
+      "distanceKind": "one-way",
+      "rating": 4
     },
     {
       "id": "pretty-pebbly",
@@ -982,8 +1008,8 @@
       "park": "Murramarang National Park",
       "managedBy": "NPWS",
       "coverage": "full",
-      "distanceKm": 7,
-      "grade": "Moderate",
+      "distanceKm": 8,
+      "grade": "Hard",
       "type": "day",
       "tier": 3,
       "aka": [
@@ -1005,7 +1031,8 @@
       ],
       "lat": -35.5629,
       "lng": 150.3712,
-      "locConf": "medium"
+      "locConf": "medium",
+      "distanceKind": "one-way"
     },
     {
       "id": "minnamurra-falls",
@@ -1014,8 +1041,8 @@
       "park": "Budderoo National Park",
       "managedBy": "NPWS",
       "coverage": "full",
-      "distanceKm": 2.6,
-      "grade": "Easy",
+      "distanceKm": 4.2,
+      "grade": "Hard",
       "type": "day",
       "tier": 3,
       "aka": [
@@ -1039,7 +1066,8 @@
       ],
       "lat": -34.6347,
       "lng": 150.7273,
-      "locConf": "high"
+      "locConf": "high",
+      "distanceKind": "return"
     },
     {
       "id": "light-to-light",
@@ -1077,7 +1105,8 @@
       ],
       "lat": -37.2615,
       "lng": 150.0495,
-      "locConf": "medium"
+      "locConf": "medium",
+      "distanceKind": "one-way"
     },
     {
       "id": "kosciuszko-summit",
@@ -1086,8 +1115,8 @@
       "park": "Kosciuszko National Park",
       "managedBy": "NPWS",
       "coverage": "full",
-      "distanceKm": 18,
-      "grade": "Very Hard",
+      "distanceKm": 18.6,
+      "grade": "Moderate",
       "type": "day",
       "tier": 1,
       "aka": [
@@ -1114,7 +1143,8 @@
       "lat": -36.494,
       "lng": 148.288,
       "locConf": "high",
-      "rating": 4
+      "rating": 4,
+      "distanceKind": "return"
     },
     {
       "id": "main-range",
@@ -1124,7 +1154,7 @@
       "managedBy": "NPWS",
       "coverage": "full",
       "distanceKm": 22,
-      "grade": "Very Hard",
+      "grade": "Hard",
       "type": "day",
       "tier": 2,
       "aka": [
@@ -1150,7 +1180,8 @@
       ],
       "lat": -36.435,
       "lng": 148.332,
-      "locConf": "high"
+      "locConf": "high",
+      "distanceKind": "loop"
     },
     {
       "id": "snowies-alpine-walk",
@@ -1160,7 +1191,7 @@
       "managedBy": "NPWS",
       "coverage": "full",
       "distanceKm": 56,
-      "grade": "Very Hard",
+      "grade": "Hard",
       "type": "multi",
       "tier": 2,
       "aka": [
@@ -1188,7 +1219,8 @@
       ],
       "lat": -36.382,
       "lng": 148.373,
-      "locConf": "medium"
+      "locConf": "medium",
+      "distanceKind": "one-way"
     },
     {
       "id": "cape-byron",
@@ -1230,7 +1262,8 @@
       ],
       "lat": -28.639,
       "lng": 153.636,
-      "locConf": "high"
+      "locConf": "high",
+      "distanceKind": "loop"
     },
     {
       "id": "wonga-walk",
@@ -1239,7 +1272,7 @@
       "park": "Dorrigo National Park",
       "managedBy": "NPWS",
       "coverage": "full",
-      "distanceKm": 6,
+      "distanceKm": 5.8,
       "grade": "Moderate",
       "type": "day",
       "tier": 3,
@@ -1264,7 +1297,8 @@
       ],
       "lat": -30.364,
       "lng": 152.729,
-      "locConf": "high"
+      "locConf": "high",
+      "distanceKind": "loop"
     },
     {
       "id": "minyon-falls",
@@ -1273,8 +1307,8 @@
       "park": "Nightcap National Park",
       "managedBy": "NPWS",
       "coverage": "full",
-      "distanceKm": 4,
-      "grade": "Easy",
+      "distanceKm": 13,
+      "grade": "Moderate",
       "type": "day",
       "tier": 2,
       "aka": [
@@ -1298,7 +1332,8 @@
       ],
       "lat": -28.613,
       "lng": 153.39,
-      "locConf": "high"
+      "locConf": "high",
+      "distanceKind": "return"
     },
     {
       "id": "brindle-creek",
@@ -1307,7 +1342,7 @@
       "park": "Border Ranges National Park",
       "managedBy": "NPWS",
       "coverage": "full",
-      "distanceKm": 3,
+      "distanceKm": 6,
       "grade": "Moderate",
       "type": "day",
       "tier": 3,
@@ -1332,7 +1367,8 @@
       ],
       "lat": -28.372,
       "lng": 153.087,
-      "locConf": "low"
+      "locConf": "low",
+      "distanceKind": "one-way"
     },
     {
       "id": "gidjuum-gulganyi",
@@ -1380,7 +1416,7 @@
       "managedBy": "NPWS",
       "coverage": "full",
       "distanceKm": 65,
-      "grade": "Hard",
+      "grade": "Very Hard",
       "type": "multi",
       "tier": 2,
       "aka": [
@@ -1406,7 +1442,8 @@
       ],
       "lat": -31.019,
       "lng": 152.096,
-      "locConf": "low"
+      "locConf": "low",
+      "distanceKind": "loop"
     },
     {
       "id": "breadknife",
@@ -1444,7 +1481,8 @@
       ],
       "lat": -31.2864,
       "lng": 148.9975,
-      "locConf": "medium"
+      "locConf": "medium",
+      "distanceKind": "loop"
     },
     {
       "id": "k2k",
@@ -1497,7 +1535,8 @@
       ],
       "lat": -33.993,
       "lng": 150.122,
-      "locConf": "high"
+      "locConf": "high",
+      "distanceKind": "one-way"
     }
   ]
 }

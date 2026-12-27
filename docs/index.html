@@ -319,7 +319,7 @@ function evidenceHtml(sec) {
 }
 
 function cardHtml(w) {
-  const km = w.distanceKm ? `${w.distanceKm} km` : '';
+  const km = w.distanceKm ? `${w.distanceKm} km${w.distanceKind ? ' ' + w.distanceKind : ''}` : '';
   const dk = nearKm(w);
   const meta = [w.park, km, w.grade, dk != null ? `about ${fmtKm(dk)} km away` : ''].filter(Boolean).join(' · ');
   const tags = [w.type === 'multi' ? 'Multi-day' : 'Day walk', w.tier === 1 ? 'Iconic (draft)' : ''].filter(Boolean);

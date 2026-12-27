@@ -32,7 +32,7 @@
       "type": "day",
       "tier": 1,
       "distanceKm": 6.3,
-      "grade": "Hard",
+      "grade": "Moderate",
       "coverage": "full",
       "coverageNote": null,
       "status": "Open",
@@ -72,7 +72,8 @@
           ]
         }
       ],
-      "rating": 5
+      "rating": 5,
+      "distanceKind": "loop"
     },
     {
       "id": "national-pass",
@@ -135,7 +136,8 @@
             }
           ]
         }
-      ]
+      ],
+      "distanceKind": "loop"
     },
     {
       "id": "grand-cliff-top",
@@ -143,7 +145,7 @@
       "region": "Blue Mountains",
       "park": "Blue Mountains National Park",
       "managedBy": "NPWS",
-      "type": "day",
+      "type": "multi",
       "tier": 1,
       "distanceKm": 19,
       "grade": "Moderate",
@@ -186,7 +188,8 @@
           ]
         }
       ],
-      "rating": 4
+      "rating": 4,
+      "distanceKind": "one-way"
     },
     {
       "id": "six-foot-track",
@@ -196,8 +199,8 @@
       "managedBy": "NPWS and Jenolan Caves reserve",
       "type": "multi",
       "tier": 1,
-      "distanceKm": 45,
-      "grade": "Very Hard",
+      "distanceKm": 42,
+      "grade": "Hard",
       "coverage": "partial",
       "coverageNote": "The Jenolan end is managed by the Jenolan Caves reserve, not NPWS. Check with them as well.",
       "status": "Part closed",
@@ -250,7 +253,8 @@
           ]
         }
       ],
-      "rating": 5
+      "rating": 5,
+      "distanceKind": "one-way"
     },
     {
       "id": "wentworth-pass",
@@ -260,7 +264,7 @@
       "managedBy": "NPWS",
       "type": "day",
       "tier": 2,
-      "distanceKm": 5.4,
+      "distanceKm": 5,
       "grade": "Hard",
       "coverage": "full",
       "coverageNote": null,
@@ -313,7 +317,8 @@
             }
           ]
         }
-      ]
+      ],
+      "distanceKind": "loop"
     },
     {
       "id": "federal-pass",
@@ -323,8 +328,8 @@
       "managedBy": "NPWS",
       "type": "day",
       "tier": 2,
-      "distanceKm": 10,
-      "grade": "Moderate",
+      "distanceKm": 13,
+      "grade": "Hard",
       "coverage": "full",
       "coverageNote": null,
       "status": "Open with notices",
@@ -363,7 +368,8 @@
             }
           ]
         }
-      ]
+      ],
+      "distanceKind": "one-way"
     },
     {
       "id": "blue-gum-forest",
@@ -374,7 +380,7 @@
       "type": "day",
       "tier": 2,
       "distanceKm": 16,
-      "grade": "Moderate",
+      "grade": "Hard",
       "coverage": "full",
       "coverageNote": null,
       "status": "Open",
@@ -413,7 +419,8 @@
             }
           ]
         }
-      ]
+      ],
+      "distanceKind": "return"
     },
     {
       "id": "mount-solitary",
@@ -421,10 +428,10 @@
       "region": "Blue Mountains",
       "park": "Blue Mountains National Park",
       "managedBy": "NPWS",
-      "type": "day",
+      "type": "multi",
       "tier": 2,
-      "distanceKm": 16,
-      "grade": "Hard",
+      "distanceKm": 34,
+      "grade": "Very Hard",
       "coverage": "full",
       "coverageNote": null,
       "status": "Open with notices",
@@ -463,7 +470,8 @@
             }
           ]
         }
-      ]
+      ],
+      "distanceKind": "loop"
     },
     {
       "id": "ruined-castle",
@@ -473,7 +481,7 @@
       "managedBy": "NPWS",
       "type": "day",
       "tier": 2,
-      "distanceKm": 6,
+      "distanceKm": 6.6,
       "grade": "Hard",
       "coverage": "full",
       "coverageNote": null,
@@ -526,7 +534,8 @@
             }
           ]
         }
-      ]
+      ],
+      "distanceKind": "return"
     },
     {
       "id": "prince-henry-cliff-walk",
@@ -589,7 +598,8 @@
             }
           ]
         }
-      ]
+      ],
+      "distanceKind": "one-way"
     },
     {
       "id": "overcliff-undercliff",
@@ -599,7 +609,7 @@
       "managedBy": "NPWS",
       "type": "day",
       "tier": 3,
-      "distanceKm": 5,
+      "distanceKm": 3.5,
       "grade": "Moderate",
       "coverage": "full",
       "coverageNote": null,
@@ -639,7 +649,8 @@
             }
           ]
         }
-      ]
+      ],
+      "distanceKind": "loop"
     },
     {
       "id": "govetts-leap-evans",
@@ -702,7 +713,8 @@
             }
           ]
         }
-      ]
+      ],
+      "distanceKind": "return"
     },
     {
       "id": "coast-track",
@@ -710,9 +722,9 @@
       "region": "Sydney",
       "park": "Royal National Park",
       "managedBy": "NPWS",
-      "type": "day",
+      "type": "multi",
       "tier": 1,
-      "distanceKm": 26,
+      "distanceKm": 27,
       "grade": "Hard",
       "coverage": "full",
       "coverageNote": null,
@@ -739,7 +751,8 @@
           "evidence": []
         }
       ],
-      "rating": 4
+      "rating": 4,
+      "distanceKind": "one-way"
     },
     {
       "id": "spit-to-manly",
@@ -789,7 +802,8 @@
             }
           ]
         }
-      ]
+      ],
+      "distanceKind": "one-way"
     },
     {
       "id": "barrenjoey",
@@ -839,7 +853,8 @@
             }
           ]
         }
-      ]
+      ],
+      "distanceKind": "return"
     },
     {
       "id": "bondi-coogee",
@@ -1122,7 +1137,8 @@
           "cached": false,
           "evidence": []
         }
-      ]
+      ],
+      "distanceKind": "one-way"
     },
     {
       "id": "gnw-kuringgai",
@@ -1132,7 +1148,7 @@
       "managedBy": "NPWS",
       "type": "day",
       "tier": 3,
-      "distanceKm": 27,
+      "distanceKm": 11,
       "grade": "Hard",
       "coverage": "full",
       "coverageNote": null,
@@ -1198,7 +1214,8 @@
             }
           ]
         }
-      ]
+      ],
+      "distanceKind": "one-way"
     },
     {
       "id": "sphinx-bobbin",
@@ -1209,7 +1226,7 @@
       "type": "day",
       "tier": 3,
       "distanceKm": 10,
-      "grade": "Moderate",
+      "grade": "Hard",
       "coverage": "full",
       "coverageNote": null,
       "status": "Open with notices",
@@ -1288,7 +1305,8 @@
           ]
         }
       ],
-      "rating": 3
+      "rating": 3,
+      "distanceKind": "loop"
     },
     {
       "id": "karloo",
@@ -1325,7 +1343,8 @@
           "evidence": []
         }
       ],
-      "rating": 3
+      "rating": 3,
+      "distanceKind": "return"
     },
     {
       "id": "bouddi-coastal",
@@ -1335,7 +1354,7 @@
       "managedBy": "NPWS",
       "type": "day",
       "tier": 3,
-      "distanceKm": 8,
+      "distanceKm": 8.5,
       "grade": "Moderate",
       "coverage": "full",
       "coverageNote": null,
@@ -1375,7 +1394,8 @@
             }
           ]
         }
-      ]
+      ],
+      "distanceKind": "one-way"
     },
     {
       "id": "tomaree-head",
@@ -1386,7 +1406,7 @@
       "type": "day",
       "tier": 2,
       "distanceKm": 2.2,
-      "grade": "Moderate",
+      "grade": "Very Hard",
       "coverage": "full",
       "coverageNote": null,
       "status": "Open",
@@ -1411,7 +1431,8 @@
           "cached": false,
           "evidence": []
         }
-      ]
+      ],
+      "distanceKind": "return"
     },
     {
       "id": "tomaree-coastal",
@@ -1474,7 +1495,8 @@
             }
           ]
         }
-      ]
+      ],
+      "distanceKind": "one-way"
     },
     {
       "id": "mungo",
@@ -1485,7 +1507,7 @@
       "type": "day",
       "tier": 2,
       "distanceKm": 21,
-      "grade": "Moderate",
+      "grade": "Hard",
       "coverage": "full",
       "coverageNote": null,
       "status": "Part closed",
@@ -1524,7 +1546,8 @@
             }
           ]
         }
-      ]
+      ],
+      "distanceKind": "one-way"
     },
     {
       "id": "pigeon-house",
@@ -1535,7 +1558,7 @@
       "type": "day",
       "tier": 2,
       "distanceKm": 7.1,
-      "grade": "Very Hard",
+      "grade": "Hard",
       "coverage": "full",
       "coverageNote": null,
       "status": "Open with notices",
@@ -1587,7 +1610,8 @@
             }
           ]
         }
-      ]
+      ],
+      "distanceKind": "return"
     },
     {
       "id": "murramarang-south-coast",
@@ -1596,7 +1620,7 @@
       "park": "Murramarang National Park",
       "managedBy": "NPWS",
       "type": "multi",
-      "tier": 2,
+      "tier": 1,
       "distanceKm": 34,
       "grade": "Hard",
       "coverage": "full",
@@ -1650,7 +1674,9 @@
             }
           ]
         }
-      ]
+      ],
+      "distanceKind": "one-way",
+      "rating": 4
     },
     {
       "id": "pretty-pebbly",
@@ -1660,8 +1686,8 @@
       "managedBy": "NPWS",
       "type": "day",
       "tier": 3,
-      "distanceKm": 7,
-      "grade": "Moderate",
+      "distanceKm": 8,
+      "grade": "Hard",
       "coverage": "full",
       "coverageNote": null,
       "status": "Open",
@@ -1700,7 +1726,8 @@
             }
           ]
         }
-      ]
+      ],
+      "distanceKind": "one-way"
     },
     {
       "id": "minnamurra-falls",
@@ -1710,8 +1737,8 @@
       "managedBy": "NPWS",
       "type": "day",
       "tier": 3,
-      "distanceKm": 2.6,
-      "grade": "Easy",
+      "distanceKm": 4.2,
+      "grade": "Hard",
       "coverage": "full",
       "coverageNote": null,
       "status": "Open with notices",
@@ -1763,7 +1790,8 @@
             }
           ]
         }
-      ]
+      ],
+      "distanceKind": "return"
     },
     {
       "id": "light-to-light",
@@ -1826,7 +1854,8 @@
             }
           ]
         }
-      ]
+      ],
+      "distanceKind": "one-way"
     },
     {
       "id": "kosciuszko-summit",
@@ -1836,8 +1865,8 @@
       "managedBy": "NPWS",
       "type": "day",
       "tier": 1,
-      "distanceKm": 18,
-      "grade": "Very Hard",
+      "distanceKm": 18.6,
+      "grade": "Moderate",
       "coverage": "full",
       "coverageNote": null,
       "status": "Open with notices",
@@ -1877,7 +1906,8 @@
           ]
         }
       ],
-      "rating": 4
+      "rating": 4,
+      "distanceKind": "return"
     },
     {
       "id": "main-range",
@@ -1888,7 +1918,7 @@
       "type": "day",
       "tier": 2,
       "distanceKm": 22,
-      "grade": "Very Hard",
+      "grade": "Hard",
       "coverage": "full",
       "coverageNote": null,
       "status": "Open",
@@ -1927,7 +1957,8 @@
             }
           ]
         }
-      ]
+      ],
+      "distanceKind": "loop"
     },
     {
       "id": "snowies-alpine-walk",
@@ -1938,7 +1969,7 @@
       "type": "multi",
       "tier": 2,
       "distanceKm": 56,
-      "grade": "Very Hard",
+      "grade": "Hard",
       "coverage": "full",
       "coverageNote": null,
       "status": "Check",
@@ -1977,7 +2008,8 @@
             }
           ]
         }
-      ]
+      ],
+      "distanceKind": "one-way"
     },
     {
       "id": "cape-byron",
@@ -2079,7 +2111,8 @@
             }
           ]
         }
-      ]
+      ],
+      "distanceKind": "loop"
     },
     {
       "id": "wonga-walk",
@@ -2089,7 +2122,7 @@
       "managedBy": "NPWS",
       "type": "day",
       "tier": 3,
-      "distanceKm": 6,
+      "distanceKm": 5.8,
       "grade": "Moderate",
       "coverage": "full",
       "coverageNote": null,
@@ -2142,7 +2175,8 @@
             }
           ]
         }
-      ]
+      ],
+      "distanceKind": "loop"
     },
     {
       "id": "minyon-falls",
@@ -2152,8 +2186,8 @@
       "managedBy": "NPWS",
       "type": "day",
       "tier": 2,
-      "distanceKm": 4,
-      "grade": "Easy",
+      "distanceKm": 13,
+      "grade": "Moderate",
       "coverage": "full",
       "coverageNote": null,
       "status": "Open",
@@ -2178,7 +2212,8 @@
           "cached": false,
           "evidence": []
         }
-      ]
+      ],
+      "distanceKind": "return"
     },
     {
       "id": "brindle-creek",
@@ -2188,7 +2223,7 @@
       "managedBy": "NPWS",
       "type": "day",
       "tier": 3,
-      "distanceKm": 3,
+      "distanceKm": 6,
       "grade": "Moderate",
       "coverage": "full",
       "coverageNote": null,
@@ -2214,7 +2249,8 @@
           "cached": false,
           "evidence": []
         }
-      ]
+      ],
+      "distanceKind": "one-way"
     },
     {
       "id": "gidjuum-gulganyi",
@@ -2261,7 +2297,7 @@
       "type": "multi",
       "tier": 2,
       "distanceKm": 65,
-      "grade": "Hard",
+      "grade": "Very Hard",
       "coverage": "full",
       "coverageNote": null,
       "status": "Open",
@@ -2286,7 +2322,8 @@
           "cached": false,
           "evidence": []
         }
-      ]
+      ],
+      "distanceKind": "loop"
     },
     {
       "id": "breadknife",
@@ -2336,7 +2373,8 @@
             }
           ]
         }
-      ]
+      ],
+      "distanceKind": "loop"
     },
     {
       "id": "k2k",
@@ -2430,7 +2468,8 @@
             }
           ]
         }
-      ]
+      ],
+      "distanceKind": "one-way"
     }
   ],
   "reviewQueue": [
