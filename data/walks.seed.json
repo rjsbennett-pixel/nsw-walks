@@ -1189,8 +1189,8 @@
       "park": "Walgun Cape Byron State Conservation Area",
       "managedBy": "NPWS and Byron Shire Council",
       "coverage": "partial",
-      "distanceKm": null,
-      "grade": null,
+      "distanceKm": 3.7,
+      "grade": "Moderate",
       "type": "day",
       "tier": 1,
       "aka": [
