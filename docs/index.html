@@ -31,13 +31,13 @@
   /* hero */
   .hero { position:relative; min-height:700px; background:#1E2421; overflow:hidden; display:flex; flex-direction:column; color:#fff; }
   .hero > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 55%; }
-  .hero .shade { position:absolute; inset:0; background:linear-gradient(180deg,rgba(20,26,22,.6) 0%,rgba(20,26,22,0) 22%,rgba(20,26,22,.66) 50%,rgba(20,26,22,.9) 100%); }
+  .hero .shade { position:absolute; inset:0; background:linear-gradient(180deg,rgba(20,26,22,.45) 0%,rgba(20,26,22,0) 20%,rgba(20,26,22,.35) 48%,rgba(20,26,22,.8) 100%); }
   .hero .wrap { position:relative; width:100%; }
   .nav { padding-top:22px; padding-bottom:0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
   .brand { display:flex; align-items:center; gap:10px; font:800 24px var(--display); letter-spacing:-.01em; color:#fff; text-decoration:none; }
   .nav nav { display:flex; gap:22px; font:400 13px var(--mono); text-transform:uppercase; letter-spacing:.04em; }
   .nav nav a { color:#fff; text-decoration:none; min-height:44px; display:inline-flex; align-items:center; }
-  .nav nav a { white-space:nowrap; }
+  .nav nav a { white-space:nowrap; } .nav nav .lg { margin-left:1ch; }
   .nav nav a:hover { text-decoration:underline; color:#fff; }
   .hero .grow { flex:1; }
   .hero .copy { padding-bottom:40px; display:flex; flex-direction:column; gap:18px; }
@@ -135,7 +135,7 @@
   .sr { position:absolute; left:-9999px; }
   @media (max-width:720px) {
     h1 { font-size:50px; } h2 { font-size:30px; } .lede { font-size:17px; } .hero { min-height:640px; }
-    .hero .shade { background:linear-gradient(180deg,rgba(20,26,22,.6) 0%,rgba(20,26,22,0) 20%,rgba(20,26,22,.68) 46%,rgba(20,26,22,.92) 100%); }
+    .hero .shade { background:linear-gradient(180deg,rgba(20,26,22,.45) 0%,rgba(20,26,22,0) 18%,rgba(20,26,22,.4) 44%,rgba(20,26,22,.85) 100%); }
     .hero > img { object-position:35% 55%; }
     .wrap { padding-left:16px; padding-right:16px; } footer.wrap { padding-left:16px; padding-right:16px; } .nav nav { gap:14px; } .btn { justify-content:center; width:100%; }
     .chips { flex-wrap:nowrap; overflow-x:auto; padding-bottom:4px; } .chip { flex:0 0 auto; }
@@ -151,18 +151,18 @@
 </head>
 <body>
 <header class="hero">
-  <img src="img/escarpment.jpg" alt="Sandstone escarpment with wildflowers in the foreground, Blue Mountains" fetchpriority="high">
+  <img src="img/hero.jpg" alt="Blue sky over a wide forested valley with sandstone cliffs, Blue Mountains" fetchpriority="high">
   <div class="shade"></div>
   <div class="wrap nav">
     <a class="brand" href="#top" id="top"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="#FFFFFF" stroke-width="1.6"><path d="M32.3 18.0 C32.5 20.9 32.2 24.7 30.6 27.2 C29.0 29.6 25.6 31.9 22.8 32.7 C19.9 33.5 16.3 32.8 13.5 31.8 C10.7 30.9 7.6 29.1 5.9 26.8 C4.1 24.5 3.1 21.0 3.1 18.0 C3.1 15.0 4.0 11.5 5.6 9.0 C7.3 6.6 10.4 4.0 13.2 3.2 C16.0 2.5 19.7 3.4 22.4 4.4 C25.1 5.5 27.8 7.4 29.4 9.7 C31.1 11.9 32.1 15.1 32.3 18.0Z"/><path d="M28.6 18.0 C28.7 20.2 27.6 23.3 26.1 24.8 C24.6 26.4 21.8 27.0 19.6 27.2 C17.5 27.5 15.2 27.1 13.3 26.2 C11.4 25.2 9.0 23.5 8.2 21.6 C7.3 19.6 7.5 16.5 8.3 14.5 C9.1 12.4 11.0 10.1 12.9 9.1 C14.8 8.1 17.5 8.0 19.7 8.4 C21.8 8.8 24.3 9.9 25.8 11.5 C27.3 13.1 28.6 15.8 28.6 18.0Z"/><path d="M23.8 18.0 C23.8 19.4 23.2 21.3 22.3 22.3 C21.3 23.2 19.4 23.9 18.0 23.9 C16.6 23.9 14.7 23.3 13.7 22.3 C12.7 21.3 11.9 19.4 11.9 18.0 C12.0 16.6 13.0 14.9 14.0 14.0 C15.0 13.0 16.6 12.4 18.0 12.4 C19.4 12.3 21.4 12.6 22.4 13.6 C23.4 14.5 23.8 16.6 23.8 18.0Z"/><circle cx="18" cy="18" r="3" fill="#9A5B2B" stroke="none"/></svg>WalkOn</a>
-    <nav aria-label="Main"><a href="#walks">The walks</a><a href="#why">Why</a><a href="#recommend">Recommend<span class="lg"> a walk</span></a><a href="#how">How it works</a></nav>
+    <nav aria-label="Main"><a href="#walks">The walks</a><a href="#why">Why</a><a href="#recommend">Recommend<span class="lg">a walk</span></a><a href="#how">How it works</a></nav>
   </div>
   <div class="grow"></div>
   <div class="wrap copy">
     <p class="eyebrow">NSW bushwalking &nbsp;/&nbsp; alerts checked every morning</p>
     <h1>Check before you trek.</h1>
     <p class="lede">Forty of the best walks in New South Wales, each with today&rsquo;s National Parks alert status. Read every morning, so you know what&rsquo;s open before you leave home.</p>
-    <div class="heroRow"><a class="btn" href="#walks">See the 40 walks &darr;</a><span class="cap">Blue Mountains escarpment &middot; photo: Richard</span></div>
+    <div class="heroRow"><a class="btn" href="#walks">See the 40 walks &darr;</a><span class="cap">Blue Mountains valley &middot; photo: Richard</span></div>
   </div>
 </header>
 
