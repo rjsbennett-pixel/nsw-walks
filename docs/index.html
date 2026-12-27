@@ -141,6 +141,10 @@
     #map { height:380px; }
     .band img { height:300px; } .rec .box { padding:24px 20px; } .why { gap:28px; } .why .tx p { font-size:16px; }
   }
+  .totop { position:fixed; right:16px; bottom:16px; z-index:900; width:44px; height:44px; border-radius:50%; border:0; background:var(--ink); color:#fff; font:600 12px/1 inherit; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.3); opacity:0; visibility:hidden; transition:opacity .2s, visibility .2s; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:2px; }
+  .totop.show { opacity:1; visibility:visible; }
+  .totop:focus-visible { outline:3px solid #fff; outline-offset:2px; box-shadow:0 0 0 5px var(--ink); }
+  @media (prefers-reduced-motion:reduce) { .totop { transition:none; } }
 </style>
 </head>
 <body>
@@ -241,6 +245,8 @@
     <div class="brand" style="color:var(--ink)"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="#4F5F45" stroke-width="1.6"><path d="M32.3 18.0 C32.5 20.9 32.2 24.7 30.6 27.2 C29.0 29.6 25.6 31.9 22.8 32.7 C19.9 33.5 16.3 32.8 13.5 31.8 C10.7 30.9 7.6 29.1 5.9 26.8 C4.1 24.5 3.1 21.0 3.1 18.0 C3.1 15.0 4.0 11.5 5.6 9.0 C7.3 6.6 10.4 4.0 13.2 3.2 C16.0 2.5 19.7 3.4 22.4 4.4 C25.1 5.5 27.8 7.4 29.4 9.7 C31.1 11.9 32.1 15.1 32.3 18.0Z"/><path d="M28.6 18.0 C28.7 20.2 27.6 23.3 26.1 24.8 C24.6 26.4 21.8 27.0 19.6 27.2 C17.5 27.5 15.2 27.1 13.3 26.2 C11.4 25.2 9.0 23.5 8.2 21.6 C7.3 19.6 7.5 16.5 8.3 14.5 C9.1 12.4 11.0 10.1 12.9 9.1 C14.8 8.1 17.5 8.0 19.7 8.4 C21.8 8.8 24.3 9.9 25.8 11.5 C27.3 13.1 28.6 15.8 28.6 18.0Z"/><path d="M23.8 18.0 C23.8 19.4 23.2 21.3 22.3 22.3 C21.3 23.2 19.4 23.9 18.0 23.9 C16.6 23.9 14.7 23.3 13.7 22.3 C12.7 21.3 11.9 19.4 11.9 18.0 C12.0 16.6 13.0 14.9 14.0 14.0 C15.0 13.0 16.6 12.4 18.0 12.4 C19.4 12.3 21.4 12.6 22.4 13.6 C23.4 14.5 23.8 16.6 23.8 18.0Z"/><circle cx="18" cy="18" r="3" fill="#9A5B2B" stroke="none"/></svg>WalkOn</div>
   </div>
 </footer>
+
+<button type="button" class="totop" id="toTop" aria-label="Back to the top of the page"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 9l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Top</button>
 
 <script src="vendor/leaflet.js"></script>
 <script src="vendor/leaflet.markercluster.js"></script>
@@ -485,6 +491,13 @@ fetch('data/walks.json', { cache: 'no-cache' })
       ? '<p class="empty">The first daily check hasn&rsquo;t run yet. Please come back later, and check the National Parks website directly in the meantime.</p>'
       : `<p class="empty">Sorry, the walk data couldn&rsquo;t be loaded (${esc(e.message)}). Please try again later, and check the National Parks website directly.</p>`;
   });
+  (function(){
+    const b = document.getElementById('toTop');
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const upd = () => b.classList.toggle('show', window.scrollY > window.innerHeight * 1.5);
+    window.addEventListener('scroll', upd, {passive:true}); upd();
+    b.addEventListener('click', () => { window.scrollTo({top:0, behavior: calm ? 'auto' : 'smooth'}); const h = document.querySelector('a.brand, .brand'); if (h && h.focus) { h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); } });
+  })();
 </script>
 </body>
 </html>
