@@ -497,6 +497,7 @@ async function loadCommunity() {
   } catch (e) { community = null; }       // service not ready or offline: the voting row simply stays hidden
 }
 const collapsed = new Set();
+let foldInit = false;
 const state = { near: null, data: null, status: '', q: '', region: '', grade: '', dist: '', sort: 'region', quick: new Set(), view: 'compact' };
 const openRows = new Set();
 const QUICK = { iconic: (w) => w.tier === 1, day: (w) => w.type !== 'multi', multi: (w) => w.type === 'multi', easy: (w) => w.grade === 'Easy', short: (w) => w.distanceKm != null && w.distanceKm < 10, openNow: (w) => w.status === 'Open' || w.status === 'Open with notices' };
@@ -568,6 +569,7 @@ const listHtml = (arr) => state.view === 'compact' ? `<div class="rows">${arr.ma
 function inDist(k, d) { if (k == null) return false; return d === 's' ? k < 5 : d === 'm' ? k >= 5 && k < 10 : d === 'l' ? k >= 10 && k < 20 : k >= 20; }
 function render() {
   const { walks } = state.data;
+  if (!foldInit) { foldInit = true; if (window.innerWidth < 720) walks.forEach((w) => collapsed.add(w.region)); }   // phones start with the regions folded, so the first screen is a short summary
   const q = state.q.trim().toLowerCase();
   let list = walks.filter((w) =>
     (!state.status || w.status === state.status) &&
