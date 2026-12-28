@@ -101,6 +101,15 @@
   input[type=search] { flex:1 1 220px; min-width:0; }
   h3.region { margin:28px 0 12px; font:600 13px var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:8px; }
   h3.region .d { font-weight:400; }
+  h3.region.rg { margin:14px 0 0; padding:0; border-bottom:0; scroll-margin-top:130px; }
+  h3.region.rg > button, h3.region.rg > span.plain { all:unset; box-sizing:border-box; width:100%; display:flex; flex-wrap:wrap; align-items:center; gap:2px 12px; min-height:48px; padding:6px 4px; border-bottom:1px solid var(--line); font:600 13px var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--ink); }
+  h3.region.rg > button { cursor:pointer; } h3.region.rg > button:hover { background:#E3E6DD; }
+  h3.region.rg .rsum { flex:1; font-weight:400; letter-spacing:.01em; text-transform:none; font-size:13px; color:var(--muted); } h3.region.rg .rsum b { font-weight:600; }
+  h3.region.rg .chev { flex:none; }
+  h3.region.rg > button[aria-expanded="false"] .chev { transform:rotate(-45deg); } h3.region.rg > button[aria-expanded="true"] .chev { transform:rotate(45deg); }
+  .regsec { padding-top:10px; } .regsec[hidden] { display:none; }
+  .jump { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:0 0 6px; } .jump .jl { font:600 12px var(--mono); letter-spacing:.05em; text-transform:uppercase; color:var(--muted); margin-right:4px; }
+  .jump .chip { min-height:40px; padding:0 12px; font-size:12px; } .jump .chip .n { font-weight:400; color:var(--muted); } .jump .sp { flex:1; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr)); gap:14px; align-items:start; }
   .card { background:var(--card); border:1px solid var(--line); border-left-width:6px; border-radius:2px; padding:16px 20px; display:flex; flex-direction:column; gap:10px; }
   .top { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; } .top > div { min-width:0; } .top .pill { flex:none; }
@@ -191,6 +200,7 @@
   .card.flash { outline:3px solid var(--sand); outline-offset:2px; }
   .sr { position:absolute; left:-9999px; }
   @media (max-width:720px) {
+    .jump { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; padding-bottom:4px; } .jump::-webkit-scrollbar { display:none; } .jump > * { flex:0 0 auto; } .jump .sp { display:none; } .jump .jl { order:-2; } .jump #foldAll { order:-1; margin-right:6px; }
     .herocap { left:16px; right:16px; bottom:12px; font-size:11px; }
     h1 { font-size:50px; } h2 { font-size:30px; } .lede { font-size:17px; } .hero { min-height:730px; }
     .hero .shade { background:linear-gradient(180deg,rgba(20,26,22,.4) 0%,rgba(20,26,22,.2) 30%,rgba(20,26,22,.4) 52%,rgba(20,26,22,.86) 100%); }
@@ -486,6 +496,7 @@ async function loadCommunity() {
     if (j && j.ok && j.ratings) { community = j.ratings; if (state.data) render(); }
   } catch (e) { community = null; }       // service not ready or offline: the voting row simply stays hidden
 }
+const collapsed = new Set();
 const state = { near: null, data: null, status: '', q: '', region: '', grade: '', dist: '', sort: 'region', quick: new Set(), view: 'compact' };
 const openRows = new Set();
 const QUICK = { iconic: (w) => w.tier === 1, day: (w) => w.type !== 'multi', multi: (w) => w.type === 'multi', easy: (w) => w.grade === 'Easy', short: (w) => w.distanceKm != null && w.distanceKm < 10, openNow: (w) => w.status === 'Open' || w.status === 'Open with notices' };
@@ -597,9 +608,23 @@ function render() {
   const byRegion = new Map();
   for (const w of list) { if (!byRegion.has(w.region)) byRegion.set(w.region, []); byRegion.get(w.region).push(w); }
   const regions = [...byRegion.keys()].sort((a, b) => (REGION_ORDER.indexOf(a) + 1 || 99) - (REGION_ORDER.indexOf(b) + 1 || 99));
-  $('list').innerHTML = regions.map((r) =>
-    `<h3 class="region">${esc(r)} <span class="d">(${byRegion.get(r).length})</span></h3>` +
-    listHtml(byRegion.get(r).sort((a, b) => a.tier - b.tier || a.name.localeCompare(b.name)))).join('');
+  const foldable = !active && regions.length > 1;
+  const slug = (r) => 'reg-' + r.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const sumOf = (arr) => {
+    const c = {}; for (const w of arr) c[w.status] = (c[w.status] || 0) + 1;
+    const bad = ['Closed', 'Part closed', 'Check', 'Could not read'].filter((s) => c[s]).map((s) => `<b>${c[s]}</b> ${s.toLowerCase()}`);
+    return bad.length ? bad.join(' \u00b7 ') : 'No closures';
+  };
+  const jump = foldable ? `<nav class="jump" aria-label="Jump to a region"><span class="jl">Jump to</span>${regions.map((r) => `<button type="button" class="chip" data-jump="${esc(r)}">${esc(r)} <span class="n">${byRegion.get(r).length}</span></button>`).join('')}<span class="sp"></span><button type="button" class="lnk" id="foldAll">${collapsed.size >= regions.length ? 'Expand all' : 'Collapse all'}</button></nav>` : '';
+  $('list').innerHTML = jump + regions.map((r) => {
+    const arr = byRegion.get(r).sort((a, b) => a.tier - b.tier || a.name.localeCompare(b.name));
+    const shut = foldable && collapsed.has(r);
+    const inner = `${esc(r)} <span class="d">(${arr.length})</span><span class="rsum">${sumOf(arr)}</span>`;
+    const head = foldable
+      ? `<h3 class="region rg" id="${slug(r)}"><button type="button" data-fold="${esc(r)}" aria-expanded="${!shut}" aria-controls="${slug(r)}-s">${inner}<span class="chev" aria-hidden="true"></span></button></h3>`
+      : `<h3 class="region rg" id="${slug(r)}"><span class="plain">${inner}</span></h3>`;
+    return head + `<div class="regsec" id="${slug(r)}-s"${shut ? ' hidden' : ''}>${listHtml(arr)}</div>`;
+  }).join('');
 }
 
 let map = null, cluster = null, locs = {};
@@ -625,6 +650,8 @@ function initMap() {
   });
 }
 function goToWalk(id) {
+  const gw = state.data.walks.find((x) => x.id === id);
+  if (gw && collapsed.has(gw.region)) { collapsed.delete(gw.region); render(); }
   const el = $('walk-' + id);
   if (!el) return;
   map.closePopup(); track('map_pin_details', { walk: id });
@@ -709,6 +736,11 @@ function buildControls() {
   const total = state.data.walks.length;
   const chips = [{ s: '', label: `All walks ${total}` }, ...STATUSES.filter((s) => counts[s]).map((s) => ({ s, label: `${s} ${counts[s]}` }))];
   $('statusChips').innerHTML = chips.map((c) => `<button type="button" class="chip" data-s="${esc(c.s)}" aria-pressed="false">${c.s ? `<span class="sw" style="background:${BAR[c.s]}"></span>` : ''}${esc(c.label)}</button>`).join('');
+  $('list').addEventListener('click', (e) => {
+    const f = e.target.closest('[data-fold]'); if (f) { const r = f.dataset.fold; collapsed.has(r) ? collapsed.delete(r) : collapsed.add(r); track('region_fold', { region: r }); render(); const nb = document.querySelector(`[data-fold="${CSS.escape(r)}"]`); if (nb) nb.focus({ preventScroll: true }); return; }
+    const j = e.target.closest('[data-jump]'); if (j) { const r = j.dataset.jump; collapsed.delete(r); render(); const h = $('reg-' + r.toLowerCase().replace(/[^a-z0-9]+/g, '-')); if (h) { const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; h.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); const b = h.querySelector('button'); if (b) b.focus({ preventScroll: true }); } track('region_jump', { region: r }); return; }
+    if (e.target.closest('#foldAll')) { const all = [...document.querySelectorAll('[data-jump]')].map((x) => x.dataset.jump); if (collapsed.size >= all.length) collapsed.clear(); else all.forEach((r) => collapsed.add(r)); render(); }
+  });
   $('statusChips').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (b) { state.status = b.dataset.s; track('status_filter', { status: b.dataset.s || 'all' }); render(); } });
   const regions = [...new Set(state.data.walks.map((w) => w.region))].sort((a, b) => (REGION_ORDER.indexOf(a) + 1 || 99) - (REGION_ORDER.indexOf(b) + 1 || 99));
   $('region').innerHTML = '<option value="">All regions</option>' + regions.map((r) => `<option>${esc(r)}</option>`).join('');
