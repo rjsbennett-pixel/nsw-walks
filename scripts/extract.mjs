@@ -58,6 +58,7 @@ How these pages are laid out: the text starts with the walk's name and a status 
 
 Report every alert on the page as one item. Do not invent alerts. If the walk's own entry has no alerts and the page shows no alerts for it, return an empty list with page_readable true. Set page_header_status to the walk's own status label from the top of the page.
 
+Dates matter. Fill start_date and end_date whenever the alert gives a date, even if the date only appears in the text of the alert. An alert whose title starts with "Upcoming" (for example "Upcoming closure in 315 days") has not begun yet: set start_date from its "When" line, or from today's date plus the number of days in the title. Never leave start_date empty for an upcoming alert.
 A closure that stops only vehicles, bikes, horses, dogs, camping, fishing or boats, and does not stop people walking, is severity caution, not closed. Say what it restricts in the summary. If it is unclear whether walkers are affected, use caution.
 
 A total fire ban or similar notice is severity info, not a closure. "Will be reviewed on" a date is not an end date.

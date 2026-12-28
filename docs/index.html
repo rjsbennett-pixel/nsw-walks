@@ -75,6 +75,8 @@
   .pill { display:inline-flex; align-items:center; gap:6px; padding:4px 9px; border-radius:3px; font:600 12px/1.2 var(--mono); letter-spacing:.02em; text-transform:uppercase; white-space:nowrap; }
   .s-Closed { color:#8A1C14; background:#F9DDD8; } .s-Part-closed { color:#7A3500; background:#FCE3C4; } .s-Check { color:#5E4A00; background:#F7EBB0; }
   .s-Open-with-notices { color:#1B4A8A; background:#DCE8F8; } .s-Open { color:#0F5A33; background:#D6EEDD; } .s-Could-not-read { color:#3E4850; background:#E6E9EC; }
+  .stat { display:flex; align-items:center; gap:9px; margin:-16px -20px 4px; padding:9px 20px; font:700 14px/1.2 var(--mono); letter-spacing:.04em; text-transform:uppercase; color:#fff; }
+  .stat svg { flex:none; width:20px; height:20px; }
   .reason { margin:0; font-size:15px; line-height:1.55; }
   .cov { margin:0; font-size:14px; color:var(--muted); }
   .tags { display:flex; flex-wrap:wrap; gap:6px; }
@@ -83,6 +85,7 @@
   .rates { margin:0; display:flex; flex-wrap:wrap; gap:4px 18px; font:400 12px var(--mono); color:var(--muted); align-items:center; }
   .rates .rt { display:inline-flex; align-items:center; gap:6px; } .rates .rt b { color:var(--ink); font-weight:600; } .rates .dim { color:#8A8F8A; }
   .rates .st { color:#B8651A; letter-spacing:1px; font-size:15px; } .rates .off { color:#D8D2C2; } .rates .who { text-transform:uppercase; letter-spacing:.04em; }
+  .rates button.tag.act { margin-left:auto; }
   button.tag.act { background:#fff; color:var(--link); border-color:var(--link); cursor:pointer; padding:3px 9px; } button.tag.act:hover { background:#EAF0EF; }
   button.tag.act:focus-visible, .ratepanel button:focus-visible { outline:2px solid #B8651A; outline-offset:2px; }
   .ratepanel { background:#fff; border:1px solid var(--line); border-radius:2px; padding:12px 14px; display:flex; flex-direction:column; gap:8px; } .ratepanel[hidden] { display:none; }
@@ -294,7 +297,17 @@
 const STATUSES = ['Closed', 'Part closed', 'Check', 'Open with notices', 'Open', 'Could not read'];
 const RANK = { 'Open': 0, 'Open with notices': 1, 'Could not read': 2, 'Check': 3, 'Part closed': 4, 'Closed': 5 };
 const ICON = { 'Closed': '✕', 'Part closed': '!', 'Check': '?', 'Open with notices': 'i', 'Open': '✓', 'Could not read': '–' };
-const BAR = { 'Closed': '#8A1C14', 'Part closed': '#B8651A', 'Check': '#B89B1A', 'Open with notices': '#3E6DB0', 'Open': '#2E8B57', 'Could not read': '#8A949C' };
+const BAR = { 'Closed': '#9B1C12', 'Part closed': '#A8540C', 'Check': '#D9AE1C', 'Open with notices': '#2F62A6', 'Open': '#1F7A47', 'Could not read': '#5F6B73' };
+const STAT_INK = { 'Check': '#2E2400' };
+const SVG = (inner) => `<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+const STAT_ICON = {
+  'Closed': SVG('<circle cx="10" cy="10" r="8"/><path d="M6.5 6.5l7 7M13.5 6.5l-7 7"/>'),
+  'Part closed': SVG('<path d="M10 2.5L18.5 17H1.5z"/><path d="M10 8v4.2"/><path d="M10 14.6v.1"/>'),
+  'Check': SVG('<circle cx="10" cy="10" r="8"/><path d="M7.7 7.8a2.4 2.4 0 1 1 3.4 2.2c-.7.4-1.1.9-1.1 1.7"/><path d="M10 14.2v.1"/>'),
+  'Open with notices': SVG('<circle cx="10" cy="10" r="8"/><path d="M10 9v5"/><path d="M10 6.2v.1"/>'),
+  'Open': SVG('<circle cx="10" cy="10" r="8"/><path d="M6.4 10.4l2.4 2.4 4.8-5.2"/>'),
+  'Could not read': SVG('<circle cx="10" cy="10" r="8"/><path d="M6.8 10h6.4"/>'),
+};
 const REGION_ORDER = ['Blue Mountains', 'Sydney', 'Central Coast and Hunter', 'South Coast', 'Snowy Mountains', 'North Coast', 'New England', 'North West'];
 const SCOPE = { walk: 'Names this walk', section: 'Names a section', trailhead: 'Names the trailhead', park: 'Park-wide, context only', nearby: 'Nearby, context only' };
 
@@ -338,9 +351,10 @@ function ratesHtml(w) {
     const c = community[w.id];
     walkers = c && c.n >= MIN_VOTES
       ? `<span class="rt" aria-label="Walkers&rsquo; rating: ${c.avg.toFixed(1)} out of 5 from ${c.n} votes">${starRow(c.avg)} <b>${c.avg.toFixed(1)}</b> <span class="who">walkers (${c.n})</span></span>`
-      : `<span class="rt dim"><span class="who">Walkers: not enough votes yet</span></span>`;
+      : '';
   }
-  return mine || walkers ? `<p class="rates">${mine}${walkers}</p>` : '';
+  const btn = rateBtnHtml(w);
+  return mine || walkers || btn ? `<div class="rates">${mine}${walkers}${btn}</div>` : '';
 }
 function rateBtnHtml(w) {
   if (!community) return '';
@@ -445,12 +459,13 @@ function cardHtml(w) {
     ${evidenceHtml(s)}
     <div class="src">${s.sources.map((x) => `<a href="${esc(x.url)}" rel="noopener" target="_blank">${w.coverage === 'none' ? 'Council website' : 'Official alert page'}</a>${x.ok ? '' : ' (not read)'}${w.coverage !== 'none' && /\/local-alerts\/?$/.test(x.url) ? ` &middot; <a href="${esc(x.url.replace(/\/local-alerts\/?$/, ''))}" rel="noopener" target="_blank">Official walk page</a>` : ''}`).join(' &middot; ')}</div>`).join('');
   return `<article class="card" id="walk-${esc(w.id)}" style="border-left-color:${BAR[w.status] || '#8A949C'}">
-    <div class="top"><div><h4 class="name">${esc(w.name)}</h4><p class="meta">${esc(meta)}</p></div>${pill(w.status)}</div>
+    <div class="stat" style="background:${BAR[w.status] || '#5F6B73'};color:${STAT_INK[w.status] || '#fff'}">${STAT_ICON[w.status] || ''}<span>${esc(w.status)}</span></div>
+    <div class="top"><div><h4 class="name">${esc(w.name)}</h4><p class="meta">${esc(meta)}</p></div></div>
     <p class="reason">${esc(w.reason)}</p>
     ${w.status === 'Check' ? '<p class="cov">Check means this one can’t be confirmed from here. Look at the official page before you go.</p>' : ''}
     ${w.coverageNote ? `<p class="cov">${esc(w.coverageNote)}</p>` : ''}
+    <div class="tags">${tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}${wx}</div>
     ${ratesHtml(w)}
-    <div class="tags">${tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}${wx}${rateBtnHtml(w)}</div>
     ${ratePanelHtml(w)}
     <details><summary>What the alert pages say</summary>${body}</details>
   </article>`;

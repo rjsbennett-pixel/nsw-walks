@@ -124,3 +124,13 @@ test('a "Some parts closed" header with only an unrelated notice still needs che
   const r = judgeUnit(ok([alert({ severity: 'caution', scope: 'walk', title: 'Fire ban', summary: 'A fire ban applies.' })], { page_header_status: 'Some parts closed' }), { today });
   assert.equal(r.status, 'Check');
 });
+
+test('an "Upcoming closure in N days" alert with no dates is not a closure today', () => {
+  const r = judgeUnit(ok([alert({ severity: 'closed', scope: 'section', title: 'Upcoming closure in 315 days due to aerial shooting', summary: 'Closure from 8 Nov 2027.' })], { page_header_status: 'Some parts closed' }), { today });
+  assert.equal(r.status, 'Open with notices');
+  assert.match(r.reason, /Upcoming from/);
+});
+test('a closure that has dates and is current still closes the walk', () => {
+  const r = judgeUnit(ok([alert({ severity: 'closed', scope: 'walk', title: 'Track closed', start_date: '2026-12-01', end_date: '2027-03-01' })]), { today });
+  assert.equal(r.status, 'Closed');
+});

@@ -34,6 +34,16 @@ export function worstStatus(statuses) {
   return best;
 }
 
+// NPWS titles a closure that hasn't begun like "Upcoming closure in 315 days". If the reading step
+// missed the start date, work it out from that countdown so a future closure never shows as Closed now.
+function startFromTitle(title, today) {
+  if (!/\bupcoming\b/i.test(title)) return null;
+  const m = String(title).match(/\bin (\d{1,4}) days?\b/i);
+  if (!m) return null;
+  const d = new Date(`${today}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + Number(m[1]));
+  return d.toISOString().slice(0, 10);
+}
 function cleanDate(d) {
   return typeof d === 'string' && ISO.test(d) ? d : null;
 }
@@ -65,13 +75,13 @@ export function judgeUnit(extraction, ctx) {
       severity: raw.severity,
       summary: String(raw.summary ?? '').slice(0, 600),
       quote: String(raw.quote ?? '').slice(0, 300),
-      start: cleanDate(raw.start_date),
+      start: cleanDate(raw.start_date) ?? startFromTitle(String(raw.title ?? ''), today),
       end: cleanDate(raw.end_date),
       confidence: raw.confidence ?? 'medium',
     };
     const counts = COUNTS.has(a.scope);
     const expired = !!a.end && a.end < today;
-    const future = !!a.start && a.start > today;
+    const future = (!!a.start && a.start > today) || (!a.start && /^\s*upcoming\b/i.test(a.title));
     evidence.push({ ...a, counts, expired, upcoming: future });
 
     if (!counts) continue;
@@ -79,7 +89,7 @@ export function judgeUnit(extraction, ctx) {
     const serious = a.severity === 'closed' || a.severity === 'part_closed';
 
     if (expired) { if (serious) stale ??= a; continue; }
-    if (future) { upcoming ??= a; continue; }
+    if (future) { upcoming ??= a; if (/clos/i.test(`${a.title} ${a.summary}`)) explainsHeader = true; continue; }
 
     if (a.severity === 'closed') closed ??= a;
     else if (a.severity === 'part_closed') part ??= a;
