@@ -62,7 +62,28 @@
   h2 { font:800 38px/1.1 var(--display); letter-spacing:-.015em; margin:0; }
   .listhead { margin:60px 0 6px; }
   .intro { margin:0 0 22px; color:var(--muted); max-width:62ch; }
-  .tools { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 22px; }
+  .tools { display:flex; flex-wrap:wrap; gap:10px; margin:12px 0 4px; }
+  .finder { display:flex; flex-direction:column; gap:12px; margin:18px 0 14px; } .finder #q { max-width:520px; flex:none; height:46px; box-sizing:border-box; }
+  details.more > summary, details.mapd > summary { cursor:pointer; font:600 13px var(--mono); text-transform:uppercase; letter-spacing:.04em; color:var(--link); padding:8px 0; min-height:44px; display:flex; align-items:center; }
+  details.mapd { margin:0 0 6px; } details.mapd .mapwrap { margin:0 0 14px; }
+  .findbar { position:sticky; top:0; z-index:800; background:var(--bg); padding:10px 0 8px; border-bottom:1px solid var(--line); margin:0 0 16px; }
+  .findbar .chips { margin:0 0 8px; gap:8px; } .findbar .chip { min-height:38px; padding:0 11px; font-size:12px; }
+  .resline { display:flex; align-items:center; gap:14px; flex-wrap:wrap; font:400 13px var(--mono); color:var(--muted); } .resline .sp { flex:1; }
+  .lnk { all:unset; cursor:pointer; color:var(--link); text-decoration:underline; font:600 13px var(--mono); min-height:32px; display:inline-flex; align-items:center; } .lnk[hidden] { display:none; }
+  .seg { display:inline-flex; border:1px solid #B9B3A3; border-radius:3px; overflow:hidden; }
+  .seg button { all:unset; cursor:pointer; box-sizing:border-box; padding:0 12px; min-height:34px; display:inline-flex; align-items:center; font:600 12px var(--mono); text-transform:uppercase; letter-spacing:.03em; background:var(--card); color:var(--ink); }
+  .seg button[aria-pressed="true"] { background:var(--ink); color:var(--card); } .seg button:focus-visible, .rowhead:focus-visible, .lnk:focus-visible { outline:2px solid #B8651A; outline-offset:2px; }
+  .mapwrap { isolation:isolate; }
+  .rows { display:flex; flex-direction:column; border:1px solid var(--line); border-radius:2px; background:var(--card); margin:0 0 6px; }
+  .row { border-bottom:1px solid var(--line); border-left:6px solid #8A949C; } .row:last-child { border-bottom:0; } .row.flash { outline:3px solid var(--sand); outline-offset:-3px; }
+  .rowhead { all:unset; box-sizing:border-box; width:100%; cursor:pointer; display:grid; grid-template-columns:178px minmax(0,1fr) auto 20px; gap:6px 14px; align-items:center; padding:9px 14px; min-height:58px; } .rowhead:hover { background:#F1EEE5; }
+  .badge { display:inline-flex; align-items:center; gap:7px; padding:5px 9px; border-radius:3px; font:700 12px/1.2 var(--mono); letter-spacing:.03em; text-transform:uppercase; white-space:nowrap; width:max-content; }
+  .badge svg { width:16px; height:16px; flex:none; }
+  .rname { display:block; font-weight:700; font-size:16px; line-height:1.3; } .rname i { font:600 10px var(--mono); font-style:normal; letter-spacing:.06em; text-transform:uppercase; color:var(--sand); border:1px solid var(--sandlt); border-radius:2px; padding:1px 5px; margin-left:8px; vertical-align:2px; }
+  .rmeta { display:block; font:400 12px var(--mono); color:var(--muted); margin-top:2px; } .rstars { color:#B8651A; font-size:14px; letter-spacing:1px; white-space:nowrap; }
+  .chev { width:10px; height:10px; border-right:2px solid var(--muted); border-bottom:2px solid var(--muted); transform:rotate(-45deg); transition:transform .15s; justify-self:center; } .rowhead[aria-expanded="true"] .chev { transform:rotate(45deg); }
+  .rowbody[hidden] { display:none; } .rowbody .card { border:0; border-top:1px solid var(--line); border-radius:0; background:#FBF9F4; } .rowbody .stat, .rowbody .top { display:none; }
+  .more { margin:0; } .more .tools { margin-top:0; }
   select, input[type=search] { font:400 15px var(--text); min-height:44px; padding:0 12px; border:1px solid #9C9786; border-radius:3px; background:#fff; color:var(--ink); }
   input[type=search] { flex:1 1 220px; min-width:0; }
   h3.region { margin:28px 0 12px; font:600 13px var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:8px; }
@@ -161,6 +182,9 @@
     .hero > img { object-position:35% 0%; transform:scale(1.38); transform-origin:35% 0; }
     .wrap { padding-left:16px; padding-right:16px; } footer.wrap { padding-left:16px; padding-right:16px; } .nav nav { gap:14px; } .btn { justify-content:center; width:100%; }
     .chips { flex-wrap:nowrap; overflow-x:auto; padding-bottom:4px; } .chip { flex:0 0 auto; }
+    .finder .chips.quick { flex-wrap:wrap; overflow:visible; } .finder .chips.quick .chip { flex:0 0 auto; }
+    .rowhead { grid-template-columns:minmax(0,1fr) 20px; padding:10px 12px; } .rowhead .badge { grid-column:1 / 2; } .rowhead .rt { grid-column:1 / 2; } .rowhead .chev { grid-column:2; grid-row:1 / 4; }
+    .rstars { grid-column:1 / 2; } .resline { gap:10px; }
     #map { height:380px; }
     .bio { gap:28px; } .bio .tx p { font-size:16px; }
     .band img { height:300px; } .rec .box { padding:24px 20px; } .why { gap:28px; } .why .tx p { font-size:16px; }
@@ -197,27 +221,44 @@
   <div class="wrap">
     <p class="keylabel" id="updated" aria-live="polite">Loading the latest check&hellip;</p>
     <div id="banner"></div>
-    <div class="chips" id="statusChips" role="group" aria-label="Filter by status"></div>
   </div>
 </div>
 
 <main class="wrap" id="walks">
   <h2 class="listhead">The walks</h2>
-  <p class="intro">Each status is read from the National Parks alert page for that walk. Sort by worst status first, or filter by the colours above.</p>
+  <p class="intro">Each status is read from the National Parks alert page for that walk. Filter by status, pick a quick filter, or search by name or park.</p>
   <p class="safety"><strong>Check before you go.</strong> This page is a guide, not an official source. Alerts change quickly, and a walk shown as Open may not be. Always read the manager&rsquo;s own page and the weather forecast before you set out. The Bureau of Meteorology&rsquo;s <a href="https://www.bom.gov.au/nsw/warnings/" rel="noopener" target="_blank">NSW warnings</a> are the place to check for storms, fire weather and floods.</p>
-  <div class="tools" style="margin-top:18px">
+  <div class="finder">
     <input type="search" id="q" placeholder="Search walks or parks" aria-label="Search walks or parks">
-    <select id="region" aria-label="Region"><option value="">All regions</option></select>
-    <select id="tier" aria-label="Walk type"><option value="">All walks</option><option value="1">Iconic walks only</option><option value="multi">Multi-day only</option></select>
-    <select id="grade" aria-label="Difficulty"><option value="">Any difficulty</option><option>Easy</option><option>Moderate</option><option>Hard</option><option>Very Hard</option></select>
-    <select id="dist" aria-label="Distance"><option value="">Any distance</option><option value="s">Under 5 km</option><option value="m">5 to 10 km</option><option value="l">10 to 20 km</option><option value="xl">Over 20 km</option></select>
-    <select id="sort" aria-label="Sort order"><option value="region">Group by region</option><option value="status">Worst status first</option><option value="rating">Highest rated</option><option value="near" disabled>Nearest first</option></select>
-    <button type="button" class="chip" id="nearBtn" aria-pressed="false">&#9678; Walks near me</button>
+    <div class="chips quick" id="quickChips" role="group" aria-label="Quick filters">
+      <button type="button" class="chip" data-q="iconic" aria-pressed="false">Iconic</button>
+      <button type="button" class="chip" data-q="day" aria-pressed="false">Day walks</button>
+      <button type="button" class="chip" data-q="multi" aria-pressed="false">Multi-day</button>
+      <button type="button" class="chip" data-q="easy" aria-pressed="false">Easy</button>
+      <button type="button" class="chip" data-q="short" aria-pressed="false">Under 10 km</button>
+      <button type="button" class="chip" data-q="openNow" aria-pressed="false">Open now</button>
+      <button type="button" class="chip" id="nearBtn" aria-pressed="false">&#9678; Walks near me</button>
+    </div>
+    <details class="more" id="moreF"><summary id="moreSum">More filters</summary>
+      <div class="tools">
+        <select id="region" aria-label="Region"><option value="">All regions</option></select>
+        <select id="grade" aria-label="Difficulty"><option value="">Any difficulty</option><option>Easy</option><option>Moderate</option><option>Hard</option><option>Very Hard</option></select>
+        <select id="dist" aria-label="Distance"><option value="">Any distance</option><option value="s">Under 5 km</option><option value="m">5 to 10 km</option><option value="l">10 to 20 km</option><option value="xl">Over 20 km</option></select>
+        <select id="sort" aria-label="Sort order"><option value="region">Group by region</option><option value="status">Worst status first</option><option value="rating">Highest rated</option><option value="near" disabled>Nearest first</option></select>
+      </div>
+    </details>
   </div>
-  <p class="mapnote" id="nearMsg" role="status" aria-live="polite" style="margin:-8px 0 16px"></p>
+  <p class="mapnote" id="nearMsg" role="status" aria-live="polite" style="margin:0 0 12px"></p>
   <noscript>This page needs JavaScript to show the walks.</noscript>
-  <div class="mapwrap" id="mapwrap"><div id="map" role="region" aria-label="Map of the walks, showing approximate trailhead locations"></div>
+  <details class="mapd" id="mapd"><summary>Show the map</summary>
+    <div class="mapwrap" id="mapwrap"><div id="map" role="region" aria-label="Map of the walks, showing approximate trailhead locations"></div>
     <p class="mapnote">Pins show approximate trailheads, coloured by today&rsquo;s status. Use the official park map to navigate. Click the map to turn on scroll zoom.</p></div>
+  </details>
+  <div class="findbar" id="findbar">
+    <div class="chips" id="statusChips" role="group" aria-label="Filter by status"></div>
+    <div class="resline"><span id="count" aria-live="polite"></span><button type="button" class="lnk" id="clearBtn" hidden>Clear filters</button><span class="sp"></span>
+      <div class="seg" role="group" aria-label="How to list the walks"><button type="button" data-view="compact" aria-pressed="true">Compact</button><button type="button" data-view="detail" aria-pressed="false">Detailed</button></div></div>
+  </div>
   <div id="list"></div>
 </main>
 
@@ -283,7 +324,7 @@
       <p><strong>Could not read</strong> means the page didn&rsquo;t give usable text this morning. It doesn&rsquo;t mean the walk is closed or the page is broken. A closure that is still listed after its end date shows as Check.</p>
       <p>WalkOn is an independent project. It&rsquo;s not affiliated with, or endorsed by, the NSW National Parks and Wildlife Service. Alert information is adapted from NPWS pages, and WalkOn summarises and shortens it. &copy; State of New South Wales and Department of Climate Change, Energy, the Environment and Water (DCCEEW) 2026, used under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. It may be out of date, and it doesn&rsquo;t replace the official page, signs on the track or your own judgement.</p>
       <p id="privacyNote" hidden>This site uses Google Analytics to count visits and see which parts of the page are used. It doesn&rsquo;t collect names or email addresses.</p>
-      <p>The choice of walks, and which are called iconic, is a draft and it&rsquo;ll change. Walks managed by councils, such as Bondi to Coogee, aren&rsquo;t covered by National Parks alerts. Photographs by Richard.</p>
+      <p>The choice of walks is mine, and it&rsquo;ll change as people recommend more. &ldquo;Iconic&rdquo; means the walks people ask whether you&rsquo;ve done. Walks managed by councils, such as Bondi to Coogee, aren&rsquo;t covered by National Parks alerts. Photographs by Richard.</p>
     </div>
     <div class="brand" style="color:var(--ink)"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="#4F5F45" stroke-width="1.6"><path d="M32.3 18.0 C32.5 20.9 32.2 24.7 30.6 27.2 C29.0 29.6 25.6 31.9 22.8 32.7 C19.9 33.5 16.3 32.8 13.5 31.8 C10.7 30.9 7.6 29.1 5.9 26.8 C4.1 24.5 3.1 21.0 3.1 18.0 C3.1 15.0 4.0 11.5 5.6 9.0 C7.3 6.6 10.4 4.0 13.2 3.2 C16.0 2.5 19.7 3.4 22.4 4.4 C25.1 5.5 27.8 7.4 29.4 9.7 C31.1 11.9 32.1 15.1 32.3 18.0Z"/><path d="M28.6 18.0 C28.7 20.2 27.6 23.3 26.1 24.8 C24.6 26.4 21.8 27.0 19.6 27.2 C17.5 27.5 15.2 27.1 13.3 26.2 C11.4 25.2 9.0 23.5 8.2 21.6 C7.3 19.6 7.5 16.5 8.3 14.5 C9.1 12.4 11.0 10.1 12.9 9.1 C14.8 8.1 17.5 8.0 19.7 8.4 C21.8 8.8 24.3 9.9 25.8 11.5 C27.3 13.1 28.6 15.8 28.6 18.0Z"/><path d="M23.8 18.0 C23.8 19.4 23.2 21.3 22.3 22.3 C21.3 23.2 19.4 23.9 18.0 23.9 C16.6 23.9 14.7 23.3 13.7 22.3 C12.7 21.3 11.9 19.4 11.9 18.0 C12.0 16.6 13.0 14.9 14.0 14.0 C15.0 13.0 16.6 12.4 18.0 12.4 C19.4 12.3 21.4 12.6 22.4 13.6 C23.4 14.5 23.8 16.6 23.8 18.0Z"/><circle cx="18" cy="18" r="3" fill="#9A5B2B" stroke="none"/></svg>WalkOn</div>
   </div>
@@ -421,7 +462,9 @@ async function loadCommunity() {
     if (j && j.ok && j.ratings) { community = j.ratings; if (state.data) render(); }
   } catch (e) { community = null; }       // service not ready or offline: the voting row simply stays hidden
 }
-const state = { near: null, data: null, status: '', q: '', region: '', tier: '', grade: '', dist: '', sort: 'region' };
+const state = { near: null, data: null, status: '', q: '', region: '', grade: '', dist: '', sort: 'region', quick: new Set(), view: 'compact' };
+const openRows = new Set();
+const QUICK = { iconic: (w) => w.tier === 1, day: (w) => w.type !== 'multi', multi: (w) => w.type === 'multi', easy: (w) => w.grade === 'Easy', short: (w) => w.distanceKm != null && w.distanceKm < 10, openNow: (w) => w.status === 'Open' || w.status === 'Open with notices' };
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const cls = (s) => 's-' + s.replace(/ /g, '-');
@@ -445,11 +488,11 @@ function evidenceHtml(sec) {
   return h;
 }
 
-function cardHtml(w) {
+function cardHtml(w, inRow) {
   const km = w.distanceKm ? `${w.distanceKm} km${w.distanceKind ? ' ' + w.distanceKind : ''}` : '';
   const dk = nearKm(w);
   const meta = [w.park, km, w.grade, dk != null ? `about ${fmtKm(dk)} km away` : ''].filter(Boolean).join(' · ');
-  const tags = [w.type === 'multi' ? 'Multi-day' : 'Day walk', w.tier === 1 ? 'Iconic (draft)' : ''].filter(Boolean);
+  const tags = [w.type === 'multi' ? 'Multi-day' : 'Day walk', w.tier === 1 ? 'Iconic' : ''].filter(Boolean);
   const loc = locOf(w);
   const wx = loc ? `<a class="tag wx" href="https://www.windy.com/${loc.lat.toFixed(3)}/${loc.lng.toFixed(3)}?${loc.lat.toFixed(3)},${loc.lng.toFixed(3)},11" rel="noopener" target="_blank">Weather forecast &nearr;</a>` : '';
   const multi = w.sections.length > 1;
@@ -458,7 +501,7 @@ function cardHtml(w) {
     ${s.stale ? `<div class="ev d">Showing the last good reading.</div>` : ''}
     ${evidenceHtml(s)}
     <div class="src">${s.sources.map((x) => `<a href="${esc(x.url)}" rel="noopener" target="_blank">${w.coverage === 'none' ? 'Council website' : 'Official alert page'}</a>${x.ok ? '' : ' (not read)'}${w.coverage !== 'none' && /\/local-alerts\/?$/.test(x.url) ? ` &middot; <a href="${esc(x.url.replace(/\/local-alerts\/?$/, ''))}" rel="noopener" target="_blank">Official walk page</a>` : ''}`).join(' &middot; ')}</div>`).join('');
-  return `<article class="card" id="walk-${esc(w.id)}" style="border-left-color:${BAR[w.status] || '#8A949C'}">
+  return `<article class="card"${inRow ? '' : ` id="walk-${esc(w.id)}"`} style="border-left-color:${BAR[w.status] || '#8A949C'}">
     <div class="stat" style="background:${BAR[w.status] || '#5F6B73'};color:${STAT_INK[w.status] || '#fff'}">${STAT_ICON[w.status] || ''}<span>${esc(w.status)}</span></div>
     <div class="top"><div><h4 class="name">${esc(w.name)}</h4><p class="meta">${esc(meta)}</p></div></div>
     <p class="reason">${esc(w.reason)}</p>
@@ -471,6 +514,22 @@ function cardHtml(w) {
   </article>`;
 }
 
+function rowHtml(w) {
+  const km = w.distanceKm ? `${w.distanceKm} km${w.distanceKind ? ' ' + w.distanceKind : ''}` : '';
+  const dk = nearKm(w);
+  const meta = [w.park, km, w.grade, w.type === 'multi' ? 'Multi-day' : '', dk != null ? `about ${fmtKm(dk)} km away` : ''].filter(Boolean).join(' \u00b7 ');
+  const open = openRows.has(w.id);
+  const stars = w.rating ? `<span class="rstars" role="img" aria-label="Richard\u2019s rating: ${w.rating} out of 5">${'\u2605'.repeat(w.rating)}</span>` : '<span></span>';
+  return `<div class="row" id="walk-${esc(w.id)}" style="border-left-color:${BAR[w.status] || '#8A949C'}">
+    <button type="button" class="rowhead" aria-expanded="${open}" aria-controls="rb-${esc(w.id)}">
+      <span class="badge" style="background:${BAR[w.status] || '#5F6B73'};color:${STAT_INK[w.status] || '#fff'}">${STAT_ICON[w.status] || ''}${esc(w.status)}</span>
+      <span class="rt"><span class="rname">${esc(w.name)}${w.tier === 1 ? '<i>Iconic</i>' : ''}</span><span class="rmeta">${esc(meta)}</span></span>
+      ${stars}<span class="chev" aria-hidden="true"></span>
+    </button>
+    <div class="rowbody" id="rb-${esc(w.id)}"${open ? '' : ' hidden'}>${cardHtml(w, true)}</div>
+  </div>`;
+}
+const listHtml = (arr) => state.view === 'compact' ? `<div class="rows">${arr.map(rowHtml).join('')}</div>` : `<div class="grid">${arr.map((w) => cardHtml(w)).join('')}</div>`;
 function inDist(k, d) { if (k == null) return false; return d === 's' ? k < 5 : d === 'm' ? k >= 5 && k < 10 : d === 'l' ? k >= 10 && k < 20 : k >= 20; }
 function render() {
   const { walks } = state.data;
@@ -480,35 +539,42 @@ function render() {
     (!state.region || w.region === state.region) &&
     (!state.grade || w.grade === state.grade) &&
     (!state.dist || inDist(w.distanceKm, state.dist)) &&
-    (!state.tier || (state.tier === '1' ? w.tier === 1 : w.type === 'multi')) &&
+    [...state.quick].every((k) => QUICK[k](w)) &&
     (!q || (w.name + ' ' + w.park + ' ' + w.region).toLowerCase().includes(q)));
 
   document.querySelectorAll('#statusChips .chip').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.s || '') === state.status)));
+  document.querySelectorAll('#quickChips [data-q]').forEach((b) => b.setAttribute('aria-pressed', String(state.quick.has(b.dataset.q))));
+  document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === state.view)));
+  const moreN = ['region', 'grade', 'dist'].filter((k) => state[k]).length;
+  $('moreSum').textContent = moreN ? `More filters (${moreN})` : 'More filters';
+  const active = !!(state.status || state.q.trim() || moreN || state.quick.size);
+  $('count').textContent = `Showing ${list.length} of ${walks.length} walks`;
+  $('clearBtn').hidden = !active;
   updateMap(list);
 
-  if (!list.length) { $('list').innerHTML = '<p class="empty">No walks match these filters.</p>'; return; }
+  if (!list.length) { $('list').innerHTML = '<p class="empty">No walks match these filters. Try clearing one, or use Clear filters above.</p>'; return; }
 
   if (state.sort === 'near' && state.near) {
     list = [...list].sort((a, b) => (nearKm(a) ?? 1e9) - (nearKm(b) ?? 1e9));
-    $('list').innerHTML = `<div class="grid">${list.map(cardHtml).join('')}</div>`;
+    $('list').innerHTML = listHtml(list);
     return;
   }
   if (state.sort === 'rating') {
     list = [...list].sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0) || a.name.localeCompare(b.name));
-    $('list').innerHTML = `<div class="grid">${list.map(cardHtml).join('')}</div>`;
+    $('list').innerHTML = listHtml(list);
     return;
   }
   if (state.sort === 'status') {
     list = [...list].sort((a, b) => RANK[b.status] - RANK[a.status] || a.name.localeCompare(b.name));
-    $('list').innerHTML = `<div class="grid">${list.map(cardHtml).join('')}</div>`;
+    $('list').innerHTML = listHtml(list);
     return;
   }
   const byRegion = new Map();
   for (const w of list) { if (!byRegion.has(w.region)) byRegion.set(w.region, []); byRegion.get(w.region).push(w); }
   const regions = [...byRegion.keys()].sort((a, b) => (REGION_ORDER.indexOf(a) + 1 || 99) - (REGION_ORDER.indexOf(b) + 1 || 99));
   $('list').innerHTML = regions.map((r) =>
-    `<h3 class="region">${esc(r)} <span class="d">(${byRegion.get(r).length})</span></h3><div class="grid">` +
-    byRegion.get(r).sort((a, b) => a.tier - b.tier || a.name.localeCompare(b.name)).map(cardHtml).join('') + '</div>').join('');
+    `<h3 class="region">${esc(r)} <span class="d">(${byRegion.get(r).length})</span></h3>` +
+    listHtml(byRegion.get(r).sort((a, b) => a.tier - b.tier || a.name.localeCompare(b.name)))).join('');
 }
 
 let map = null, cluster = null, locs = {};
@@ -537,6 +603,7 @@ function goToWalk(id) {
   const el = $('walk-' + id);
   if (!el) return;
   map.closePopup(); track('map_pin_details', { walk: id });
+  if (state.view === 'compact') { openRows.add(id); el.querySelector('.rowhead')?.setAttribute('aria-expanded', 'true'); const rb = $('rb-' + id); if (rb) rb.hidden = false; }
   el.scrollIntoView({ behavior: 'smooth', block: 'center' });
   el.tabIndex = -1; el.focus({ preventScroll: true });
   el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 2200);
@@ -583,7 +650,9 @@ function popupHtml(w, loc) {
   const conf = (loc.conf === 'low' ? 'Very rough location' : 'Approximate trailhead') + (nearKm(w) != null ? ` \u00b7 about ${fmtKm(nearKm(w))} km away` : '');
   return `<div class="pop"><strong>${esc(w.name)}</strong>${pill(w.status)}<div class="m">${esc(w.park)}</div><div class="m">${conf}</div><button type="button" data-go="${esc(w.id)}">See this walk&rsquo;s details</button></div>`;
 }
+let currentList = [];
 function updateMap(list) {
+  currentList = list;
   if (!map) return;
   cluster.clearLayers();
   const pts = [];
@@ -620,7 +689,28 @@ function buildControls() {
   $('region').innerHTML = '<option value="">All regions</option>' + regions.map((r) => `<option>${esc(r)}</option>`).join('');
   $('nearBtn').addEventListener('click', askLocation);
   $('q').addEventListener('input', (e) => { state.q = e.target.value; render(); });
-  for (const id of ['region', 'tier', 'grade', 'dist', 'sort']) $(id).addEventListener('change', (e) => { state[id] = e.target.value; if (id !== 'sort') track('filter_' + id, { value: e.target.value || 'any' }); render(); });
+  $('quickChips').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-q]'); if (!b) return;
+    const k = b.dataset.q;
+    if (state.quick.has(k)) state.quick.delete(k);
+    else { state.quick.add(k); if (k === 'day') state.quick.delete('multi'); if (k === 'multi') state.quick.delete('day'); }
+    track('quick_filter', { filter: k }); render();
+  });
+  document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => { state.view = b.dataset.view; track('view', { view: state.view }); render(); }));
+  $('clearBtn').addEventListener('click', () => {
+    Object.assign(state, { status: '', q: '', region: '', grade: '', dist: '' }); state.quick.clear();
+    $('q').value = ''; for (const id of ['region', 'grade', 'dist']) $(id).value = '';
+    if (state.sort !== 'near') { state.sort = 'region'; $('sort').value = 'region'; }
+    render();
+  });
+  document.addEventListener('click', (e) => {
+    const h = e.target.closest('.rowhead'); if (!h) return;
+    const id = h.closest('.row').id.replace(/^walk-/, ''), body = $('rb-' + id), open = body.hidden;
+    body.hidden = !open; h.setAttribute('aria-expanded', String(open)); if (open) openRows.add(id); else openRows.delete(id);
+  });
+  $('mapd').addEventListener('toggle', () => { if ($('mapd').open && map) { map.invalidateSize(); updateMap(currentList); } });
+  $('mapd').addEventListener('toggle', () => { $('mapd').querySelector('summary').textContent = $('mapd').open ? 'Hide the map' : 'Show the map'; });
+  for (const id of ['region', 'grade', 'dist', 'sort']) $(id).addEventListener('change', (e) => { state[id] = e.target.value; if (id !== 'sort') track('filter_' + id, { value: e.target.value || 'any' }); render(); });
 }
 
 const locP = fetch('data/locations.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
