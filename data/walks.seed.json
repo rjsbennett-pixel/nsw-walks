@@ -560,7 +560,8 @@
       "lat": -33.5802,
       "lng": 151.3298,
       "locConf": "medium",
-      "distanceKind": "return"
+      "distanceKind": "return",
+      "rating": 3
     },
     {
       "id": "bondi-coogee",
@@ -995,7 +996,8 @@
       "lat": -34.6347,
       "lng": 150.7273,
       "locConf": "high",
-      "distanceKind": "return"
+      "distanceKind": "return",
+      "rating": 2
     },
     {
       "id": "light-to-light",
@@ -1191,7 +1193,8 @@
       "lat": -28.639,
       "lng": 153.636,
       "locConf": "high",
-      "distanceKind": "loop"
+      "distanceKind": "loop",
+      "rating": 3
     },
     {
       "id": "wonga-walk",
@@ -1226,7 +1229,8 @@
       "lat": -30.364,
       "lng": 152.729,
       "locConf": "high",
-      "distanceKind": "loop"
+      "distanceKind": "loop",
+      "rating": 3
     },
     {
       "id": "minyon-falls",
