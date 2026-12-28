@@ -64,14 +64,24 @@
   .intro { margin:0 0 22px; color:var(--muted); max-width:62ch; }
   .tools { display:flex; flex-wrap:wrap; gap:10px; margin:12px 0 4px; }
   .finder { display:flex; flex-direction:column; gap:12px; margin:18px 0 14px; } .finder #q { max-width:520px; flex:none; height:46px; box-sizing:border-box; }
-  details.more > summary, details.mapd > summary { cursor:pointer; font:600 13px var(--mono); text-transform:uppercase; letter-spacing:.04em; color:var(--link); padding:8px 0; min-height:44px; display:flex; align-items:center; }
+  details.more > summary, details.mapd > summary { cursor:pointer; list-style:none; font:600 13px var(--mono); text-transform:uppercase; letter-spacing:.04em; color:var(--link); padding:0 16px; min-height:46px; display:inline-flex; align-items:center; gap:10px; border:1.5px solid var(--link); border-radius:3px; background:var(--card); user-select:none; }
+  details.more > summary::-webkit-details-marker, details.mapd > summary::-webkit-details-marker { display:none; }
+  details.more > summary:hover, details.mapd > summary:hover { background:var(--link); color:var(--card); }
+  details.more[open] > summary, details.mapd[open] > summary { background:#E3E6DD; } details.more[open] > summary:hover, details.mapd[open] > summary:hover { background:var(--link); }
+  details.more > summary svg, details.mapd > summary svg { width:18px; height:18px; flex:none; }
+  details.more > summary .caret, details.mapd > summary .caret { width:8px; height:8px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg) translateY(-2px); transition:transform .15s; margin-left:2px; }
+  details.more[open] > summary .caret, details.mapd[open] > summary .caret { transform:rotate(225deg) translateY(-2px); }
+  details.more .tools { margin-top:12px; }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 14px; align-items:flex-start; } .actions > details.more { order:1; } .actions > details.mapd { order:2; }
+  .actions > details[open] { flex-basis:100%; }
+  :where(a,button,summary,select,input,.rowhead):focus-visible { outline:3px solid #B8651A; outline-offset:2px; }
   details.mapd { margin:0 0 6px; } details.mapd .mapwrap { margin:0 0 14px; }
   .findbar { position:sticky; top:0; z-index:800; background:var(--bg); padding:10px 0 8px; border-bottom:1px solid var(--line); margin:0 0 16px; }
-  .findbar .chips { margin:0 0 8px; gap:8px; } .findbar .chip { min-height:38px; padding:0 11px; font-size:12px; }
+  .findbar .chips { margin:0 0 8px; gap:8px; } .findbar .chip { min-height:40px; padding:0 11px; font-size:12px; }
   .resline { display:flex; align-items:center; gap:14px; flex-wrap:wrap; font:400 13px var(--mono); color:var(--muted); } .resline .sp { flex:1; }
   .lnk { all:unset; cursor:pointer; color:var(--link); text-decoration:underline; font:600 13px var(--mono); min-height:32px; display:inline-flex; align-items:center; } .lnk[hidden] { display:none; }
   .seg { display:inline-flex; border:1px solid #B9B3A3; border-radius:3px; overflow:hidden; }
-  .seg button { all:unset; cursor:pointer; box-sizing:border-box; padding:0 12px; min-height:34px; display:inline-flex; align-items:center; font:600 12px var(--mono); text-transform:uppercase; letter-spacing:.03em; background:var(--card); color:var(--ink); }
+  .seg button { all:unset; cursor:pointer; box-sizing:border-box; padding:0 12px; min-height:40px; display:inline-flex; align-items:center; font:600 12px var(--mono); text-transform:uppercase; letter-spacing:.03em; background:var(--card); color:var(--ink); }
   .seg button[aria-pressed="true"] { background:var(--ink); color:var(--card); } .seg button:focus-visible, .rowhead:focus-visible, .lnk:focus-visible { outline:2px solid #B8651A; outline-offset:2px; }
   .mapwrap { isolation:isolate; }
   .rows { display:flex; flex-direction:column; border:1px solid var(--line); border-radius:2px; background:var(--card); margin:0 0 6px; }
@@ -80,7 +90,9 @@
   .badge { display:inline-flex; align-items:center; gap:7px; padding:5px 9px; border-radius:3px; font:700 12px/1.2 var(--mono); letter-spacing:.03em; text-transform:uppercase; white-space:nowrap; width:max-content; }
   .badge svg { width:16px; height:16px; flex:none; }
   .rname { display:block; font-weight:700; font-size:16px; line-height:1.3; } .rname i { font:600 10px var(--mono); font-style:normal; letter-spacing:.06em; text-transform:uppercase; color:var(--sand); border:1px solid var(--sandlt); border-radius:2px; padding:1px 5px; margin-left:8px; vertical-align:2px; }
-  .rmeta { display:block; font:400 12px var(--mono); color:var(--muted); margin-top:2px; } .rstars { color:#B8651A; font-size:14px; letter-spacing:1px; white-space:nowrap; }
+  .rmeta { display:block; font:400 12px var(--mono); color:var(--muted); margin-top:2px; } .rstars { text-align:right; white-space:nowrap; } .rstars b { display:block; color:#A65A12; font-size:14px; letter-spacing:1px; line-height:1.2; } .rstars small { display:block; font:500 10px var(--mono); letter-spacing:.04em; text-transform:uppercase; color:var(--muted); margin-top:2px; }
+  .legend { margin:0 0 10px; font:400 12.500px/1.5 var(--mono); color:var(--muted); } .legend b { color:#A65A12; font-weight:600; }
+  .rreason { display:block; font:400 13px/1.4 var(--text); color:var(--body); margin-top:4px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
   .chev { width:10px; height:10px; border-right:2px solid var(--muted); border-bottom:2px solid var(--muted); transform:rotate(-45deg); transition:transform .15s; justify-self:center; } .rowhead[aria-expanded="true"] .chev { transform:rotate(45deg); }
   .rowbody[hidden] { display:none; } .rowbody .card { border:0; border-top:1px solid var(--line); border-radius:0; background:#FBF9F4; } .rowbody .stat, .rowbody .top { display:none; }
   .more { margin:0; } .more .tools { margin-top:0; }
@@ -182,7 +194,8 @@
     .hero > img { object-position:35% 0%; transform:scale(1.38); transform-origin:35% 0; }
     .wrap { padding-left:16px; padding-right:16px; } footer.wrap { padding-left:16px; padding-right:16px; } .nav nav { gap:14px; } .btn { justify-content:center; width:100%; }
     .chips { flex-wrap:nowrap; overflow-x:auto; padding-bottom:4px; } .chip { flex:0 0 auto; }
-    .finder .chips.quick { flex-wrap:wrap; overflow:visible; } .finder .chips.quick .chip { flex:0 0 auto; }
+    .finder .chips.quick { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; } .finder .chips.quick::-webkit-scrollbar { display:none; } .finder .chips.quick .chip { flex:0 0 auto; }
+    .findbar { padding:6px 0 6px; margin-bottom:10px; } .findbar .chips { margin-bottom:6px; } .resline { gap:8px; } .legend { font-size:12px; }
     .rowhead { grid-template-columns:minmax(0,1fr) 20px; padding:10px 12px; } .rowhead .badge { grid-column:1 / 2; } .rowhead .rt { grid-column:1 / 2; } .rowhead .chev { grid-column:2; grid-row:1 / 4; }
     .rstars { grid-column:1 / 2; } .resline { gap:10px; }
     #map { height:380px; }
@@ -239,26 +252,29 @@
       <button type="button" class="chip" data-q="openNow" aria-pressed="false">Open now</button>
       <button type="button" class="chip" id="nearBtn" aria-pressed="false">&#9678; Walks near me</button>
     </div>
-    <details class="more" id="moreF"><summary id="moreSum">More filters</summary>
+  </div>
+  <p class="mapnote" id="nearMsg" role="status" aria-live="polite" style="margin:0 0 12px"></p>
+  <noscript>This page needs JavaScript to show the walks.</noscript>
+  <div class="actions">
+    <details class="more" id="moreF"><summary id="moreSum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span class="lbl">More filters</span><span class="caret" aria-hidden="true"></span></summary>
       <div class="tools">
         <select id="region" aria-label="Region"><option value="">All regions</option></select>
         <select id="grade" aria-label="Difficulty"><option value="">Any difficulty</option><option>Easy</option><option>Moderate</option><option>Hard</option><option>Very Hard</option></select>
         <select id="dist" aria-label="Distance"><option value="">Any distance</option><option value="s">Under 5 km</option><option value="m">5 to 10 km</option><option value="l">10 to 20 km</option><option value="xl">Over 20 km</option></select>
-        <select id="sort" aria-label="Sort order"><option value="region">Group by region</option><option value="status">Worst status first</option><option value="rating">Highest rated</option><option value="near" disabled>Nearest first</option></select>
+        <select id="sort" aria-label="Sort order"><option value="region">Group by region</option><option value="status">Worst status first</option><option value="rating">Richard&rsquo;s rating, highest first</option><option value="near" disabled>Nearest first</option></select>
       </div>
     </details>
-  </div>
-  <p class="mapnote" id="nearMsg" role="status" aria-live="polite" style="margin:0 0 12px"></p>
-  <noscript>This page needs JavaScript to show the walks.</noscript>
-  <details class="mapd" id="mapd"><summary>Show the map</summary>
+  <details class="mapd" id="mapd"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/></svg><span class="lbl">Show map</span><span class="caret" aria-hidden="true"></span></summary>
     <div class="mapwrap" id="mapwrap"><div id="map" role="region" aria-label="Map of the walks, showing approximate trailhead locations"></div>
     <p class="mapnote">Pins show approximate trailheads, coloured by today&rsquo;s status. Use the official park map to navigate. Click the map to turn on scroll zoom.</p></div>
   </details>
+  </div>
   <div class="findbar" id="findbar">
     <div class="chips" id="statusChips" role="group" aria-label="Filter by status"></div>
     <div class="resline"><span id="count" aria-live="polite"></span><button type="button" class="lnk" id="clearBtn" hidden>Clear filters</button><span class="sp"></span>
       <div class="seg" role="group" aria-label="How to list the walks"><button type="button" data-view="compact" aria-pressed="true">Compact</button><button type="button" data-view="detail" aria-pressed="false">Detailed</button></div></div>
   </div>
+  <p class="legend" id="legend"><b>&#9733;</b> Stars are Richard&rsquo;s own rating, for walks he has done. Walkers&rsquo; ratings show once a walk has 5 votes.</p>
   <div id="list"></div>
 </main>
 
@@ -386,12 +402,12 @@ const myVote = (id) => { try { return Number(localStorage.getItem('walkon.v.' + 
 const setMyVote = (id, n) => { try { localStorage.setItem('walkon.v.' + id, String(n)); } catch (e) {} };
 const starRow = (n) => `<span class="st" aria-hidden="true">${'&#9733;'.repeat(Math.round(n))}<span class="off">${'&#9733;'.repeat(5 - Math.round(n))}</span></span>`;
 function ratesHtml(w) {
-  const mine = w.rating ? `<span class="rt" aria-label="Richard&rsquo;s rating: ${w.rating} out of 5">${starRow(w.rating)} <span class="who">Richard</span></span>` : '';
+  const mine = w.rating ? `<span class="rt" aria-label="Richard&rsquo;s rating: ${w.rating} out of 5">${starRow(w.rating)} <span class="who">Richard&rsquo;s rating</span></span>` : '';
   let walkers = '';
   if (community) {
     const c = community[w.id];
     walkers = c && c.n >= MIN_VOTES
-      ? `<span class="rt" aria-label="Walkers&rsquo; rating: ${c.avg.toFixed(1)} out of 5 from ${c.n} votes">${starRow(c.avg)} <b>${c.avg.toFixed(1)}</b> <span class="who">walkers (${c.n})</span></span>`
+      ? `<span class="rt" aria-label="Walkers&rsquo; rating: ${c.avg.toFixed(1)} out of 5 from ${c.n} votes">${starRow(c.avg)} <b>${c.avg.toFixed(1)}</b> <span class="who">Walkers&rsquo; rating (${c.n})</span></span>`
       : '';
   }
   const btn = rateBtnHtml(w);
@@ -519,11 +535,11 @@ function rowHtml(w) {
   const dk = nearKm(w);
   const meta = [w.park, km, w.grade, w.type === 'multi' ? 'Multi-day' : '', dk != null ? `about ${fmtKm(dk)} km away` : ''].filter(Boolean).join(' \u00b7 ');
   const open = openRows.has(w.id);
-  const stars = w.rating ? `<span class="rstars" role="img" aria-label="Richard\u2019s rating: ${w.rating} out of 5">${'\u2605'.repeat(w.rating)}</span>` : '<span></span>';
+  const stars = w.rating ? `<span class="rstars" role="img" aria-label="Richard\u2019s rating: ${w.rating} out of 5"><b>${'\u2605'.repeat(w.rating)}</b><small>Richard\u2019s rating</small></span>` : '<span></span>';
   return `<div class="row" id="walk-${esc(w.id)}" style="border-left-color:${BAR[w.status] || '#8A949C'}">
     <button type="button" class="rowhead" aria-expanded="${open}" aria-controls="rb-${esc(w.id)}">
       <span class="badge" style="background:${BAR[w.status] || '#5F6B73'};color:${STAT_INK[w.status] || '#fff'}">${STAT_ICON[w.status] || ''}${esc(w.status)}</span>
-      <span class="rt"><span class="rname">${esc(w.name)}${w.tier === 1 ? '<i>Iconic</i>' : ''}</span><span class="rmeta">${esc(meta)}</span></span>
+      <span class="rt"><span class="rname">${esc(w.name)}${w.tier === 1 ? '<i>Iconic</i>' : ''}</span><span class="rmeta">${esc(meta)}</span>${w.status !== 'Open' && w.reason ? `<span class="rreason">${esc(w.reason)}</span>` : ''}</span>
       ${stars}<span class="chev" aria-hidden="true"></span>
     </button>
     <div class="rowbody" id="rb-${esc(w.id)}"${open ? '' : ' hidden'}>${cardHtml(w, true)}</div>
@@ -546,13 +562,14 @@ function render() {
   document.querySelectorAll('#quickChips [data-q]').forEach((b) => b.setAttribute('aria-pressed', String(state.quick.has(b.dataset.q))));
   document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === state.view)));
   const moreN = ['region', 'grade', 'dist'].filter((k) => state[k]).length;
-  $('moreSum').textContent = moreN ? `More filters (${moreN})` : 'More filters';
+  $('moreSum').querySelector('.lbl').textContent = moreN ? `More filters (${moreN})` : 'More filters';
   const active = !!(state.status || state.q.trim() || moreN || state.quick.size);
   $('count').textContent = `Showing ${list.length} of ${walks.length} walks`;
   $('clearBtn').hidden = !active;
   updateMap(list);
 
-  if (!list.length) { $('list').innerHTML = '<p class="empty">No walks match these filters. Try clearing one, or use Clear filters above.</p>'; return; }
+  if (!list.length) { $('list').innerHTML = '<p class="empty">No walks match these filters.</p><p><button type="button" class="chip" id="emptyClear">Clear filters</button></p>';
+    const ec = $('emptyClear'); if (ec) ec.onclick = () => $('clearBtn').click(); return; }
 
   if (state.sort === 'near' && state.near) {
     list = [...list].sort((a, b) => (nearKm(a) ?? 1e9) - (nearKm(b) ?? 1e9));
@@ -709,7 +726,7 @@ function buildControls() {
     body.hidden = !open; h.setAttribute('aria-expanded', String(open)); if (open) openRows.add(id); else openRows.delete(id);
   });
   $('mapd').addEventListener('toggle', () => { if ($('mapd').open && map) { map.invalidateSize(); updateMap(currentList); } });
-  $('mapd').addEventListener('toggle', () => { $('mapd').querySelector('summary').textContent = $('mapd').open ? 'Hide the map' : 'Show the map'; });
+  $('mapd').addEventListener('toggle', () => { $('mapd').querySelector('.lbl').textContent = $('mapd').open ? 'Hide map' : 'Show map'; });
   for (const id of ['region', 'grade', 'dist', 'sort']) $(id).addEventListener('change', (e) => { state[id] = e.target.value; if (id !== 'sort') track('filter_' + id, { value: e.target.value || 'any' }); render(); });
 }
 
