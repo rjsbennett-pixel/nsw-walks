@@ -176,6 +176,7 @@
   .steps div { border-top:2px solid var(--ink); padding-top:14px; }
   .steps .n { margin:0 0 8px; font:600 13px var(--mono); color:var(--sand); }
   .steps h3 { margin:0 0 6px; font:700 21px var(--display); } .steps p { margin:0; font-size:16px; line-height:1.6; color:var(--body); }
+  details.safety > summary { cursor:pointer; list-style:none; } details.safety > summary::-webkit-details-marker { display:none; } details.safety > summary .rd { display:none; color:var(--link); } details.safety > p { margin:8px 0 0; }
   .safety { margin:0 0 0; background:var(--card); border:1px solid var(--line); border-left:6px solid #B8651A; border-radius:2px; padding:12px 16px; font-size:15px; }
   .footband { position:relative; overflow:hidden; background:var(--band); border-top:1px solid var(--line); margin-top:0; } .footband .contours { position:absolute; inset:0; opacity:.22; pointer-events:none; } footer.wrap { position:relative; }
   footer.wrap { padding:40px 24px 56px; font-size:14px; line-height:1.6; color:var(--muted); }
@@ -212,9 +213,23 @@
     .chips { flex-wrap:nowrap; overflow-x:auto; padding-bottom:4px; } .chip { flex:0 0 auto; }
     .finder .chips.quick { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; } .finder .chips.quick::-webkit-scrollbar { display:none; } .finder .chips.quick .chip { flex:0 0 auto; }
     .findbar { padding:6px 0 6px; margin-bottom:10px; } .findbar .chips { margin-bottom:6px; } .resline { gap:8px; } .legend { font-size:12px; }
-    .rowhead { grid-template-columns:minmax(0,1fr) 20px; padding:10px 12px; } .rowhead .badge { grid-column:1 / 2; } .rowhead .rt { grid-column:1 / 2; } .rowhead .chev { grid-column:2; grid-row:1 / 4; }
-    .rstars { grid-column:1 / 2; } .resline { gap:10px; }
+    .rowhead { grid-template-columns:minmax(0,1fr) auto 20px; padding:10px 12px; } .rowhead .badge { grid-column:1; grid-row:1; } .rowhead .rt { grid-column:1 / 3; grid-row:2; } .rowhead .chev { grid-column:3; grid-row:1 / 3; }
+    .rstars { grid-column:2; grid-row:1; } .rstars small { display:none; } .resline { gap:10px; }
     #map { height:380px; }
+    /* mobile pass: short top, readable type, list sooner */
+    .hero { min-height:0; } .hero .grow { flex:0 0 28px; } .hero .copy { padding-bottom:54px; gap:14px; }
+    h1 { font-size:42px; } .lede { font-size:16px; line-height:1.5; } .eyebrow { display:none; }
+    .nav nav { font-size:14px; text-transform:none; letter-spacing:0; gap:16px; } .nav nav a { min-height:40px; }
+    .keylabel { font-size:14px; text-transform:none; letter-spacing:0; } .keybar .wrap { padding-top:14px; padding-bottom:16px; }
+    .listhead { margin:28px 0 8px; } .intro { display:none; }
+    details.safety > summary .rd { display:inline; } .safety { font-size:15px; padding:10px 14px; }
+    .finder { margin:12px 0 10px; } .finder #q { max-width:none; }
+    .finder > .quick { display:none; } #moreF .quick { display:flex; flex-wrap:wrap; overflow:visible; margin:12px 0 0; } #moreF .quick .chip { flex:0 0 auto; }
+    .actions { flex-wrap:nowrap; } .actions > details { flex:1 1 0; min-width:0; } .actions > details[open] { flex-basis:100%; } .actions { flex-wrap:wrap; } .actions > details > summary { width:100%; box-sizing:border-box; justify-content:center; }
+    .chip, .seg button, details.more > summary, details.mapd > summary, h3.region.rg > button, h3.region.rg > span.plain, .badge, .legend, .resline, .lnk, .jump .jl, .rmeta, .rstars small, .rname i { text-transform:none; letter-spacing:0; font-family:var(--text); }
+    .findbar .chip { font-size:14px; min-height:42px; } .seg button { font-size:14px; } .resline, .lnk { font-size:14px; } .legend { display:none; }
+    .badge { font-size:13px; } .rmeta { font-size:14px; } .rstars small { font-size:12px; } .rname { font-size:17px; } .rreason { font-size:14px; }
+    h3.region.rg > button, h3.region.rg > span.plain { font-size:16px; font-weight:700; } .jump [data-jump], .jump .jl { display:none; } .jump { margin:0; justify-content:flex-end; padding:0; min-height:36px; } h3.region.rg { margin-top:4px; }
     .bio { gap:28px; } .bio .tx p { font-size:16px; }
     .band img { height:300px; } .rec .box { padding:24px 20px; } .why { gap:28px; } .why .tx p { font-size:16px; }
   }
@@ -258,8 +273,8 @@
 
 <main class="wrap" id="walks">
   <h2 class="listhead">The walks</h2>
-  <p class="intro">Each status is read from the National Parks alert page for that walk. Filter by status, pick a quick filter, or search by name or park.</p>
-  <p class="safety"><strong>Check before you go.</strong> This page is a guide, not an official source. Alerts change quickly, and a walk shown as Open may not be. Always read the manager&rsquo;s own page and the weather forecast before you set out. The Bureau of Meteorology&rsquo;s <a href="https://www.bom.gov.au/nsw/warnings/" rel="noopener" target="_blank">NSW warnings</a> are the place to check for storms, fire weather and floods.</p>
+  <p class="intro" id="intro">Each status is read from the National Parks alert page for that walk. Filter by status, pick a quick filter, or search by name or park.</p>
+  <details class="safety" id="safety"><summary><strong>Check before you go.</strong> A guide, not an official source. Alerts change quickly<span class="rd"> &middot; <u>Read more</u></span></summary><p>A walk shown as Open may not be. Always read the manager&rsquo;s own page and the weather forecast before you set out. The Bureau of Meteorology&rsquo;s <a href="https://www.bom.gov.au/nsw/warnings/" rel="noopener" target="_blank">NSW warnings</a> are the place to check for storms, fire weather and floods.</p></details>
   <div class="finder">
     <input type="search" id="q" placeholder="Search walks or parks" aria-label="Search walks or parks">
     <div class="chips quick" id="quickChips" role="group" aria-label="Quick filters">
@@ -572,7 +587,7 @@ const listHtml = (arr) => state.view === 'compact' ? `<div class="rows">${arr.ma
 function inDist(k, d) { if (k == null) return false; return d === 's' ? k < 5 : d === 'm' ? k >= 5 && k < 10 : d === 'l' ? k >= 10 && k < 20 : k >= 20; }
 function render() {
   const { walks } = state.data;
-  if (!foldInit) { foldInit = true; if (window.innerWidth < 720) walks.forEach((w) => collapsed.add(w.region)); }   // phones start with the regions folded, so the first screen is a short summary
+  if (!foldInit) { foldInit = true; if (window.innerWidth < 720) { const first = REGION_ORDER.find((r) => walks.some((w) => w.region === r)); walks.forEach((w) => { if (w.region !== first) collapsed.add(w.region); }); } }   // phones start with the regions folded, so the first screen is a short summary
   const q = state.q.trim().toLowerCase();
   let list = walks.filter((w) =>
     (!state.status || w.status === state.status) &&
@@ -585,8 +600,10 @@ function render() {
   document.querySelectorAll('#statusChips .chip').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.s || '') === state.status)));
   document.querySelectorAll('#quickChips [data-q]').forEach((b) => b.setAttribute('aria-pressed', String(state.quick.has(b.dataset.q))));
   document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === state.view)));
-  const moreN = ['region', 'grade', 'dist'].filter((k) => state[k]).length;
-  $('moreSum').querySelector('.lbl').textContent = moreN ? `More filters (${moreN})` : 'More filters';
+  const phone = window.innerWidth < 720;
+  const moreN = ['region', 'grade', 'dist'].filter((k) => state[k]).length + (phone ? state.quick.size : 0);
+  const mlabel = phone ? 'Filters' : 'More filters';
+  $('moreSum').querySelector('.lbl').textContent = moreN ? `${mlabel} (${moreN})` : mlabel;
   const active = !!(state.status || state.q.trim() || moreN || state.quick.size);
   $('count').textContent = `Showing ${list.length} of ${walks.length} walks`;
   $('clearBtn').hidden = !active;
@@ -770,6 +787,7 @@ function buildControls() {
     const id = h.closest('.row').id.replace(/^walk-/, ''), body = $('rb-' + id), open = body.hidden;
     body.hidden = !open; h.setAttribute('aria-expanded', String(open)); if (open) openRows.add(id); else openRows.delete(id);
   });
+  if (window.innerWidth < 720) $('moreF').appendChild($('quickChips')); else $('safety').open = true;
   $('mapd').addEventListener('toggle', () => { if ($('mapd').open && map) { map.invalidateSize(); updateMap(currentList); } });
   $('mapd').addEventListener('toggle', () => { $('mapd').querySelector('.lbl').textContent = $('mapd').open ? 'Hide map' : 'Show map'; });
   for (const id of ['region', 'grade', 'dist', 'sort']) $(id).addEventListener('change', (e) => { state[id] = e.target.value; if (id !== 'sort') track('filter_' + id, { value: e.target.value || 'any' }); render(); });
