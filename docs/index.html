@@ -405,7 +405,7 @@ const REGION_ORDER = ['Blue Mountains', 'Sydney', 'Central Coast and Hunter', 'S
 const SCOPE = { walk: 'Names this walk', section: 'Names a section', trailhead: 'Names the trailhead', park: 'Park-wide, context only', nearby: 'Nearby, context only' };
 
 // Switches. Leave empty until each service is set up.
-const GA_ID = '';            // GA4 measurement ID, for example 'G-XXXXXXXXXX'
+const GA_ID = 'G-MK1G2MWRHG';            // GA4 measurement ID, for example 'G-XXXXXXXXXX'
 const RECOMMEND_URL = 'https://script.google.com/macros/s/AKfycbxauf0ShcWXrcFDT_x2BA9PbweAn651rVY9Xuowcn-PeoK1-e3NRfcD5YbVklvHJD-g/exec';    // Apps Script web app address that receives recommendations
 function track(name, params) { try { if (window.gtag) window.gtag('event', name, params || {}); } catch (e) {} }
 if (GA_ID) {
