@@ -17,6 +17,7 @@ concurrency:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   refresh:
@@ -68,3 +69,12 @@ jobs:
             git commit -m "Daily refresh $(date -u +%Y-%m-%d)"
             git push
           fi
+
+      - name: Tell the owner if the run failed
+        if: failure() && github.event.inputs.only == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create \
+            --title "Daily refresh failed on $(date -u +%Y-%m-%d)" \
+            --body "The daily refresh did not finish, so the status on walkon.au may be out of date. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
