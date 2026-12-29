@@ -738,9 +738,9 @@
           ]
         }
       ],
-      "lat": -34.0848,
-      "lng": 151.0074,
-      "locConf": "low",
+      "lat": -34.0889,
+      "lng": 151.0082,
+      "locConf": "high",
       "rating": 3,
       "distanceKind": "return"
     },
@@ -848,9 +848,9 @@
           ]
         }
       ],
-      "lat": -32.783,
-      "lng": 152.075,
-      "locConf": "low",
+      "lat": -32.7186,
+      "lng": 152.1827,
+      "locConf": "high",
       "distanceKind": "one-way"
     },
     {
@@ -1297,9 +1297,9 @@
           ]
         }
       ],
-      "lat": -28.372,
-      "lng": 153.087,
-      "locConf": "low",
+      "lat": -28.3774,
+      "lng": 153.0974,
+      "locConf": "high",
       "distanceKind": "one-way"
     },
     {
@@ -1336,9 +1336,9 @@
           ]
         }
       ],
-      "lat": -28.632,
-      "lng": 153.318,
-      "locConf": "low"
+      "lat": -28.4728,
+      "lng": 153.3782,
+      "locConf": "high"
     },
     {
       "id": "green-gully",
@@ -1372,9 +1372,9 @@
           ]
         }
       ],
-      "lat": -31.019,
-      "lng": 152.096,
-      "locConf": "low",
+      "lat": -31.1074,
+      "lng": 152.2282,
+      "locConf": "high",
       "distanceKind": "loop"
     },
     {
