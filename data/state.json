@@ -19,7 +19,7 @@
         ]
       },
       "extractedAt": "2026-12-28T19:42:36.485Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "national-pass#0": {
       "hash": "64415c9039fbcb00",
@@ -50,7 +50,7 @@
         ]
       },
       "extractedAt": "2026-12-28T19:42:36.485Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "grand-cliff-top#0": {
       "hash": "cc6b5e86de9c7902",
@@ -71,10 +71,10 @@
         ]
       },
       "extractedAt": "2026-12-28T19:42:36.485Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "six-foot-track#0": {
-      "hash": "c17bd3b9dd9f97d3",
+      "hash": "fa5aa8c7ace7b247",
       "extraction": {
         "page_readable": true,
         "page_header_status": "Some parts closed",
@@ -83,16 +83,36 @@
             "title": "Closure due to construction works",
             "scope": "walk",
             "severity": "part_closed",
-            "summary": "Some parts of Six Foot track, from the boundary to the Jenolan Caves Karst Conservation Reserve, are closed for construction works; walkers should not enter that section.",
-            "quote": "Closure due to construction works Details Where: Some parts of Six Foot track ( see on map ) . Only applies to: The boundary to the Jenolan Caves Karst Conservation Reserve .",
+            "summary": "Part of Six Foot track, from the boundary to the Jenolan Caves Karst Conservation Reserve, is closed for construction works; walkers should avoid this section.",
+            "quote": "Where: Some parts of Six Foot track ( see on map ) . Only applies to: The boundary to the Jenolan Caves Karst Conservation Reserve .",
             "start_date": "2026-10-18",
             "end_date": null,
+            "confidence": "high"
+          },
+          {
+            "title": "NPWS fire ban",
+            "scope": "park",
+            "severity": "info",
+            "summary": "A total fire ban applies to parts of Abercrombie Karst and other listed reserves, not specifically to the Six Foot Track; it is listed under a multi-park entry.",
+            "quote": "When: Sat 10 Oct 2026, 5:44 PM to Wed 31 Mar 2027, 11:58 PM (estimated end date)",
+            "start_date": "2026-10-10",
+            "end_date": "2027-03-31",
+            "confidence": "low"
+          },
+          {
+            "title": "NPWS fire ban",
+            "scope": "park",
+            "severity": "info",
+            "summary": "A fire ban applies to all of Blue Mountains National Park, which includes the Six Foot Track area; no campfires or fires are permitted.",
+            "quote": "Where: All parts of Blue Mountains National Park ( see on map ) . When: Thu 8 Oct 2026, 12:13 PM to Wed 31 Mar 2027, 11:59 PM",
+            "start_date": "2026-10-08",
+            "end_date": "2027-03-31",
             "confidence": "medium"
           }
         ]
       },
-      "extractedAt": "2026-12-29T19:43:33.087Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "extractedAt": "2026-12-30T23:43:57.152Z",
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "wentworth-pass#0": {
       "hash": "ad73a2a7418b2be2",
@@ -123,7 +143,7 @@
         ]
       },
       "extractedAt": "2026-12-28T19:42:36.485Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "federal-pass#0": {
       "hash": "e4cfea93569b4036",
@@ -144,7 +164,7 @@
         "page_readable": true
       },
       "extractedAt": "2026-12-28T19:42:36.485Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "blue-gum-forest#0": {
       "hash": "72e9d5e8cb79d562",
@@ -165,10 +185,10 @@
         ]
       },
       "extractedAt": "2026-12-28T19:42:36.485Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "mount-solitary#0": {
-      "hash": "5375ac098cfaccc9",
+      "hash": "59a74305dc05f5e4",
       "extraction": {
         "page_readable": true,
         "page_header_status": "Open · Read these alerts",
@@ -177,47 +197,37 @@
             "title": "Notice - damaged areas",
             "scope": "walk",
             "severity": "caution",
-            "summary": "Some parts of the Mount Solitary walking track, including Golden Stairs walking track, Narrow Neck trail and others, are damaged; walkers should take care in those areas.",
-            "quote": "Notice - damaged areas Details Where: Some parts of ( see on map ) .",
-            "confidence": "high",
+            "summary": "Some parts of the Mount Solitary walking track, including Golden Stairs walking track and Narrow Neck trail, are damaged; walkers should take care in those areas.",
+            "quote": "Mount Solitary walking track Open Notice - damaged areas Details Where: Some parts of ( see on map ) .",
+            "confidence": "medium",
             "start_date": "2026-11-02",
             "end_date": null
           }
         ]
       },
-      "extractedAt": "2026-12-29T19:43:33.087Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "extractedAt": "2026-12-30T23:43:57.152Z",
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "ruined-castle#0": {
-      "hash": "a4fece5aa77e19aa",
+      "hash": "0b04842e324217b3",
       "extraction": {
         "page_readable": true,
-        "page_header_status": "Open",
+        "page_header_status": "Open · Read these alerts",
         "alerts": [
           {
             "title": "Notice - damaged areas",
             "scope": "walk",
             "severity": "caution",
-            "summary": "Some parts of the Ruined Castle walking track (listed alongside Golden Stairs, Mount Solitary and Narrow Neck trail) are damaged; take care in those areas.",
-            "quote": "Notice - damaged areas Details Where: Some parts of ( see on map ) . Golden Stairs walking track Mount Solitary walking track Narrow Neck trail + 1 more",
+            "summary": "Some parts of the Ruined Castle walking track, including the Golden Stairs, Mount Solitary and Narrow Neck sections, are damaged; walkers should take care in those areas.",
+            "quote": "Ruined Castle walking track Open Notice - damaged areas Details Where: Some parts of ( see on map ) .",
             "start_date": "2026-11-02",
             "end_date": null,
             "confidence": "medium"
-          },
-          {
-            "title": "NPWS fire ban",
-            "scope": "park",
-            "severity": "info",
-            "summary": "A fire ban applies to all parts of Blue Mountains National Park until 31 March 2027; no fires are permitted.",
-            "quote": "NPWS fire ban Details Where: All parts of Blue Mountains National Park",
-            "start_date": "2026-10-08",
-            "end_date": "2027-03-31",
-            "confidence": "high"
           }
         ]
       },
-      "extractedAt": "2026-12-28T19:42:36.485Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "extractedAt": "2026-12-30T23:43:57.152Z",
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "prince-henry-cliff-walk#0": {
       "hash": "1b0d66625177af66",
@@ -248,7 +258,7 @@
         "page_readable": true
       },
       "extractedAt": "2026-12-29T19:43:33.087Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "overcliff-undercliff#0": {
       "hash": "92c158a8a9fd7773",
@@ -269,7 +279,7 @@
         ]
       },
       "extractedAt": "2026-12-28T19:42:36.485Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "govetts-leap-evans#0": {
       "hash": "d98dc041d20b3033",
@@ -290,10 +300,10 @@
         ]
       },
       "extractedAt": "2026-12-28T19:42:36.485Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "spit-to-manly#0": {
-      "hash": "ad502eb5677ab18e",
+      "hash": "ddbb54bfd709092a",
       "extraction": {
         "page_readable": true,
         "page_header_status": "Open · Read these alerts",
@@ -302,109 +312,79 @@
             "title": "Notice - ground baiting (1080 poison)",
             "scope": "walk",
             "severity": "info",
-            "summary": "Ground baiting with 1080 poison is noticed for some parts of Sydney Harbour National Park, listed under the Manly Scenic Walkway entry; walkers should take care near baiting areas.",
+            "summary": "Ground baiting with 1080 poison notice for some parts of Sydney Harbour National Park listed under the Manly Scenic Walkway entry; walkers should take care and heed signage.",
             "quote": "Notice - ground baiting (1080 poison) Where: Some parts of Sydney Harbour National Park",
-            "confidence": "medium",
             "start_date": "2026-10-14",
-            "end_date": "2027-02-01"
+            "end_date": "2027-02-01",
+            "confidence": "low"
           },
           {
-            "title": "Upcoming notice in 32 days - ground baiting (1080 poison)",
+            "title": "Upcoming notice in 31 days - ground baiting (1080 poison)",
             "scope": "walk",
             "severity": "info",
-            "summary": "A further 1080 ground baiting notice for some parts of Sydney Harbour National Park is scheduled to begin later, listed under the Manly Scenic Walkway entry.",
-            "quote": "Upcoming notice in 32 days - ground baiting (1080 poison) Where: Some parts of Sydney Harbour National Park",
-            "confidence": "medium",
+            "summary": "Further ground baiting (1080 poison) notice for some parts of Sydney Harbour National Park, listed under the Manly Scenic Walkway entry.",
+            "quote": "Upcoming notice in 31 days - ground baiting (1080 poison) Where: Some parts of Sydney Harbour National Park",
             "start_date": "2027-01-31",
-            "end_date": "2027-08-01"
-          },
-          {
-            "title": "Notice - conservation and heritage works (Georges Head, Harbour Bridge to The Spit Bridge walking track, Middle Head)",
-            "scope": "section",
-            "severity": "caution",
-            "summary": "Conservation and heritage works affect the Harbour Bridge to The Spit Bridge walking track, which is part of this walk's route; expect works and possible access restrictions until the review date.",
-            "quote": "Notice - conservation and heritage works Details Where: All parts of Georges Head , Harbour Bridge to The Spit Bridge walking track",
-            "confidence": "medium",
-            "start_date": "2026-10-12",
-            "end_date": "2026-12-22"
+            "end_date": "2027-08-01",
+            "confidence": "low"
           },
           {
             "title": "Closure due to fire damage",
             "scope": "park",
             "severity": "caution",
-            "summary": "Some parts of Sydney Harbour National Park are closed due to fire damage, with a review due 18 Nov 2026; this is a park-wide closure that may or may not include this walk's sections, so check before walking.",
+            "summary": "Closure due to fire damage applies to some parts of Sydney Harbour National Park, not specifically named to this walk; check the park for affected sections before walking.",
             "quote": "Closure due to fire damage Where: Some parts of Sydney Harbour National Park",
-            "confidence": "low",
             "start_date": "2026-10-13",
-            "end_date": null
-          },
-          {
-            "title": "Upcoming closure tomorrow due to public event (Bottle and Glass Point, Hermitage Foreshore track)",
-            "scope": "nearby",
-            "severity": "info",
-            "summary": "A public event closure at Bottle and Glass Point and Hermitage Foreshore track is due 31 Dec 2026 to 1 Jan 2027, not on this walk's route.",
-            "quote": "Upcoming closure tomorrow due to public event Where: All parts of ( see on map ) . Bottle and Glass Point",
-            "confidence": "low",
-            "start_date": "2026-12-31",
-            "end_date": "2027-01-01"
-          },
-          {
-            "title": "Closure due to public event (Goat Island)",
-            "scope": "nearby",
-            "severity": "info",
-            "summary": "Goat Island is closed for a public event 30 Dec 2026 to 3 Jan 2027; this is not on the walk's route.",
-            "quote": "Goat Island Closure due to public event Where: All parts of Goat Island",
-            "confidence": "low",
-            "start_date": "2026-12-30",
-            "end_date": "2027-01-03"
-          },
-          {
-            "title": "Notice - construction works (South Head Military Structures)",
-            "scope": "nearby",
-            "severity": "info",
-            "summary": "Construction works for South Head Military Structures are underway, which is not on this walk's route.",
-            "quote": "Only applies to: South Head Military Structures repair and safety works.",
-            "confidence": "low",
-            "start_date": "2026-11-10",
-            "end_date": "2027-02-26"
+            "end_date": null,
+            "confidence": "low"
           }
         ]
       },
-      "extractedAt": "2026-12-29T19:43:33.087Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "extractedAt": "2026-12-30T23:43:57.152Z",
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "barrenjoey#0": {
-      "hash": "562f2de0357f7b29",
+      "hash": "eb308a06ce8c2e3b",
       "extraction": {
-        "page_readable": true,
-        "page_header_status": "Open · Read these alerts",
         "alerts": [
           {
             "title": "Notice - ground baiting (1080 poison)",
             "scope": "park",
             "severity": "info",
-            "summary": "Ground baiting with 1080 poison applies to all parts of Ku-ring-gai Chase National Park until 1 Feb 2027; walkers should take care around baiting areas and follow signage.",
+            "summary": "Ground baiting with 1080 poison applies to all parts of Ku-ring-gai Chase National Park, including this area; take care around baits and keep pets under control.",
             "quote": "Notice - ground baiting (1080 poison) Details Where: All parts of Ku-ring-gai Chase National Park",
-            "confidence": "medium",
+            "confidence": "high",
             "start_date": "2026-10-13",
             "end_date": "2027-02-01"
+          },
+          {
+            "title": "NPWS fire ban",
+            "scope": "nearby",
+            "severity": "info",
+            "summary": "A fire ban listed for other places (Appletree Aboriginal Area, Belford and Dharug National Parks and more) does not name this walk.",
+            "quote": "NPWS fire ban Details Where: All parts of ( see on map ) .",
+            "confidence": "medium",
+            "start_date": "2026-10-09",
+            "end_date": "2027-03-31"
           }
-        ]
+        ],
+        "page_header_status": "Open",
+        "page_readable": true
       },
-      "extractedAt": "2026-12-29T19:43:33.087Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "extractedAt": "2026-12-30T23:43:57.152Z",
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "great-north-walk#0": {
-      "hash": "c2c461a001db4406",
+      "hash": "23c13a80e0bddb27",
       "extraction": {
         "page_readable": true,
-        "page_header_status": "Open · Read these alerts",
+        "page_header_status": "Open",
         "alerts": [
           {
             "title": "Notice - change of opening hours",
             "scope": "park",
             "severity": "info",
-            "summary": "Some parts of Lane Cove National Park have changed opening hours; check the park notice for details on which areas are affected.",
+            "summary": "Opening hours change for some parts of Lane Cove National Park; check current hours before walking.",
             "quote": "Notice - change of opening hours Details Where: Some parts of Lane Cove National Park",
             "start_date": "2026-10-13",
             "end_date": null,
@@ -414,80 +394,130 @@
             "title": "Notice - ground baiting (1080 poison)",
             "scope": "park",
             "severity": "caution",
-            "summary": "Ground baiting with 1080 poison covers all parts of Lane Cove National Park; walkers should take care, keep pets and dogs away from bait, and be aware of the risk.",
-            "quote": "Notice - ground baiting (1080 poison) Details Where: All parts of Lane Cove National Park",
+            "summary": "1080 poison ground baiting applies to all parts of Lane Cove National Park until 1 Feb 2027; take care around baits and check for signage.",
+            "quote": "Notice - ground baiting (1080 poison) Where: All parts of Lane Cove National Park",
             "start_date": "2026-10-13",
             "end_date": "2027-02-01",
             "confidence": "high"
           },
           {
-            "title": "Upcoming notice in 32 days - ground baiting (1080 poison)",
+            "title": "Upcoming notice in 31 days - ground baiting (1080 poison)",
             "scope": "park",
             "severity": "caution",
-            "summary": "A further 1080 ground baiting notice covers all parts of Lane Cove National Park from 31 January 2027 until 1 August 2027; take care and keep dogs away from bait.",
-            "quote": "Upcoming notice in 32 days - ground baiting (1080 poison) Where: All parts of Lane Cove National Park",
+            "summary": "A further 1080 poison ground baiting notice covers all parts of Lane Cove National Park from 31 Jan 2027 to 1 Aug 2027; take care around baits.",
+            "quote": "Upcoming notice in 31 days - ground baiting (1080 poison) Where: All parts of Lane Cove National Park",
             "start_date": "2027-01-31",
             "end_date": "2027-08-01",
             "confidence": "high"
           },
           {
-            "title": "Closure due to park management operations",
+            "title": "Closure due to park management operations (Sugarloaf carpark)",
             "scope": "trailhead",
             "severity": "info",
-            "summary": "Sugarloaf carpark in Lane Cove National Park is closed for park management operations until the review on 17 March 2027; this is a car park access point and does not close the walking track.",
+            "summary": "Sugarloaf carpark in Lane Cove National Park is closed for park management operations; walkers starting there should plan alternative access.",
             "quote": "Closure due to park management operations Details Where: Some parts of Lane Cove National Park. Only applies to: Sugarloaf carpark",
             "start_date": "2026-10-09",
-            "end_date": null,
+            "end_date": "2027-03-17",
             "confidence": "medium"
           }
         ]
       },
-      "extractedAt": "2026-12-29T19:43:33.087Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "extractedAt": "2026-12-30T23:43:57.152Z",
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "great-north-walk#1": {
-      "hash": "48957b6462136362",
+      "hash": "9e14e686a9847a2e",
       "extraction": {
         "page_readable": true,
-        "page_header_status": "Open",
+        "page_header_status": "Open · Read these alerts",
         "alerts": [
           {
             "title": "Notice - ground baiting (1080 poison)",
             "scope": "park",
             "severity": "info",
-            "summary": "Ground baiting with 1080 poison applies to all parts of Ku-ring-gai Chase National Park from 13 Oct 2026 to 1 Feb 2027; walkers should take care near baiting areas and heed signage.",
+            "summary": "Ground baiting with 1080 poison applies to all parts of Ku-ring-gai Chase National Park until 1 Feb 2027; walkers should take care and heed signage.",
             "quote": "Where: All parts of Ku-ring-gai Chase National Park. When: Tue 13 Oct 2026, 1:24 PM to Mon 1 Feb 2027, 11:59 PM",
-            "confidence": "medium",
             "start_date": "2026-10-13",
-            "end_date": "2027-02-01"
+            "end_date": "2027-02-01",
+            "confidence": "medium"
           },
           {
-            "title": "Upcoming notice in 32 days - ground baiting (1080 poison)",
+            "title": "Upcoming notice in 31 days - ground baiting (1080 poison)",
             "scope": "park",
             "severity": "info",
-            "summary": "A further 1080 ground baiting notice covers all of Ku-ring-gai Chase National Park from 31 Jan 2027 to 1 Aug 2027; it does not name this walk specifically.",
-            "quote": "Upcoming notice in 32 days - ground baiting (1080 poison) Where: All parts of Ku-ring-gai Chase National Park",
-            "confidence": "medium",
+            "summary": "A further 1080 ground baiting notice for all of Ku-ring-gai Chase National Park is due to start 31 Jan 2027 and run to 1 Aug 2027.",
+            "quote": "Upcoming notice in 31 days - ground baiting (1080 poison) Where: All parts of Ku-ring-gai Chase National Park",
             "start_date": "2027-01-31",
-            "end_date": "2027-08-01"
+            "end_date": "2027-08-01",
+            "confidence": "medium"
+          },
+          {
+            "title": "Closure due to landslide or rockfall risk",
+            "scope": "nearby",
+            "severity": "caution",
+            "summary": "Berowra track to Apple Tree Bay is partly closed from Apple Tree Bay to the Mount Kuring-gai access track due to landslide or rockfall risk; this is a separate track, not the Great North Walk.",
+            "quote": "Only applies to: From Apple Tree Bay to the Mount Kuring-gai access track.",
+            "start_date": "2026-10-09",
+            "end_date": "2027-03-31",
+            "confidence": "low"
           },
           {
             "title": "Safety warning - pollution event",
             "scope": "section",
             "severity": "caution",
-            "summary": "A pollution event safety warning applies to the Great North Walk in Berowra Valley National Park and Brisbane Water National Park; walkers should check conditions and heed warnings, as the warning is under review from mid-January 2027.",
-            "quote": "Safety warning - pollution event. Where: All parts of Great North walk - Berowra Valley National Park, Lyrebird Gully circuit and Place of Winds interpretive trail",
-            "confidence": "low",
+            "summary": "A pollution safety warning applies to Great North Walk - Berowra Valley National Park, Lyrebird Gully circuit and Place of Winds trail, and will be reviewed on 14 Jan 2027; walkers should check before going and avoid contact with water.",
+            "quote": "Safety warning - pollution event. Where: All parts of Great North walk - Berowra Valley National Park",
             "start_date": "2026-10-12",
-            "end_date": null
+            "end_date": null,
+            "confidence": "low"
+          },
+          {
+            "title": "Safety warning - pollution event",
+            "scope": "nearby",
+            "severity": "caution",
+            "summary": "A pollution safety warning applies to Great North Walk - Brisbane Water National Park, which is outside Ku-ring-gai Chase but on the full route; it will be reviewed on 28 Jan 2027.",
+            "quote": "Where: All parts of Great North walk - Brisbane Water National Park",
+            "start_date": "2026-10-08",
+            "end_date": null,
+            "confidence": "low"
+          },
+          {
+            "title": "Permanent closure due to threatened species conservation",
+            "scope": "nearby",
+            "severity": "info",
+            "summary": "Permanent closure applies only to the unauthorised Muppet Track in Terrey Hills, not to the Great North Walk.",
+            "quote": "Only applies to: The unauthorised Muppet Track in Terrey Hills.",
+            "start_date": "2026-10-13",
+            "end_date": null,
+            "confidence": "high"
+          },
+          {
+            "title": "Permanent closure due to high-risk location",
+            "scope": "park",
+            "severity": "info",
+            "summary": "No parking is permitted in certain areas of Ku-ring-gai Chase National Park; this does not close walking tracks.",
+            "quote": "Permanent closure due to high-risk location. Only applies to: No parking in these areas",
+            "start_date": "2026-10-13",
+            "end_date": null,
+            "confidence": "medium"
+          },
+          {
+            "title": "Closure due to safety risk",
+            "scope": "nearby",
+            "severity": "info",
+            "summary": "Kalkari Lookout is closed for safety risk until 31 Jul 2027; this lookout is not on the Great North Walk route.",
+            "quote": "Only applies to: Kalkari Lookout",
+            "start_date": "2026-10-09",
+            "end_date": "2027-07-31",
+            "confidence": "low"
           }
         ]
       },
-      "extractedAt": "2026-12-29T19:43:33.087Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "extractedAt": "2026-12-30T23:43:57.152Z",
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "great-north-walk#2": {
-      "hash": "82b3e9ce0f7ed4a4",
+      "hash": "3f70a291fbcfa309",
       "extraction": {
         "page_readable": true,
         "page_header_status": "Open",
@@ -496,7 +526,7 @@
             "title": "Safety warning - pollution event",
             "scope": "walk",
             "severity": "caution",
-            "summary": "A pollution event affects all parts of the Great North Walk in Brisbane Water National Park; walkers should take care and check the alert for details before going.",
+            "summary": "A pollution event affects all parts of Great North walk - Brisbane Water National Park; walkers should take care and check current conditions before going.",
             "quote": "Safety warning - pollution event Details Where: All parts of Great North walk - Brisbane Water National Park",
             "confidence": "high",
             "start_date": "2026-10-08",
@@ -504,8 +534,8 @@
           }
         ]
       },
-      "extractedAt": "2026-12-29T19:43:33.087Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "extractedAt": "2026-12-30T23:43:57.152Z",
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "gnw-kuringgai#0": {
       "hash": "2f74630dfe972745",
@@ -549,7 +579,7 @@
       "lastGoodAt": "2026-12-26T19:29:43.322Z"
     },
     "sphinx-bobbin#0": {
-      "hash": "f1120bc557b89ee1",
+      "hash": "7a7c14461e989e13",
       "extraction": {
         "page_readable": true,
         "page_header_status": "Open",
@@ -558,26 +588,26 @@
             "title": "Notice - ground baiting (1080 poison)",
             "scope": "park",
             "severity": "info",
-            "summary": "Ground baiting with 1080 poison applies to all parts of Ku-ring-gai Chase National Park until 1 Feb 2027; this is a general park notice, not a closure of this walk.",
+            "summary": "Ground baiting with 1080 poison applies to all parts of Ku-ring-gai Chase National Park until 1 Feb 2027; walkers should be aware of the baiting notice but the walk itself is not closed.",
             "quote": "Where: All parts of Ku-ring-gai Chase National Park. When: Tue 13 Oct 2026, 1:24 PM to Mon 1 Feb 2027, 11:59 PM",
             "confidence": "medium",
             "start_date": "2026-10-13",
             "end_date": "2027-02-01"
           },
           {
-            "title": "Upcoming notice in 32 days - ground baiting (1080 poison)",
+            "title": "Upcoming notice in 31 days - ground baiting (1080 poison)",
             "scope": "park",
             "severity": "info",
-            "summary": "A further 1080 ground baiting notice for all parts of Ku-ring-gai Chase National Park is due from 31 Jan 2027 to 1 Aug 2027.",
-            "quote": "Upcoming notice in 32 days - ground baiting (1080 poison) Where: All parts of Ku-ring-gai Chase National Park",
+            "summary": "A further 1080 ground baiting notice for all parts of Ku-ring-gai Chase National Park is scheduled from 31 Jan 2027 to 1 Aug 2027.",
+            "quote": "Upcoming notice in 31 days - ground baiting (1080 poison) Where: All parts of Ku-ring-gai Chase National Park",
             "confidence": "medium",
             "start_date": "2027-01-31",
             "end_date": "2027-08-01"
           }
         ]
       },
-      "extractedAt": "2026-12-29T19:43:33.087Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "extractedAt": "2026-12-30T23:43:57.152Z",
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "karloo#0": {
       "hash": "8b3d036d62dbf21c",
@@ -587,49 +617,49 @@
         "page_readable": true
       },
       "extractedAt": "2026-12-28T00:32:15.067Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "bouddi-coastal#0": {
-      "hash": "5e39667d0e88ce71",
+      "hash": "3e354b54018a0560",
       "extraction": {
         "page_readable": true,
-        "page_header_status": "Open · Read these alerts",
+        "page_header_status": "Open",
         "alerts": [
           {
             "title": "Safety warning - safety risk",
             "scope": "section",
             "severity": "caution",
-            "summary": "Some parts of the Bouddi coastal walk between Putty Beach and Bullimah Beach have a safety risk; walkers should take care in this section.",
-            "quote": "Only applies to: Putty Beach to Bullimah Beach",
-            "confidence": "medium",
+            "summary": "Some parts of the Bouddi coastal walk, from Putty Beach to Bullimah Beach, have a safety risk warning. Take care in this section and check conditions before walking it.",
+            "quote": "Only applies to: Putty Beach to Bullimah Beach (see map).",
+            "confidence": "high",
             "start_date": "2026-10-31",
             "end_date": null
           }
         ]
       },
-      "extractedAt": "2026-12-29T19:43:33.087Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "extractedAt": "2026-12-30T23:43:57.152Z",
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "mungo#0": {
-      "hash": "0f31e21ad7d4156d",
+      "hash": "d15d476244937641",
       "extraction": {
         "alerts": [
           {
             "title": "Closure due to flood damage",
             "scope": "walk",
             "severity": "part_closed",
-            "summary": "Some parts of the Mungo walking track, between Tamboi and Brambles Green, are closed due to flood damage; walkers should avoid this section.",
-            "quote": "Closure due to flood damage Details Where: Some parts of Mungo walking track. Only applies to: The track between Tamboi and Brambles Green.",
+            "summary": "Some parts of the Mungo walking track, between Tamboi and Brambles Green, are closed due to flood damage; walkers should not use that section.",
+            "quote": "Some parts of Mungo walking track. Only applies to: The track between Tamboi and Brambles Green.",
+            "confidence": "high",
             "start_date": "2026-11-24",
-            "end_date": null,
-            "confidence": "high"
+            "end_date": null
           }
         ],
         "page_header_status": "Some parts closed",
         "page_readable": true
       },
-      "extractedAt": "2026-12-28T00:32:15.067Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "extractedAt": "2026-12-30T23:43:57.152Z",
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "pigeon-house#0": {
       "hash": "c6f9262f286df118",
@@ -650,17 +680,28 @@
         "page_readable": true
       },
       "extractedAt": "2026-12-29T19:43:33.087Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "murramarang-south-coast#0": {
-      "hash": "fd71b5cb7d2f1f5a",
+      "hash": "dbc91cccb181ce2a",
       "extraction": {
         "page_readable": true,
-        "alerts": [],
-        "page_header_status": "Open"
+        "page_header_status": "Open",
+        "alerts": [
+          {
+            "title": "Safety warning - storm damage",
+            "scope": "walk",
+            "severity": "caution",
+            "summary": "Storm damage affects all parts of the Murramarang South Coast Walk cabins, Oaky Beach walking track and Richmond Beach; take care and check conditions before walking.",
+            "quote": "Safety warning - storm damage Details Where: All parts of Murramarang South Coast Walk: Cabins",
+            "start_date": "2026-12-30",
+            "end_date": null,
+            "confidence": "medium"
+          }
+        ]
       },
-      "extractedAt": "2026-12-29T19:43:33.087Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "extractedAt": "2026-12-30T23:43:57.152Z",
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "pretty-pebbly#0": {
       "hash": "4dc2b80ea309e5d5",
@@ -710,7 +751,7 @@
         ]
       },
       "extractedAt": "2026-12-29T19:43:33.087Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "light-to-light#0": {
       "hash": "ef1b5267b452372c",
@@ -731,7 +772,7 @@
         "page_readable": true
       },
       "extractedAt": "2026-12-29T19:43:33.087Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "kosciuszko-summit#0": {
       "hash": "81abea50848855bc",
@@ -782,7 +823,7 @@
         "page_readable": true
       },
       "extractedAt": "2026-12-28T00:32:15.067Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "main-range#0": {
       "hash": "2df63852fbcc6b08",
@@ -813,38 +854,38 @@
         ]
       },
       "extractedAt": "2026-12-28T00:32:15.067Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "wonga-walk#0": {
-      "hash": "f49fdee0eb43b3f8",
+      "hash": "8037901df3a23ef4",
       "extraction": {
         "alerts": [
           {
             "title": "Notice - park management operations",
             "scope": "walk",
             "severity": "info",
-            "summary": "Park management operations notice covering all parts of Wonga walk from 9 Oct 2026 to 29 Jun 2028; walkers should expect some operational activity but the walk is not closed.",
-            "quote": "Where: All parts of Wonga walk. When: Fri 9 Oct 2026, 11:20 AM to Thu 29 Jun 2028, 11:12 AM",
-            "confidence": "high",
+            "summary": "Park management operations notice covering all parts of Wonga walk, running until 29 June 2028; walkers can continue to use the walk.",
+            "quote": "Where: All parts of Wonga walk ( see on map ) . When: Fri 9 Oct 2026, 11:20 AM to Thu 29 Jun 2028, 11:12 AM",
+            "confidence": "medium",
             "start_date": "2026-10-09",
             "end_date": "2028-06-29"
           },
           {
-            "title": "Upcoming notice in 5 days - public utilities works",
+            "title": "Upcoming notice in 4 days - public utilities works",
             "scope": "park",
             "severity": "info",
-            "summary": "Public utilities works in some parts of Dorrigo National Park from 4 Jan 2027 to about 28 May 2027; this is a park-wide notice that does not name Wonga Walk.",
-            "quote": "Upcoming notice in 5 days - public utilities works. Where: Some parts of Dorrigo National Park",
-            "confidence": "medium",
+            "summary": "Public utilities works in some parts of Dorrigo National Park from 4 January 2027 to an estimated 28 May 2027; it does not name Wonga walk.",
+            "quote": "Where: Some parts of Dorrigo National Park (see on map) . When: Mon 4 Jan 2027, 12:00 AM to Fri 28 May 2027, 12:00 AM (estimated end date)",
+            "confidence": "low",
             "start_date": "2027-01-04",
             "end_date": "2027-05-28"
           }
         ],
-        "page_header_status": "Open · Read these alerts",
-        "page_readable": true
+        "page_readable": true,
+        "page_header_status": "Open"
       },
-      "extractedAt": "2026-12-29T19:43:33.087Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "extractedAt": "2026-12-30T23:43:57.152Z",
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "minyon-falls#0": {
       "hash": "7f818f026d2ddea3",
@@ -854,7 +895,7 @@
         "page_readable": true
       },
       "extractedAt": "2026-12-28T00:32:15.067Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "gidjuum-gulganyi#0": {
       "hash": "f1d3a3d7c0377806",
@@ -864,31 +905,41 @@
         "page_header_status": "Open"
       },
       "extractedAt": "2026-12-28T00:32:15.067Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "breadknife#0": {
-      "hash": "4f6285327ce9c461",
+      "hash": "ed4d986fa37a49b1",
       "extraction": {
         "page_readable": true,
         "page_header_status": "Open",
         "alerts": [
           {
+            "title": "Notice - aerial and ground baiting (1080 poison)",
+            "scope": "walk",
+            "severity": "info",
+            "summary": "Aerial and ground baiting with 1080 poison is planned across all parts of Warrumbungle National Park, including this walk; walkers should take care around baiting and follow signage.",
+            "quote": "Notice - aerial and ground baiting (1080 poison) Details Where: All parts of Warrumbungle National Park",
+            "start_date": "2026-12-30",
+            "end_date": "2027-06-30",
+            "confidence": "medium"
+          },
+          {
             "title": "NPWS fire ban",
             "scope": "park",
             "severity": "info",
-            "summary": "A total fire ban covers all parts of Biddon, Binnaway, Boonalla and 29 other areas listed, including this walk's park area; no closure applies, but fire restrictions are in force.",
-            "quote": "Where: All parts of ( see on map ) . Biddon State Conservation Area Binnaway Nature Reserve Boonalla Aboriginal Area + 29 more",
+            "summary": "An NPWS fire ban applies to many areas including Warrumbungle-area listings; it is a general fire restriction, not a track closure.",
+            "quote": "NPWS fire ban Details Where: All parts of ( see on map ) . Biddon State Conservation Area",
             "start_date": "2026-10-17",
             "end_date": "2027-03-31",
             "confidence": "low"
           }
         ]
       },
-      "extractedAt": "2026-12-28T00:32:15.067Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "extractedAt": "2026-12-30T23:43:57.152Z",
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "k2k#0": {
-      "hash": "7588d3ec8ca2b793",
+      "hash": "c5bb5659a850e490",
       "extraction": {
         "page_readable": true,
         "page_header_status": "Open · Read these alerts",
@@ -899,24 +950,14 @@
             "severity": "caution",
             "summary": "Overgrown walking trails on the Kanangra to Katoomba (K2K) walk, in parts of Blue Mountains and Kanangra-Boyd national parks; take care and expect rough, hard-to-follow tracks.",
             "quote": "Only applies to: Overgrown walking trails on the Kanangra to Katoomba (K2K) walk.",
-            "confidence": "high",
+            "confidence": "medium",
             "start_date": "2026-10-29",
             "end_date": null
-          },
-          {
-            "title": "Total fire ban",
-            "scope": "park",
-            "severity": "info",
-            "summary": "A total fire ban applies on 30 December 2026 across the listed areas; no fires or fire-related activity are permitted.",
-            "quote": "Total fire ban Details Where: (see on map) . When: Wed 30 Dec 2026, 12:00 AM to Thu 31 Dec 2026, 12:00 AM",
-            "confidence": "medium",
-            "start_date": "2026-12-30",
-            "end_date": "2026-12-31"
           }
         ]
       },
-      "extractedAt": "2026-12-29T19:43:33.087Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "extractedAt": "2026-12-30T23:43:57.152Z",
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "coast-track#0": {
       "hash": "6ee5df278740d016",
@@ -926,7 +967,7 @@
         "page_readable": true
       },
       "extractedAt": "2026-12-28T00:32:15.067Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "great-north-walk#3": {
       "hash": "bc53f9daa7176920",
@@ -936,7 +977,7 @@
         "page_readable": true
       },
       "extractedAt": "2026-12-28T00:32:15.067Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "tomaree-head#0": {
       "hash": "4496b0971f21eea1",
@@ -946,7 +987,7 @@
         "page_readable": true
       },
       "extractedAt": "2026-12-28T00:32:15.067Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "tomaree-coastal#0": {
       "hash": "a346e11b4c70fc14",
@@ -956,59 +997,48 @@
         "page_readable": true
       },
       "extractedAt": "2026-12-29T19:43:33.087Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "snowies-alpine-walk#0": {
-      "hash": "8313dcc2d90fd858",
+      "hash": "40efd20a33202ef4",
+      "extraction": {
+        "alerts": [],
+        "page_header_status": "Some parts closed",
+        "page_readable": true
+      },
+      "extractedAt": "2026-12-30T23:43:57.152Z",
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
+    },
+    "cape-byron#0": {
+      "hash": "d5e6f13df3314f75",
       "extraction": {
         "page_readable": true,
-        "page_header_status": "Some parts closed",
+        "page_header_status": "Open now · Some parts will be closed in 32 days · Read these alerts",
         "alerts": [
           {
-            "title": "Upcoming closure in 313 days due to aerial shooting",
-            "scope": "park",
-            "severity": "closed",
-            "summary": "Park closure for feral animal control: from 8 Nov 2027 to 26 Nov 2027, weekdays 5:45 am to 8:15 pm, the Snowies Alpine Walk sections Guthega to Charlotte Pass, Charlotte Pass Village to Perisher Valley, and Perisher Valley to Bullocks Flat are closed; do not enter closed areas.",
-            "quote": "Snowies Alpine Walk: Guthega to Charlotte Pass, including Illawong walk",
-            "start_date": "2027-11-08",
-            "end_date": "2027-11-26",
+            "title": "Upcoming closure in 32 days due to track construction",
+            "scope": "section",
+            "severity": "part_closed",
+            "summary": "Some parts of the walk from Little Wategos to Lighthouse will be closed for track construction from 1 Feb 2027 (estimated end 30 Jun 2027); walkers should follow closure signs and avoid that section.",
+            "quote": "Upcoming closure in 32 days due to track construction Details",
+            "start_date": "2027-02-01",
+            "end_date": "2027-06-30",
+            "confidence": "high"
+          },
+          {
+            "title": "Upcoming closure tomorrow due to congestion management",
+            "scope": "section",
+            "severity": "caution",
+            "summary": "No vehicle access to the Lighthouse precinct and Lighthouse Road closed from Palm Valley Drive intersection from 4:00 AM to 7:00 AM on 1 Jan 2027; this restricts vehicles, not walkers, but is near the Lighthouse end of the walk.",
+            "quote": "Only applies to: No vehicle access to the Lighthouse precinct. Road Closed from Palm Valley Drive and Lighthouse Road intersection",
+            "start_date": "2027-01-01",
+            "end_date": "2027-01-01",
             "confidence": "medium"
           }
         ]
       },
-      "extractedAt": "2026-12-29T19:43:33.087Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
-    },
-    "cape-byron#0": {
-      "hash": "e907681cdb9e63c1",
-      "extraction": {
-        "page_readable": true,
-        "page_header_status": "Open now · Some parts will be closed in 33 days",
-        "alerts": [
-          {
-            "title": "Upcoming closure in 33 days due to track construction",
-            "scope": "walk",
-            "severity": "part_closed",
-            "summary": "Some parts of the walk from Little Wategos to Lighthouse will be closed for track construction from 1 Feb 2027 (estimated end 30 Jun 2027); walkers should expect the closure in that section.",
-            "quote": "Upcoming closure in 33 days due to track construction Details",
-            "confidence": "high",
-            "start_date": "2027-02-01",
-            "end_date": "2027-06-30"
-          },
-          {
-            "title": "Upcoming closure in 2 days due to congestion management",
-            "scope": "trailhead",
-            "severity": "info",
-            "summary": "Vehicle access to the Lighthouse precinct and Lighthouse Road from Palm Valley Drive is closed to vehicles on 1 Jan 2027 from 4:00 AM to 7:00 AM for congestion management; this is a road closure affecting vehicles, not walkers.",
-            "quote": "No vehicle access to the Lighthouse precinct. Road Closed from Palm Valley Drive and Lighthouse Road intersection",
-            "confidence": "medium",
-            "start_date": "2027-01-01",
-            "end_date": "2027-01-01"
-          }
-        ]
-      },
-      "extractedAt": "2026-12-29T19:43:33.087Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "extractedAt": "2026-12-30T23:43:57.152Z",
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "brindle-creek#0": {
       "hash": "f44b24eb18f73f53",
@@ -1018,7 +1048,7 @@
         "page_header_status": "Open"
       },
       "extractedAt": "2026-12-28T00:32:15.067Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "green-gully#0": {
       "hash": "152a49496377d6a8",
@@ -1028,10 +1058,10 @@
         "page_readable": true
       },
       "extractedAt": "2026-12-28T00:32:15.067Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "k2k#1": {
-      "hash": "7ad0e6dbf35fea94",
+      "hash": "a87382baf1bb74d4",
       "extraction": {
         "page_readable": true,
         "page_header_status": "Some parts closed",
@@ -1040,9 +1070,9 @@
             "title": "Permanent safety warning - overgrown tracks",
             "scope": "section",
             "severity": "caution",
-            "summary": "Overgrown walking trails on the Kanangra to Katoomba (K2K) walk, across Blue Mountains and Kanangra-Boyd national parks, are a permanent hazard; walkers should take care and expect difficult navigation.",
+            "summary": "Overgrown walking trails on the Kanangra to Katoomba (K2K) walk, in Blue Mountains and Kanangra-Boyd national parks; take care and expect rough, hard-to-follow tracks.",
             "quote": "Overgrown walking trails on the Kanangra to Katoomba (K2K) walk.",
-            "confidence": "high",
+            "confidence": "medium",
             "start_date": "2026-10-29",
             "end_date": null
           },
@@ -1050,39 +1080,19 @@
             "title": "Notice - damaged areas",
             "scope": "section",
             "severity": "caution",
-            "summary": "Damaged areas affect the Golden Stairs walking track, Mount Solitary walking track and Narrow Neck trail, which are on the K2K route; walkers should take care in these sections until the review date of 14 January 2027.",
-            "quote": "Some parts of (see on map) . Golden Stairs walking track Mount Solitary walking track Narrow Neck trail + 1 more",
+            "summary": "Damaged areas listed for Golden Stairs walking track, Mount Solitary walking track and Narrow Neck trail, which are on this walk; take care and check conditions before going.",
+            "quote": "Some parts of ( ) . Golden Stairs walking track Mount Solitary walking track Narrow Neck trail + 1 more",
             "confidence": "medium",
             "start_date": "2026-11-02",
-            "end_date": null
-          },
-          {
-            "title": "Total fire ban",
-            "scope": "park",
-            "severity": "info",
-            "summary": "A total fire ban applies on 30 December 2026 for the area listed; it is a fire restriction, not a track closure.",
-            "quote": "Total fire ban Details Where: (see on map). When: Wed 30 Dec 2026, 12:00 AM to Thu 31 Dec 2026, 12:00 AM",
-            "confidence": "low",
-            "start_date": "2026-12-30",
-            "end_date": "2026-12-31"
-          },
-          {
-            "title": "NPWS fire ban",
-            "scope": "park",
-            "severity": "info",
-            "summary": "An NPWS fire ban covers all of Blue Mountains National Park until 31 March 2027; no fires are permitted.",
-            "quote": "Where: All parts of Blue Mountains National Park (see on map) . When: Thu 8 Oct 2026, 12:13 PM to Wed 31 Mar 2027, 11:59 PM",
-            "confidence": "medium",
-            "start_date": "2026-10-08",
-            "end_date": "2027-03-31"
+            "end_date": "2027-01-14"
           }
         ]
       },
-      "extractedAt": "2026-12-29T19:43:33.087Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "extractedAt": "2026-12-30T23:43:57.152Z",
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "yuraygir-coastal#0": {
-      "hash": "f95589d298fc1be3",
+      "hash": "97749a647291073d",
       "extraction": {
         "page_readable": true,
         "page_header_status": "Open · Read these alerts",
@@ -1091,7 +1101,7 @@
             "title": "Permanent notice - park management operations",
             "scope": "walk",
             "severity": "info",
-            "summary": "A permanent notice about park management operations applies to all parts of the Yuraygir coastal walk; no walker action is specified.",
+            "summary": "Permanent notice listed under the walk covering park management operations on all parts of the Yuraygir coastal walk; no specific action is stated.",
             "quote": "Permanent notice - park management operations Details Where: All parts of Yuraygir coastal walk",
             "confidence": "high",
             "start_date": "2026-10-08",
@@ -1099,18 +1109,38 @@
           },
           {
             "title": "Notice - ground baiting (1080 poison)",
-            "scope": "park",
+            "scope": "walk",
             "severity": "caution",
-            "summary": "Ground baiting with 1080 poison is occurring in some parts of Yuraygir National Park until 30 June 2027; walkers should take care and keep away from baiting areas.",
+            "summary": "1080 poison ground baiting in some parts of Yuraygir National Park, including areas near this walk; take care and check the notice before walking.",
             "quote": "Notice - ground baiting (1080 poison) Details Where: Some parts of Yuraygir National Park",
             "confidence": "medium",
             "start_date": "2026-10-08",
             "end_date": "2027-06-30"
+          },
+          {
+            "title": "Closure due to roadworks",
+            "scope": "park",
+            "severity": "info",
+            "summary": "Roadworks closure affects areas of northern Yuraygir National Park by road; it is not stated to close the walk itself.",
+            "quote": "Closure due to roadworks Details Where: Some parts of Yuraygir National Park",
+            "confidence": "low",
+            "start_date": "2026-11-22",
+            "end_date": "2027-01-18"
+          },
+          {
+            "title": "Bushfire - Pebbly Trail, Barcoongere - Advice",
+            "scope": "nearby",
+            "severity": "info",
+            "summary": "Bushfire advice for Pebbly Trail, Barcoongere, which is not part of this walk; no closure of the Yuraygir Coastal Walk is stated.",
+            "quote": "Bushfire - Pebbly Trail, Barcoongere - Advice Details Where: Pebbly Trail, Barcoongere",
+            "confidence": "medium",
+            "start_date": "2026-12-31",
+            "end_date": null
           }
         ]
       },
-      "extractedAt": "2026-12-29T19:43:33.087Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "extractedAt": "2026-12-30T23:43:57.152Z",
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     },
     "gloucester-tops#0": {
       "hash": "315092e107df71fe",
@@ -1120,7 +1150,7 @@
         "page_readable": true
       },
       "extractedAt": "2026-12-28T00:32:15.067Z",
-      "lastGoodAt": "2026-12-29T19:43:33.087Z"
+      "lastGoodAt": "2026-12-30T23:43:57.152Z"
     }
   }
 }
